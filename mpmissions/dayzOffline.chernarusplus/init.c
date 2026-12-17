@@ -26,14 +26,32 @@ class CustomMission: MissionServer
 {
     override void StartingEquipSetup(PlayerBase player, bool clothesChosen)
     {
-        EntityAI itemClothing = player.FindAttachmentBySlotName("Body");
-        if (itemClothing)
+        // Give small starter bag
+        EntityAI bag = player.GetInventory().CreateInInventory("AssaultBag_Green");
+
+        // Survival items (placed in bag if it spawned, otherwise player inventory)
+        EntityAI container = player;
+        if (bag)
+            container = bag;
+
+        container.GetInventory().CreateInInventory("BandageDressing");
+        container.GetInventory().CreateInInventory("WaterBottle");
+        container.GetInventory().CreateInInventory("TacticalBaconCan");
+        container.GetInventory().CreateInInventory("CombatKnife");
+
+        ItemBase rags = ItemBase.Cast(container.GetInventory().CreateInInventory("Rag"));
+        if (rags)
         {
-            itemClothing.GetInventory().CreateInInventory("Rag");
-            itemClothing.GetInventory().CreateInInventory("StoneKnife");
-            itemClothing.GetInventory().CreateInInventory("Apple");
-            itemClothing.GetInventory().CreateInInventory("SodaCan_Cola");
+            rags.SetQuantity(4);
         }
+
+        // Pistol + loaded mag + 1 extra mag
+        EntityAI pistol = player.GetInventory().CreateInInventory("IJ70");
+        if (pistol)
+        {
+            pistol.GetInventory().CreateAttachment("Mag_IJ70_8Rnd");
+        }
+        container.GetInventory().CreateInInventory("Mag_IJ70_8Rnd");
     }
 };
 

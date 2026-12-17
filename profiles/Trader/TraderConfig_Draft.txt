@@ -29,6 +29,13 @@
         PlateCarrierVest,               *,      9000,   3000
         NVGoggles,                      *,      12000,  4000
 
+    <Category> Raiding & Explosives
+        M67Grenade,                     *,      3500,   1000
+        RGD5Grenade,                    *,      3000,   900
+        ClaymoreMine,                   *,      7500,   2500
+        Plastic_Explosive,              *,      16000,  5500
+        RemoteDetonator,                *,      2500,   800
+
     <Category> Drugs (High Payout Sell-Only)
         CP_CannabisBagSkunk,            *,      -1,     1800
         CP_CannabisBagBlue,             *,      -1,     2200

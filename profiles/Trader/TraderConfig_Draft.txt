@@ -1,10 +1,20 @@
 <Trader> Safe Zone Trader
-    <Category> Base Building & Storage
+    <Category> Base Building & Locks
         NailBox,                        *,      800,    250
+        CodeLock,                       *,      3500,   1200
         CombinationLock4,               *,      2500,   800
+        MetalPlate,                     *,      900,    300
+        BBP_Workbench,                  *,      4500,   1500
+        BBP_Cement,                     *,      1200,   400
+        BBP_Mortar_Mix,                 *,      1500,   500
+        BBP_Concrete_Brick,             *,      600,    200
+
+    <Category> Storage & Safes
         SeaChest,                       *,      4000,   1200
         Barrel_Green,                   *,      3500,   1000
         LargeTent,                      *,      6000,   2000
+        mmg_locker_green,               *,      5500,   1800
+        mmg_gunrack_green,              *,      6000,   2000
 
     <Category> Medical & Survival
         BandageDressing,                *,      250,    75

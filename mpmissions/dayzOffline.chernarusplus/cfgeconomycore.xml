@@ -1,3 +1,6 @@
-<ce folder="custom">
-    <file name="types_custom.xml" type="types" />
-</ce>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<economycore>
+    <ce folder="custom">
+        <file name="types_custom.xml" type="types" />
+    </ce>
+</economycore>

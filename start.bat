@@ -7,7 +7,7 @@ set SERVER_PORT=2302
 set SERVER_CONFIG=serverDZ.cfg
 set SERVER_CPU=4
 set PROFILES_DIR=profiles
-set MODS=@CF;@CannabisPlus;@Trader;@SF_KOTH
+set MODS=@CF;@BaseBuildingPlus;@CodeLock;@MMG_Base_Storage;@CannabisPlus;@Trader;@SF_KOTH
 
 :: Keep server running in a loop (auto-restarts on crash/shutdown)
 :start

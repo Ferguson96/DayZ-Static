@@ -1,75 +1,75 @@
-// Place this file in: P:\MiningOresMod\Scripts\5_Mission\SkillSystem_Mission.c
+// P:\MiningOresMod\Scripts\5_Mission\SkillSystem_Mission.c
 //
-// Registers CF RPCs for client/server syncing and loads/saves player
-// progression JSON on connect/disconnect (skipping AI Survivors).
+// Server side of the mission: rock spawning, skill data load/save on connect/disconnect,
+// and the CF RPCs the Skill Tree UI calls. (All MissionServer hooks live in this one file.)
 
 modded class MissionServer
 {
     override void OnInit()
     {
         super.OnInit();
+
         SkillManager.EnsureDirectories();
-        GetRPCManager().AddRPC(SkillManager.RPC_NAMESPACE, "RequestUnlockPerk", this, SingleplayerExecutionType.Server);
+        BlueprintManager.EnsureDirectories();
+        MiningSpawner.SpawnAll();
+
+        GetRPCManager().AddRPC(SkillManager.RPC_NAMESPACE, "RequestSkillTreeData", this, SingleplayerExecutionType.Server);
+        GetRPCManager().AddRPC(SkillManager.RPC_NAMESPACE, "UnlockSkillPerkUI", this, SingleplayerExecutionType.Server);
     }
 
     override void InvokeOnConnect(PlayerBase player, PlayerIdentity identity)
     {
         super.InvokeOnConnect(player, identity);
-        if (player && identity)
-        {
-            SkillPlayerData data = SkillManager.GetOrLoadPlayer(player);
-            if (data)
-            {
-                SkillManager.SyncToClient(player, data);
-            }
-        }
+
+        SkillPlayerData data = SkillManager.GetOrLoadPlayer(player);
+        if (data)
+            SkillManager.SyncToClient(player, data);
     }
 
     override void InvokeOnDisconnect(PlayerBase player)
     {
         if (SkillManager.IsRealPlayer(player))
         {
+            BlueprintManager.ClearCache(player.GetIdentity().GetPlainId());
             SkillManager.UnloadPlayer(player);
         }
+
         super.InvokeOnDisconnect(player);
     }
 
-    // Server RPC handler: client asks to spend skill points on a perk
-    void RequestUnlockPerk(CallType type, ParamsReadContext ctx, PlayerIdentity sender, Object target)
+    // Client opened the Skill Tree: send fresh data
+    void RequestSkillTreeData(CallType type, ParamsReadContext ctx, PlayerIdentity sender, Object target)
     {
-        if (type != CallType.Server || !sender) return;
-
-        Param2<string, int> params;
-        if (!ctx.Read(params)) return;
-
-        string perkId = params.param1;
-        int cost = params.param2;
-        if (cost < 1) cost = 1;
+        if (type != CallType.Server || !sender)
+            return;
 
         PlayerBase player = PlayerBase.Cast(sender.GetPlayer());
-        if (player)
+        SkillPlayerData data = SkillManager.GetOrLoadPlayer(player);
+        if (data)
+            SkillManager.SyncToClient(player, data);
+    }
+
+    // Client clicked an UNLOCK button. Cost is fixed server-side and the perk ID is
+    // validated against SkillManager.IsValidPerk(), so a modified client can't cheat.
+    void UnlockSkillPerkUI(CallType type, ParamsReadContext ctx, PlayerIdentity sender, Object target)
+    {
+        if (type != CallType.Server || !sender)
+            return;
+
+        Param1<string> params;
+        if (!ctx.Read(params))
+            return;
+
+        PlayerBase player = PlayerBase.Cast(sender.GetPlayer());
+        if (!player)
+            return;
+
+        if (!SkillManager.TryUnlockPerk(player, params.param1))
         {
-            SkillManager.UnlockPerk(player, perkId, cost);
+            // Still re-sync so the UI shows the real state
+            SkillPlayerData data = SkillManager.GetOrLoadPlayer(player);
+            if (data)
+                SkillManager.SyncToClient(player, data);
         }
-    }
-};
-
-modded class MissionGameplay
-{
-    override void OnInit()
-    {
-        super.OnInit();
-        GetRPCManager().AddRPC(SkillManager.RPC_NAMESPACE, "SyncSkillData", this, SingleplayerExecutionType.Client);
-    }
-
-    // Client RPC receiver: caches latest Level, XP, SkillPoints, and UnlockedPerks
-    void SyncSkillData(CallType type, ParamsReadContext ctx, PlayerIdentity sender, Object target)
-    {
-        if (type != CallType.Client) return;
-
-        Param1<ref SkillPlayerData> params;
-        if (!ctx.Read(params)) return;
-
-        SkillManager.SetClientData(params.param1);
     }
 };

@@ -1,7 +1,11 @@
-// Place this file in: P:\MiningOresMod\Scripts\4_World\MiningOres.c
+// P:\MiningOresMod\Scripts\4_World\MiningOres.c
+//
+// Ores, mineable rock nodes and the "Mine Ore" action (Pickaxe / SledgeHammer).
+// Mining XP + the mining_efficiency / mining_yield perks are handled here directly
+// (the old SkillSystem.c re-implemented this whole action a second time).
 
 // ======================================================================
-// 1. Mineable Ore Item Classes
+// 1. Ore items (Ore_Sulfur / Ore_Saltpeter live in Munitions.c)
 // ======================================================================
 class Ore_Base extends ItemBase
 {
@@ -13,6 +17,7 @@ class Ore_Base extends ItemBase
     override void SetActions()
     {
         super.SetActions();
+        AddAction(ActionSmeltOre);   // ForgeAndAnvil.c (only valid for iron/copper/bronze/steel)
     }
 };
 
@@ -22,7 +27,7 @@ class Ore_Bronze extends Ore_Base {};
 class Ore_Steel extends Ore_Base {};
 
 // ======================================================================
-// 2. Mineable Rock Node Classes
+// 2. Mineable rock nodes (spawned by MiningSpawner.c / MunitionsSpawner.c)
 // ======================================================================
 class MiningRock_Base extends House
 {
@@ -42,8 +47,14 @@ class MiningRock_Base extends House
         m_IsDepleted = false;
         m_ToolDamagePerHit = 12.0;
 
-        RegisterNetSyncVariableInt("m_RemainingYield");
+        RegisterNetSyncVariableInt("m_RemainingYield", 0, 100);
         RegisterNetSyncVariableBool("m_IsDepleted");
+    }
+
+    void ~MiningRock_Base()
+    {
+        if (GetGame())
+            GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Remove(RespawnDeposit);
     }
 
     string GetOreClassName()
@@ -66,38 +77,30 @@ class MiningRock_Base extends House
         return m_ToolDamagePerHit;
     }
 
-    // Server-side: consumes 1 charge and spawns the ore near the rock
+    // Server-side: consumes 1 charge and spawns the ore between the rock and the player
     bool MineOnce(PlayerBase player)
     {
-        if (!GetGame().IsServer() || IsDepleted())
-        {
+        if (!GetGame().IsServer() || IsDepleted() || !player)
             return false;
-        }
 
         m_RemainingYield--;
 
-        // Spawn ore offset slightly toward the player so it doesn't clip inside the rock
         vector rockPos = GetPosition();
         vector dir = vector.Direction(rockPos, player.GetPosition());
         dir[1] = 0;
         dir.Normalize();
 
-        float jitterX = Math.RandomFloat(-0.35, 0.35);
-        float jitterZ = Math.RandomFloat(-0.35, 0.35);
-        vector spawnPos = rockPos + (dir * 1.15) + Vector(jitterX, 0, jitterZ);
+        vector spawnPos = rockPos + (dir * 1.15) + Vector(Math.RandomFloat(-0.35, 0.35), 0, Math.RandomFloat(-0.35, 0.35));
         spawnPos[1] = GetGame().SurfaceY(spawnPos[0], spawnPos[2]);
 
-        Object spawned = GetGame().CreateObjectEx(m_OreClassName, spawnPos, ECE_PLACE_ON_SURFACE);
-        ItemBase oreItem = ItemBase.Cast(spawned);
+        ItemBase oreItem = ItemBase.Cast(GetGame().CreateObjectEx(m_OreClassName, spawnPos, ECE_PLACE_ON_SURFACE));
         if (oreItem)
-        {
             oreItem.SetQuantity(1);
-        }
 
         if (m_RemainingYield <= 0)
         {
             m_IsDepleted = true;
-            GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.RespawnDeposit, m_RespawnTimeMs, false);
+            GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(RespawnDeposit, m_RespawnTimeMs, false);
         }
 
         SetSynchDirty();
@@ -107,9 +110,7 @@ class MiningRock_Base extends House
     void RespawnDeposit()
     {
         if (!GetGame().IsServer())
-        {
             return;
-        }
 
         m_RemainingYield = m_MaxYield;
         m_IsDepleted = false;
@@ -124,7 +125,7 @@ class MiningRock_Iron extends MiningRock_Base
         m_OreClassName = "Ore_Iron";
         m_MaxYield = 6;
         m_RemainingYield = m_MaxYield;
-        m_RespawnTimeMs = 600000; // 10 min
+        m_RespawnTimeMs = 600000;  // 10 min
         m_ToolDamagePerHit = 12.0;
     }
 };
@@ -136,7 +137,7 @@ class MiningRock_Copper extends MiningRock_Base
         m_OreClassName = "Ore_Copper";
         m_MaxYield = 5;
         m_RemainingYield = m_MaxYield;
-        m_RespawnTimeMs = 600000; // 10 min
+        m_RespawnTimeMs = 600000;  // 10 min
         m_ToolDamagePerHit = 10.0;
     }
 };
@@ -148,7 +149,7 @@ class MiningRock_Bronze extends MiningRock_Base
         m_OreClassName = "Ore_Bronze";
         m_MaxYield = 4;
         m_RemainingYield = m_MaxYield;
-        m_RespawnTimeMs = 900000; // 15 min
+        m_RespawnTimeMs = 900000;  // 15 min
         m_ToolDamagePerHit = 14.0;
     }
 };
@@ -166,13 +167,13 @@ class MiningRock_Steel extends MiningRock_Base
 };
 
 // ======================================================================
-// 3. Continuous Mining Action (Pickaxe / SledgeHammer)
+// 3. Continuous mining action (Pickaxe / SledgeHammer in hands, look at a deposit)
 // ======================================================================
 class ActionMineOreRockCB : ActionContinuousBaseCB
 {
     override void CreateActionComponent()
     {
-        // Time in seconds per mined ore nugget
+        // Seconds per mined ore nugget
         m_ActionData.m_ActionComponent = new CAContinuousTime(4.0);
     }
 };
@@ -199,67 +200,49 @@ class ActionMineOreRock : ActionContinuousBase
     {
         MiningRock_Base rock = MiningRock_Base.Cast(target.GetObject());
         if (rock)
-        {
-            string oreName = MiscGameplayFunctions.GetItemDisplayName(rock.GetOreClassName());
-            m_Text = "Mine " + oreName + " (" + rock.GetRemainingYield().ToString() + " left)";
-        }
+            m_Text = "Mine " + MiscGameplayFunctions.GetItemDisplayName(rock.GetOreClassName()) + " (" + rock.GetRemainingYield().ToString() + " left)";
         else
-        {
             m_Text = "Mine Ore";
-        }
     }
 
     override bool ActionCondition(PlayerBase player, ActionTarget target, ItemBase item)
     {
-        if (player.GetBrokenLegs() == eBrokenLegs.BROKEN_LEGS)
-        {
-            return false;
-        }
-
         if (!item || (!item.IsKindOf("Pickaxe") && !item.IsKindOf("SledgeHammer")))
-        {
             return false;
-        }
 
         MiningRock_Base rock = MiningRock_Base.Cast(target.GetObject());
-        if (!rock || rock.IsDepleted())
-        {
-            return false;
-        }
-
-        return true;
+        return rock != null && !rock.IsDepleted();
     }
 
     override void OnFinishProgressServer(ActionData action_data)
     {
         MiningRock_Base rock = MiningRock_Base.Cast(action_data.m_Target.GetObject());
-        if (!rock || rock.IsDepleted())
-        {
-            return;
-        }
-
         PlayerBase player = action_data.m_Player;
         ItemBase tool = action_data.m_MainItem;
 
-        if (rock.MineOnce(player) && tool)
-        {
-            tool.DecreaseHealth("", "", rock.GetToolDamagePerHit());
-        }
+        if (!rock || !rock.MineOnce(player))
+            return;
+
+        // Perk: mining_efficiency -> 25% less tool wear
+        float dmg = rock.GetToolDamagePerHit();
+        if (SkillManager.HasPerk(player, "mining_efficiency"))
+            dmg = dmg * 0.75;
+
+        if (tool)
+            tool.DecreaseHealth("", "", dmg);
+
+        // Perk: mining_yield -> 25% chance for a bonus ore nugget
+        if (SkillManager.HasPerk(player, "mining_yield") && Math.RandomFloat01() < 0.25)
+            MOM_Util.SpawnNear(player, rock.GetOreClassName(), 0.3, 1);
+
+        SkillManager.AwardXP(player, "Mining", 20);
     }
 };
 
 // ======================================================================
-// 4. Register Action & Attach to Vanilla Mining Tools
+// 4. Attach the action to the vanilla mining tools
+//    (Smith_IronPickaxe inherits it from Pickaxe automatically)
 // ======================================================================
-modded class ActionConstructor
-{
-    override void RegisterActions(TTypenameArray actions)
-    {
-        super.RegisterActions(actions);
-        actions.Insert(ActionMineOreRock);
-    }
-};
-
 modded class Pickaxe
 {
     override void SetActions()

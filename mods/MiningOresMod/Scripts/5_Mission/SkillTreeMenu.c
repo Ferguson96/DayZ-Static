@@ -1,143 +1,140 @@
-// Place at: P:\MiningOresMod\Scripts\5_Mission\SkillTreeMenu.c
-// Visual UIScriptedMenu for the Skill Tree, synced via CF GetRPCManager()
-
-class SkillTreeSnapshot
-{
-	int Level;
-	int TotalXP;
-	int SkillPoints;
-	ref array&lt;string&gt; UnlockedPerks;
-
-	void SkillTreeSnapshot()
-	{
-		Level = 1;
-		TotalXP = 0;
-		SkillPoints = 0;
-		UnlockedPerks = new array<string>;
-	}
-}
+// P:\MiningOresMod\Scripts\5_Mission\SkillTreeMenu.c
+//
+// Skill Tree window (press K). Shows level / XP / points and one UNLOCK button per perk.
+// Data comes from the server through the same "SyncSkillData" RPC the rest of the
+// skill system uses (SkillManager.GetClientData()).
 
 class SkillTreeMenu : UIScriptedMenu
 {
-	protected TextWidget m_PointsText;
-	protected ButtonWidget m_BtnClose;
-	protected ButtonWidget m_BtnMining;
-	protected ButtonWidget m_BtnSmithing;
-	protected ButtonWidget m_BtnGunsmith;
-	protected ButtonWidget m_BtnAlchemy;
-	protected ButtonWidget m_BtnEngineering;
+    // Order must match PerkText_1..8 / BtnPerk_1..8 in SkillTree.layout.
+    // These IDs are exactly the ones the gameplay scripts check with SkillManager.HasPerk().
+    static const int PERK_COUNT = 8;
 
-	protected ref SkillTreeSnapshot m_CurrentData;
+    protected TextWidget m_PointsText;
+    protected ButtonWidget m_BtnClose;
+    protected ref array<ButtonWidget> m_PerkButtons;
+    protected ref array<string> m_PerkIds;
+    protected bool m_IsInputActive;
 
-	override Widget Init()
-	{
-		layoutRoot = GetGame().GetWorkspace().CreateWidgets("MiningOresMod/GUI/layouts/SkillTree.layout");
-		m_PointsText = TextWidget.Cast(layoutRoot.FindAnyWidget("PointsText"));
-		m_BtnClose = ButtonWidget.Cast(layoutRoot.FindAnyWidget("BtnClose"));
-		m_BtnMining = ButtonWidget.Cast(layoutRoot.FindAnyWidget("BtnUnlock_Mining"));
-		m_BtnSmithing = ButtonWidget.Cast(layoutRoot.FindAnyWidget("BtnUnlock_Smithing"));
-		m_BtnGunsmith = ButtonWidget.Cast(layoutRoot.FindAnyWidget("BtnUnlock_Gunsmith"));
-		m_BtnAlchemy = ButtonWidget.Cast(layoutRoot.FindAnyWidget("BtnUnlock_Alchemy"));
-		m_BtnEngineering = ButtonWidget.Cast(layoutRoot.FindAnyWidget("BtnUnlock_Engineering"));
+    void SkillTreeMenu()
+    {
+        m_PerkButtons = new array<ButtonWidget>;
+        m_PerkIds = new array<string>;
+        m_PerkIds.Insert("mining_efficiency");
+        m_PerkIds.Insert("mining_yield");
+        m_PerkIds.Insert("smithing_master");
+        m_PerkIds.Insert("gunsmith_bulk");
+        m_PerkIds.Insert("alchemy_potent");
+        m_PerkIds.Insert("alchemy_steady");
+        m_PerkIds.Insert("eng_efficient");
+        m_PerkIds.Insert("eng_range");
+    }
 
-		return layoutRoot;
-	}
+    override Widget Init()
+    {
+        layoutRoot = GetGame().GetWorkspace().CreateWidgets("MiningOresMod/GUI/layouts/SkillTree.layout");
+        m_PointsText = TextWidget.Cast(layoutRoot.FindAnyWidget("PointsText"));
+        m_BtnClose = ButtonWidget.Cast(layoutRoot.FindAnyWidget("BtnClose"));
 
-	override void OnShow()
-	{
-		super.OnShow();
-		GetGame().GetInput().ChangeGameFocus(1);
-		SetFocus(layoutRoot);
+        m_PerkButtons.Clear();
+        for (int i = 1; i <= PERK_COUNT; i++)
+            m_PerkButtons.Insert(ButtonWidget.Cast(layoutRoot.FindAnyWidget("BtnPerk_" + i.ToString())));
 
-		// Request latest snapshot from server via CF RPC
-		GetRPCManager().SendRPC("MiningOresMod", "RequestSkillTreeData", null, true);
-	}
+        return layoutRoot;
+    }
 
-	override void OnHide()
-	{
-		super.OnHide();
-		GetGame().GetInput().ResetGameFocus();
-	}
+    override void OnShow()
+    {
+        super.OnShow();
 
-	void ApplySnapshot(SkillTreeSnapshot snap)
-	{
-		if (!snap)
-			return;
+        if (!m_IsInputActive)
+        {
+            GetGame().GetMission().AddActiveInputExcludes({"menu"});
+            GetGame().GetInput().ChangeGameFocus(1);
+            m_IsInputActive = true;
+        }
+        GetGame().GetUIManager().ShowUICursor(true);
+        SetFocus(layoutRoot);
 
-		m_CurrentData = snap;
+        // Show cached data immediately, then ask the server for fresh numbers
+        Refresh();
+        GetRPCManager().SendRPC(SkillManager.RPC_NAMESPACE, "RequestSkillTreeData", null, true);
+    }
 
-		if (m_PointsText)
-		{
-			m_PointsText.SetText("Level: " + snap.Level.ToString() + "  |  Total XP: " + snap.TotalXP.ToString() + "  |  Unspent Skill Points: " + snap.SkillPoints.ToString());
-		}
+    override void OnHide()
+    {
+        super.OnHide();
 
-		UpdateButton(m_BtnMining, "mining_speed", snap);
-		UpdateButton(m_BtnSmithing, "smith_master", snap);
-		UpdateButton(m_BtnGunsmith, "gunsmith_bulk", snap);
-		UpdateButton(m_BtnAlchemy, "alchemy_potent", snap);
-		UpdateButton(m_BtnEngineering, "eng_range", snap);
-	}
+        if (m_IsInputActive)
+        {
+            if (GetGame().GetMission())
+                GetGame().GetMission().RemoveActiveInputExcludes({"menu"}, true);
+            GetGame().GetInput().ResetGameFocus(-1);
+            m_IsInputActive = false;
+        }
+        GetGame().GetUIManager().ShowUICursor(false);
+    }
 
-	protected void UpdateButton(ButtonWidget btn, string perkID, SkillTreeSnapshot snap)
-	{
-		if (!btn || !snap)
-			return;
+    override void Update(float timeslice)
+    {
+        super.Update(timeslice);
 
-		if (snap.UnlockedPerks && snap.UnlockedPerks.Find(perkID) != -1)
-		{
-			btn.SetText("UNLOCKED");
-			btn.Enable(false);
-		}
-		else if (snap.SkillPoints > 0)
-		{
-			btn.SetText("UNLOCK (1 PT)");
-			btn.Enable(true);
-		}
-		else
-		{
-			btn.SetText("NO POINTS");
-			btn.Enable(false);
-		}
-	}
+        // ESC closes the window
+        if (GetUApi().GetInputByID(UAUIBack).LocalPress())
+            Close();
+    }
 
-	override bool OnClick(Widget w, int x, int y, int button)
-	{
-		if (w == m_BtnClose)
-		{
-			Close();
-			return true;
-		}
-		if (w == m_BtnMining)
-		{
-			SendUnlock("mining_speed");
-			return true;
-		}
-		if (w == m_BtnSmithing)
-		{
-			SendUnlock("smith_master");
-			return true;
-		}
-		if (w == m_BtnGunsmith)
-		{
-			SendUnlock("gunsmith_bulk");
-			return true;
-		}
-		if (w == m_BtnAlchemy)
-		{
-			SendUnlock("alchemy_potent");
-			return true;
-		}
-		if (w == m_BtnEngineering)
-		{
-			SendUnlock("eng_range");
-			return true;
-		}
+    // Called on open and whenever the server sends new data
+    void Refresh()
+    {
+        SkillPlayerData data = SkillManager.GetClientData();
+        if (!data || !layoutRoot)
+            return;
 
-		return super.OnClick(w, x, y, button);
-	}
+        if (m_PointsText)
+            m_PointsText.SetText("Level: " + data.Level.ToString() + "  |  Total XP: " + data.GetTotalXP().ToString() + "  |  Unspent Skill Points: " + data.SkillPoints.ToString());
 
-	protected void SendUnlock(string perkID)
-	{
-		GetRPCManager().SendRPC("MiningOresMod", "UnlockSkillPerkUI", new Param1<string>(perkID), true);
-	}
-}
+        for (int i = 0; i < m_PerkButtons.Count(); i++)
+            UpdateButton(m_PerkButtons[i], m_PerkIds[i], data);
+    }
+
+    protected void UpdateButton(ButtonWidget btn, string perkID, SkillPlayerData data)
+    {
+        if (!btn)
+            return;
+
+        if (data.UnlockedPerks && data.UnlockedPerks.Find(perkID) != -1)
+        {
+            btn.SetText("UNLOCKED");
+            btn.Enable(false);
+        }
+        else if (data.SkillPoints > 0)
+        {
+            btn.SetText("UNLOCK (1 PT)");
+            btn.Enable(true);
+        }
+        else
+        {
+            btn.SetText("NO POINTS");
+            btn.Enable(false);
+        }
+    }
+
+    override bool OnClick(Widget w, int x, int y, int button)
+    {
+        if (w == m_BtnClose)
+        {
+            Close();
+            return true;
+        }
+
+        int idx = m_PerkButtons.Find(ButtonWidget.Cast(w));
+        if (idx != -1)
+        {
+            GetRPCManager().SendRPC(SkillManager.RPC_NAMESPACE, "UnlockSkillPerkUI", new Param1<string>(m_PerkIds[idx]), true);
+            return true;
+        }
+
+        return super.OnClick(w, x, y, button);
+    }
+};

@@ -11,7 +11,7 @@ FrameWidgetClass rootFrame {
   PanelWidgetClass MainPanel {
    color 0.08 0.09 0.11 0.94
    position 0 0
-   size 0.56 0.68
+   size 0.56 0.78
    halign center_ref
    valign center_ref
    hexactpos 0
@@ -21,8 +21,8 @@ FrameWidgetClass rootFrame {
    style DayZDefaultPanel
    {
     TextWidgetClass TitleText {
-     position 0.04 0.04
-     size 0.65 0.07
+     position 0.04 0.03
+     size 0.65 0.06
      hexactpos 0
      vexactpos 0
      hexactsize 0
@@ -35,8 +35,8 @@ FrameWidgetClass rootFrame {
     }
     TextWidgetClass PointsText {
      color 0.95 0.78 0.28 1
-     position 0.04 0.12
-     size 0.92 0.06
+     position 0.04 0.10
+     size 0.92 0.05
      hexactpos 0
      vexactpos 0
      hexactsize 0
@@ -49,7 +49,7 @@ FrameWidgetClass rootFrame {
     }
     ButtonWidgetClass BtnClose {
      color 0.55 0.16 0.16 0.95
-     position 0.80 0.04
+     position 0.80 0.03
      size 0.16 0.06
      hexactpos 0
      vexactpos 0
@@ -58,22 +58,22 @@ FrameWidgetClass rootFrame {
      style Default
      text "CLOSE"
     }
-    TextWidgetClass PerkStatus_1 {
-     position 0.04 0.22
-     size 0.62 0.08
+    TextWidgetClass PerkText_1 {
+     position 0.04 0.180
+     size 0.62 0.07
      hexactpos 0
      vexactpos 0
      hexactsize 0
      vexactsize 0
-     text "Mining Speed (Faster swings & less wear)"
+     text "Efficient Mining (25% less pickaxe / sledgehammer wear)"
      font "gui/fonts/sdf_MetronBook24"
      "exact text" 1
-     "exact text size" 16
+     "exact text size" 15
      "text valign" center
     }
-    ButtonWidgetClass BtnUnlock_Mining {
-     position 0.70 0.22
-     size 0.26 0.08
+    ButtonWidgetClass BtnPerk_1 {
+     position 0.70 0.180
+     size 0.26 0.07
      hexactpos 0
      vexactpos 0
      hexactsize 0
@@ -81,22 +81,22 @@ FrameWidgetClass rootFrame {
      style Default
      text "UNLOCK (1 PT)"
     }
-    TextWidgetClass PerkStatus_2 {
-     position 0.04 0.33
-     size 0.62 0.08
+    TextWidgetClass PerkText_2 {
+     position 0.04 0.265
+     size 0.62 0.07
      hexactpos 0
      vexactpos 0
      hexactsize 0
      vexactsize 0
-     text "Master Smith (Bonus forged durability)"
+     text "Prospector (25% chance for a bonus ore nugget)"
      font "gui/fonts/sdf_MetronBook24"
      "exact text" 1
-     "exact text size" 16
+     "exact text size" 15
      "text valign" center
     }
-    ButtonWidgetClass BtnUnlock_Smithing {
-     position 0.70 0.33
-     size 0.26 0.08
+    ButtonWidgetClass BtnPerk_2 {
+     position 0.70 0.265
+     size 0.26 0.07
      hexactpos 0
      vexactpos 0
      hexactsize 0
@@ -104,22 +104,22 @@ FrameWidgetClass rootFrame {
      style Default
      text "UNLOCK (1 PT)"
     }
-    TextWidgetClass PerkStatus_3 {
-     position 0.04 0.44
-     size 0.62 0.08
+    TextWidgetClass PerkText_3 {
+     position 0.04 0.350
+     size 0.62 0.07
      hexactpos 0
      vexactpos 0
      hexactsize 0
      vexactsize 0
-     text "Bulk Gunsmith (Extra ammo rounds crafted)"
+     text "Master Smith (25% chance to refund an ingot at the anvil)"
      font "gui/fonts/sdf_MetronBook24"
      "exact text" 1
-     "exact text size" 16
+     "exact text size" 15
      "text valign" center
     }
-    ButtonWidgetClass BtnUnlock_Gunsmith {
-     position 0.70 0.44
-     size 0.26 0.08
+    ButtonWidgetClass BtnPerk_3 {
+     position 0.70 0.350
+     size 0.26 0.07
      hexactpos 0
      vexactpos 0
      hexactsize 0
@@ -127,22 +127,22 @@ FrameWidgetClass rootFrame {
      style Default
      text "UNLOCK (1 PT)"
     }
-    TextWidgetClass PerkStatus_4 {
-     position 0.04 0.55
-     size 0.62 0.08
+    TextWidgetClass PerkText_4 {
+     position 0.04 0.435
+     size 0.62 0.07
      hexactpos 0
      vexactpos 0
      hexactsize 0
      vexactsize 0
-     text "Potent Alchemy (Stronger tonics & salves)"
+     text "Bulk Gunsmith (More black powder + chance for bonus ammo)"
      font "gui/fonts/sdf_MetronBook24"
      "exact text" 1
-     "exact text size" 16
+     "exact text size" 15
      "text valign" center
     }
-    ButtonWidgetClass BtnUnlock_Alchemy {
-     position 0.70 0.55
-     size 0.26 0.08
+    ButtonWidgetClass BtnPerk_4 {
+     position 0.70 0.435
+     size 0.26 0.07
      hexactpos 0
      vexactpos 0
      hexactsize 0
@@ -150,22 +150,91 @@ FrameWidgetClass rootFrame {
      style Default
      text "UNLOCK (1 PT)"
     }
-    TextWidgetClass PerkStatus_5 {
-     position 0.04 0.66
-     size 0.62 0.08
+    TextWidgetClass PerkText_5 {
+     position 0.04 0.520
+     size 0.62 0.07
      hexactpos 0
      vexactpos 0
      hexactsize 0
      vexactsize 0
-     text "Efficient Engineering (Wider alarm range)"
+     text "Potent Alchemy (Brewed medicine is ~50% stronger)"
      font "gui/fonts/sdf_MetronBook24"
      "exact text" 1
-     "exact text size" 16
+     "exact text size" 15
      "text valign" center
     }
-    ButtonWidgetClass BtnUnlock_Engineering {
-     position 0.70 0.66
-     size 0.26 0.08
+    ButtonWidgetClass BtnPerk_5 {
+     position 0.70 0.520
+     size 0.26 0.07
+     hexactpos 0
+     vexactpos 0
+     hexactsize 0
+     vexactsize 0
+     style Default
+     text "UNLOCK (1 PT)"
+    }
+    TextWidgetClass PerkText_6 {
+     position 0.04 0.605
+     size 0.62 0.07
+     hexactpos 0
+     vexactpos 0
+     hexactsize 0
+     vexactsize 0
+     text "Steady Hands (25% chance to brew a bonus item)"
+     font "gui/fonts/sdf_MetronBook24"
+     "exact text" 1
+     "exact text size" 15
+     "text valign" center
+    }
+    ButtonWidgetClass BtnPerk_6 {
+     position 0.70 0.605
+     size 0.26 0.07
+     hexactpos 0
+     vexactpos 0
+     hexactsize 0
+     vexactsize 0
+     style Default
+     text "UNLOCK (1 PT)"
+    }
+    TextWidgetClass PerkText_7 {
+     position 0.04 0.690
+     size 0.62 0.07
+     hexactpos 0
+     vexactpos 0
+     hexactsize 0
+     vexactsize 0
+     text "Efficient Engineering (2x copper wire, stronger reinforce kits)"
+     font "gui/fonts/sdf_MetronBook24"
+     "exact text" 1
+     "exact text size" 15
+     "text valign" center
+    }
+    ButtonWidgetClass BtnPerk_7 {
+     position 0.70 0.690
+     size 0.26 0.07
+     hexactpos 0
+     vexactpos 0
+     hexactsize 0
+     vexactsize 0
+     style Default
+     text "UNLOCK (1 PT)"
+    }
+    TextWidgetClass PerkText_8 {
+     position 0.04 0.775
+     size 0.62 0.07
+     hexactpos 0
+     vexactpos 0
+     hexactsize 0
+     vexactsize 0
+     text "Long-Range Alarm (Placed alarms scan 40 m instead of 25 m)"
+     font "gui/fonts/sdf_MetronBook24"
+     "exact text" 1
+     "exact text size" 15
+     "text valign" center
+    }
+    ButtonWidgetClass BtnPerk_8 {
+     position 0.70 0.775
+     size 0.26 0.07
      hexactpos 0
      vexactpos 0
      hexactsize 0
@@ -175,13 +244,13 @@ FrameWidgetClass rootFrame {
     }
     TextWidgetClass FooterText {
      color 0.65 0.68 0.72 1
-     position 0.04 0.80
-     size 0.92 0.12
+     position 0.04 0.90
+     size 0.92 0.07
      hexactpos 0
      vexactpos 0
      hexactsize 0
      vexactsize 0
-     text "Press K or click CLOSE to exit. Progress saves automatically on the server."
+     text "Press K, ESC or CLOSE to exit. Progress saves automatically on the server."
      font "gui/fonts/sdf_MetronBook24"
      "exact text" 1
      "exact text size" 14

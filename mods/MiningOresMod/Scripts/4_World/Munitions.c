@@ -1,11 +1,12 @@
-// Place this file in: P:\MiningOresMod\Scripts\4_World\Munitions.c
+// P:\MiningOresMod\Scripts\4_World\Munitions.c
 //
 // System 1 of 3: Black Powder & Munitions
-// Works seamlessly with MiningOres.c, ForgeAndAnvil.c, and SkillSystem.c
-// AI Survivors safe: SkillManager.AwardXP already guards against AI identities.
+//   Ore_Sulfur + Ore_Saltpeter -> BlackPowder (at Reloading_Station)
+//   Ingot + BlackPowder        -> ammo boxes / grenade (at Reloading_Station)
+// Ingot_Base already carries ActionCraftMunitions (see ForgeAndAnvil.c).
 
 // ======================================================================
-// 1. New Ore & Ingredient Item Classes
+// 1. Items
 // ======================================================================
 class Ore_Sulfur extends Ore_Base
 {
@@ -30,23 +31,14 @@ class BlackPowder extends ItemBase
     override bool IsSplitable() { return true; }
 };
 
+// Not used by any recipe yet (reserved for future reloading recipes)
 class Brass_Casing extends ItemBase
 {
     override bool IsSplitable() { return true; }
 };
 
-// Allow ingots held in hands to craft ammo/explosives at Reloading_Station
-modded class Ingot_Base
-{
-    override void SetActions()
-    {
-        super.SetActions();
-        AddAction(ActionCraftMunitions);
-    }
-};
-
 // ======================================================================
-// 2. New Mineable Rock Node Classes (auto-mined by ActionMineOreRock)
+// 2. Rock nodes (mined with the normal ActionMineOreRock)
 // ======================================================================
 class MiningRock_Sulfur extends MiningRock_Base
 {
@@ -73,83 +65,17 @@ class MiningRock_Saltpeter extends MiningRock_Base
 };
 
 // ======================================================================
-// 3. Placeable Reloading Bench (Kit -> Station)
+// 3. Reloading Bench
 // ======================================================================
-class Reloading_Kit extends ItemBase
+class Reloading_Kit extends MOM_KitBase
 {
-    override bool IsBasebuildingKit() { return true; }
-    override bool IsDeployable() { return true; }
-
-    override void SetActions()
-    {
-        super.SetActions();
-        AddAction(ActionTogglePlaceObject);
-        AddAction(ActionPlaceObject);
-    }
-
-    override void OnPlacementComplete(Man player, vector position = "0 0 0", vector orientation = "0 0 0")
-    {
-        super.OnPlacementComplete(player, position, orientation);
-
-        if (GetGame().IsServer())
-        {
-            Object station = GetGame().CreateObjectEx("Reloading_Station", position, ECE_PLACE_ON_SURFACE);
-            if (station)
-            {
-                station.SetOrientation(orientation);
-                station.Update();
-                GetGame().ObjectDelete(this);
-            }
-        }
-    }
+    override string GetStationType() { return "Reloading_Station"; }
 };
 
-class Reloading_Station extends ItemBase
-{
-    override bool CanPutInCargo(EntityAI parent) { return false; }
-    override bool CanPutIntoHands(EntityAI parent) { return false; }
-};
+class Reloading_Station extends MOM_StationBase {};
 
 // ======================================================================
-// 4. Helper: Inventory Search & Consume by ClassName
-// ======================================================================
-class MunitionsHelper
-{
-    static ItemBase FindItemInInventory(PlayerBase player, string className)
-    {
-        if (!player) return null;
-
-        array<EntityAI> items = new array<EntityAI>;
-        player.GetInventory().EnumerateInventory(InventoryTraversalType.PREORDER, items);
-
-        foreach (EntityAI ent : items)
-        {
-            if (ent && ent.IsKindOf(className))
-            {
-                ItemBase ib = ItemBase.Cast(ent);
-                if (ib && !ib.IsRuined() && ib.GetQuantity() > 0)
-                {
-                    return ib;
-                }
-            }
-        }
-        return null;
-    }
-
-    static bool ConsumeOne(ItemBase item)
-    {
-        if (!item || item.GetQuantity() <= 0) return false;
-        item.AddQuantity(-1);
-        if (item.GetQuantity() <= 0)
-        {
-            GetGame().ObjectDelete(item);
-        }
-        return true;
-    }
-};
-
-// ======================================================================
-// 5. Action: Mix Sulfur + Saltpeter -> Black Powder at Reloading Bench
+// 4. Mix Sulfur + Saltpeter -> Black Powder
 // ======================================================================
 class ActionMakeBlackPowderCB : ActionContinuousBaseCB
 {
@@ -177,21 +103,21 @@ class ActionMakeBlackPowder : ActionContinuousBase
         m_ConditionItem = new CCINonRuined;
     }
 
+    static string GetPartnerOre(ItemBase held)
+    {
+        if (!held) return "";
+        if (held.IsKindOf("Ore_Sulfur"))    return "Ore_Saltpeter";
+        if (held.IsKindOf("Ore_Saltpeter")) return "Ore_Sulfur";
+        return "";
+    }
+
     override bool ActionCondition(PlayerBase player, ActionTarget target, ItemBase item)
     {
-        if (!player || !item) return false;
+        if (!Reloading_Station.Cast(target.GetObject()))
+            return false;
 
-        Reloading_Station bench = Reloading_Station.Cast(target.GetObject());
-        if (!bench) return false;
-
-        bool isSulfur = item.IsKindOf("Ore_Sulfur");
-        bool isSaltpeter = item.IsKindOf("Ore_Saltpeter");
-        if (!isSulfur && !isSaltpeter) return false;
-
-        string neededOther = "Ore_Saltpeter";
-        if (isSaltpeter) neededOther = "Ore_Sulfur";
-
-        return MunitionsHelper.FindItemInInventory(player, neededOther) != null;
+        string partner = GetPartnerOre(item);
+        return partner != "" && MOM_Util.FindItem(player, partner) != null;
     }
 
     override void OnFinishProgressServer(ActionData action_data)
@@ -199,44 +125,33 @@ class ActionMakeBlackPowder : ActionContinuousBase
         PlayerBase player = action_data.m_Player;
         ItemBase held = action_data.m_MainItem;
         Reloading_Station bench = Reloading_Station.Cast(action_data.m_Target.GetObject());
-        if (!player || !held || !bench) return;
+        if (!bench)
+            return;
 
-        string neededOther = "Ore_Saltpeter";
-        if (held.IsKindOf("Ore_Saltpeter")) neededOther = "Ore_Sulfur";
+        string partner = GetPartnerOre(held);
+        ItemBase other = MOM_Util.FindItem(player, partner);
+        if (partner == "" || !other)
+            return;
 
-        ItemBase other = MunitionsHelper.FindItemInInventory(player, neededOther);
-        if (!other) return;
+        MOM_Util.Consume(held, 1);
+        MOM_Util.Consume(other, 1);
 
-        MunitionsHelper.ConsumeOne(held);
-        MunitionsHelper.ConsumeOne(other);
-
+        // Perk: gunsmith_bulk -> 3 powder instead of 2
         int yieldQty = 2;
         if (SkillManager.HasPerk(player, "gunsmith_bulk"))
-        {
             yieldQty = 3;
-        }
 
-        vector spawnPos = bench.GetPosition() + Vector(Math.RandomFloat(-0.35, 0.35), 0.15, Math.RandomFloat(-0.35, 0.35));
-        spawnPos[1] = GetGame().SurfaceY(spawnPos[0], spawnPos[2]);
-
-        Object bpObj = GetGame().CreateObjectEx("BlackPowder", spawnPos, ECE_PLACE_ON_SURFACE);
-        ItemBase bpItem = ItemBase.Cast(bpObj);
-        if (bpItem)
-        {
-            bpItem.SetQuantity(yieldQty);
-        }
-
+        MOM_Util.SpawnNear(bench, "BlackPowder", 0.35, yieldQty);
         SkillManager.AwardXP(player, "Gunsmithing", 20);
     }
 };
 
 // ======================================================================
-// 6. Action: Craft Ammo / Grenades from Ingot + Black Powder at Bench
-//    Recipes (easily edit or expand below):
-//      - 1x Ingot_Copper + 1x BlackPowder -> AmmoBox_762x39_20Rnd
-//      - 1x Ingot_Bronze + 1x BlackPowder -> AmmoBox_556x45_20Rnd
-//      - 1x Ingot_Iron   + 1x BlackPowder -> AmmoBox_308Win_20Rnd
-//      - 1x Ingot_Steel  + 1x BlackPowder -> M67Grenade
+// 5. Ingot + Black Powder -> ammo / grenade
+//      Ingot_Copper + 1 powder -> AmmoBox_762x39_20Rnd
+//      Ingot_Bronze + 1 powder -> AmmoBox_556x45_20Rnd
+//      Ingot_Iron   + 1 powder -> AmmoBox_308Win_20Rnd
+//      Ingot_Steel  + 2 powder -> M67Grenade   (requires the "Advanced Munitions" blueprint)
 // ======================================================================
 class ActionCraftMunitionsCB : ActionContinuousBaseCB
 {
@@ -264,16 +179,18 @@ class ActionCraftMunitions : ActionContinuousBase
         m_ConditionItem = new CCINonRuined;
     }
 
-    bool GetMunitionsRecipe(ItemBase ingot, out string resultClass, out int powderCost)
+    static bool GetMunitionsRecipe(ItemBase ingot, out string resultClass, out int powderCost, out string requiredBlueprint)
     {
         resultClass = "";
         powderCost = 1;
-        if (!ingot) return false;
+        requiredBlueprint = "";
+        if (!ingot)
+            return false;
 
         if (ingot.IsKindOf("Ingot_Copper")) { resultClass = "AmmoBox_762x39_20Rnd"; powderCost = 1; return true; }
         if (ingot.IsKindOf("Ingot_Bronze")) { resultClass = "AmmoBox_556x45_20Rnd"; powderCost = 1; return true; }
         if (ingot.IsKindOf("Ingot_Iron"))   { resultClass = "AmmoBox_308Win_20Rnd"; powderCost = 1; return true; }
-        if (ingot.IsKindOf("Ingot_Steel"))  { resultClass = "M67Grenade";           powderCost = 2; return true; }
+        if (ingot.IsKindOf("Ingot_Steel"))  { resultClass = "M67Grenade"; powderCost = 2; requiredBlueprint = "bp_munitions_ap"; return true; }
         return false;
     }
 
@@ -281,29 +198,25 @@ class ActionCraftMunitions : ActionContinuousBase
     {
         string resultClass;
         int powderCost;
-        if (GetMunitionsRecipe(item, resultClass, powderCost))
-        {
+        string bp;
+        if (GetMunitionsRecipe(item, resultClass, powderCost, bp))
             m_Text = "Craft " + MiscGameplayFunctions.GetItemDisplayName(resultClass) + " (" + powderCost.ToString() + " Powder)";
-        }
         else
-        {
             m_Text = "Craft Munitions";
-        }
     }
 
     override bool ActionCondition(PlayerBase player, ActionTarget target, ItemBase item)
     {
-        if (!player || !item) return false;
-
-        Reloading_Station bench = Reloading_Station.Cast(target.GetObject());
-        if (!bench) return false;
+        if (!Reloading_Station.Cast(target.GetObject()))
+            return false;
 
         string resultClass;
         int powderCost;
-        if (!GetMunitionsRecipe(item, resultClass, powderCost)) return false;
+        string bp;
+        if (!GetMunitionsRecipe(item, resultClass, powderCost, bp))
+            return false;
 
-        ItemBase powder = MunitionsHelper.FindItemInInventory(player, "BlackPowder");
-        return powder && powder.GetQuantity() >= powderCost;
+        return MOM_Util.HasEnough(MOM_Util.FindItem(player, "BlackPowder"), powderCost);
     }
 
     override void OnFinishProgressServer(ActionData action_data)
@@ -311,50 +224,33 @@ class ActionCraftMunitions : ActionContinuousBase
         PlayerBase player = action_data.m_Player;
         ItemBase ingot = action_data.m_MainItem;
         Reloading_Station bench = Reloading_Station.Cast(action_data.m_Target.GetObject());
-        if (!player || !ingot || !bench) return;
+        if (!bench)
+            return;
 
         string resultClass;
         int powderCost;
-        if (!GetMunitionsRecipe(ingot, resultClass, powderCost)) return;
+        string bp;
+        if (!GetMunitionsRecipe(ingot, resultClass, powderCost, bp))
+            return;
 
-        ItemBase powder = MunitionsHelper.FindItemInInventory(player, "BlackPowder");
-        if (!powder || powder.GetQuantity() < powderCost) return;
+        ItemBase powder = MOM_Util.FindItem(player, "BlackPowder");
+        if (!MOM_Util.HasEnough(powder, powderCost))
+            return;
 
-        // Consume ingot + black powder
-        MunitionsHelper.ConsumeOne(ingot);
-        powder.AddQuantity(-powderCost);
-        if (powder.GetQuantity() <= 0)
-        {
-            GetGame().ObjectDelete(powder);
-        }
+        if (!BlueprintManager.RequireBlueprint(player, bp))
+            return;
 
-        // Spawn crafted ammo box or grenade
+        MOM_Util.Consume(ingot, 1);
+        MOM_Util.Consume(powder, powderCost);
+
+        // Perk: gunsmith_bulk -> 35% chance for a bonus result
         int spawnCount = 1;
         if (SkillManager.HasPerk(player, "gunsmith_bulk") && Math.RandomFloat01() < 0.35)
-        {
             spawnCount = 2;
-        }
 
         for (int i = 0; i < spawnCount; i++)
-        {
-            vector spawnPos = bench.GetPosition() + Vector(Math.RandomFloat(-0.4, 0.4), 0.15, Math.RandomFloat(-0.4, 0.4));
-            spawnPos[1] = GetGame().SurfaceY(spawnPos[0], spawnPos[2]);
-            GetGame().CreateObjectEx(resultClass, spawnPos, ECE_PLACE_ON_SURFACE);
-        }
+            MOM_Util.SpawnNear(bench, resultClass, 0.4);
 
         SkillManager.AwardXP(player, "Gunsmithing", 35);
-    }
-};
-
-// ======================================================================
-// 7. Register New Actions
-// ======================================================================
-modded class ActionConstructor
-{
-    override void RegisterActions(TTypenameArray actions)
-    {
-        super.RegisterActions(actions);
-        actions.Insert(ActionMakeBlackPowder);
-        actions.Insert(ActionCraftMunitions);
     }
 };

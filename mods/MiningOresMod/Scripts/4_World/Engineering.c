@@ -1,11 +1,13 @@
-// Place this file in: P:\MiningOresMod\Scripts\4_World\Engineering.c
+// P:\MiningOresMod\Scripts\4_World\Engineering.c
 //
 // System 3 of 3: Engineering & Power
-// Includes Copper Wire, Engineering Bench, Motion Alarm Beacon (detects both
-// players and AI Survivors), and Base Reinforcement Kit.
+//   Ingot_Copper               -> Copper_Wire
+//   Ingot_Iron  + Copper_Wire  -> Base_Alarm_Kit
+//   Ingot_Steel + Copper_Wire  -> Base_ReinforceKit (requires the Reinforced Gates blueprint)
+// Ingot_Base already carries ActionCraftEngineering (see ForgeAndAnvil.c).
 
 // ======================================================================
-// 1. Engineering Items & Hook Ingots
+// 1. Items
 // ======================================================================
 class Copper_Wire extends ItemBase
 {
@@ -23,95 +25,32 @@ class Base_ReinforceKit extends ItemBase
     }
 };
 
-// Allow ingots held in hands to craft engineering items at Engineering_Station
-modded class Ingot_Base
+// ======================================================================
+// 2. Engineering Bench
+// ======================================================================
+class Engineering_Kit extends MOM_KitBase
 {
-    override void SetActions()
+    override string GetStationType() { return "Engineering_Station"; }
+};
+
+class Engineering_Station extends MOM_StationBase {};
+
+// ======================================================================
+// 3. Motion alarm (detects players AND AI Survivors)
+// ======================================================================
+class Base_Alarm_Kit extends MOM_KitBase
+{
+    override string GetStationType() { return "Base_Alarm"; }
+
+    override void OnStationPlaced(EntityAI station, PlayerBase player)
     {
-        super.SetActions();
-        AddAction(ActionCraftEngineering);
+        Base_Alarm alarm = Base_Alarm.Cast(station);
+        if (alarm && SkillManager.IsRealPlayer(player))
+            alarm.SetOwner(player);
     }
 };
 
-// ======================================================================
-// 2. Placeable Engineering Bench (Kit -> Station)
-// ======================================================================
-class Engineering_Kit extends ItemBase
-{
-    override bool IsBasebuildingKit() { return true; }
-    override bool IsDeployable() { return true; }
-
-    override void SetActions()
-    {
-        super.SetActions();
-        AddAction(ActionTogglePlaceObject);
-        AddAction(ActionPlaceObject);
-    }
-
-    override void OnPlacementComplete(Man player, vector position = "0 0 0", vector orientation = "0 0 0")
-    {
-        super.OnPlacementComplete(player, position, orientation);
-
-        if (GetGame().IsServer())
-        {
-            Object station = GetGame().CreateObjectEx("Engineering_Station", position, ECE_PLACE_ON_SURFACE);
-            if (station)
-            {
-                station.SetOrientation(orientation);
-                station.Update();
-                GetGame().ObjectDelete(this);
-            }
-        }
-    }
-};
-
-class Engineering_Station extends ItemBase
-{
-    override bool CanPutInCargo(EntityAI parent) { return false; }
-    override bool CanPutIntoHands(EntityAI parent) { return false; }
-};
-
-// ======================================================================
-// 3. Placeable Base Motion Alarm (Detects Players & AI Survivors)
-// ======================================================================
-class Base_Alarm_Kit extends ItemBase
-{
-    override bool IsBasebuildingKit() { return true; }
-    override bool IsDeployable() { return true; }
-
-    override void SetActions()
-    {
-        super.SetActions();
-        AddAction(ActionTogglePlaceObject);
-        AddAction(ActionPlaceObject);
-    }
-
-    override void OnPlacementComplete(Man player, vector position = "0 0 0", vector orientation = "0 0 0")
-    {
-        super.OnPlacementComplete(player, position, orientation);
-
-        if (GetGame().IsServer())
-        {
-            Object obj = GetGame().CreateObjectEx("Base_Alarm", position, ECE_PLACE_ON_SURFACE);
-            Base_Alarm alarm = Base_Alarm.Cast(obj);
-            if (alarm)
-            {
-                alarm.SetOrientation(orientation);
-                alarm.Update();
-
-                PlayerBase pb = PlayerBase.Cast(player);
-                if (SkillManager.IsRealPlayer(pb))
-                {
-                    alarm.SetOwner(pb);
-                }
-
-                GetGame().ObjectDelete(this);
-            }
-        }
-    }
-};
-
-class Base_Alarm extends ItemBase
+class Base_Alarm extends MOM_StationBase
 {
     protected string m_OwnerSteamID;
     protected float m_ScanRadius;
@@ -126,74 +65,82 @@ class Base_Alarm extends ItemBase
         m_LastAlertTime = -999.0;
 
         if (GetGame().IsServer())
-        {
-            GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.ScanPerimeter, SCAN_INTERVAL_MS, true);
-        }
+            GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(ScanPerimeter, SCAN_INTERVAL_MS, true);
     }
 
     void ~Base_Alarm()
     {
-        if (GetGame() && GetGame().IsServer())
-        {
-            GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Remove(this.ScanPerimeter);
-        }
+        if (GetGame())
+            GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Remove(ScanPerimeter);
     }
 
     void SetOwner(PlayerBase owner)
     {
-        if (!owner || !SkillManager.IsRealPlayer(owner)) return;
+        if (!SkillManager.IsRealPlayer(owner))
+            return;
 
         m_OwnerSteamID = owner.GetIdentity().GetPlainId();
+
+        // Perk: eng_range -> 40 m instead of 25 m (locked in when the alarm is placed)
+        m_ScanRadius = 25.0;
         if (SkillManager.HasPerk(owner, "eng_range"))
-        {
             m_ScanRadius = 40.0;
-        }
-        else
-        {
-            m_ScanRadius = 25.0;
-        }
     }
 
-    override bool CanPutInCargo(EntityAI parent) { return false; }
-    override bool CanPutIntoHands(EntityAI parent) { return false; }
+    // Persist owner + radius; previously the alarm forgot its owner on every restart
+    override void OnStoreSave(ParamsWriteContext ctx)
+    {
+        super.OnStoreSave(ctx);
+        ctx.Write(m_OwnerSteamID);
+        ctx.Write(m_ScanRadius);
+    }
+
+    override bool OnStoreLoad(ParamsReadContext ctx, int version)
+    {
+        if (!super.OnStoreLoad(ctx, version))
+            return false;
+
+        if (!ctx.Read(m_OwnerSteamID))
+            m_OwnerSteamID = "";
+        if (!ctx.Read(m_ScanRadius))
+            m_ScanRadius = 25.0;
+
+        return true;
+    }
 
     void ScanPerimeter()
     {
-        if (!GetGame().IsServer() || m_OwnerSteamID == "") return;
+        if (!GetGame().IsServer() || m_OwnerSteamID == "" || IsRuined())
+            return;
 
         float nowSec = GetGame().GetTime() * 0.001;
-        if ((nowSec - m_LastAlertTime) < ALERT_COOLDOWN_SEC) return;
+        if ((nowSec - m_LastAlertTime) < ALERT_COOLDOWN_SEC)
+            return;
 
         array<Object> nearby = new array<Object>;
         GetGame().GetObjectsAtPosition(GetPosition(), m_ScanRadius, nearby, null);
 
-        bool intruderDetected = false;
-        string intruderType = "Intruder";
-
+        string intruderType = "";
         foreach (Object obj : nearby)
         {
             PlayerBase pb = PlayerBase.Cast(obj);
-            if (!pb || !pb.IsAlive()) continue;
-
-            // Skip owner
-            if (SkillManager.IsRealPlayer(pb) && pb.GetIdentity().GetPlainId() == m_OwnerSteamID)
-            {
+            if (!pb || !pb.IsAlive())
                 continue;
-            }
 
-            intruderDetected = true;
             if (!SkillManager.IsRealPlayer(pb))
             {
                 intruderType = "AI Survivor";
+                break;
             }
-            else
+
+            if (pb.GetIdentity().GetPlainId() != m_OwnerSteamID)
             {
                 intruderType = "Player";
+                break;
             }
-            break;
         }
 
-        if (intruderDetected)
+        if (intruderType != "")
         {
             m_LastAlertTime = nowSec;
             NotifyOwner("[Base Alarm] " + intruderType + " detected near your base!");
@@ -219,48 +166,7 @@ class Base_Alarm extends ItemBase
 };
 
 // ======================================================================
-// 4. Helper: Inventory Search & Safe Consume
-// ======================================================================
-class EngineeringHelper
-{
-    static ItemBase FindItem(PlayerBase player, string className)
-    {
-        if (!player) return null;
-
-        array<EntityAI> items = new array<EntityAI>;
-        player.GetInventory().EnumerateInventory(InventoryTraversalType.PREORDER, items);
-
-        foreach (EntityAI ent : items)
-        {
-            if (ent && ent.IsKindOf(className))
-            {
-                ItemBase ib = ItemBase.Cast(ent);
-                if (ib && !ib.IsRuined() && ib.GetQuantity() > 0)
-                {
-                    return ib;
-                }
-            }
-        }
-        return null;
-    }
-
-    static void ConsumeOne(ItemBase item)
-    {
-        if (!item) return;
-        item.AddQuantity(-1);
-        if (item.GetQuantity() <= 0)
-        {
-            GetGame().ObjectDelete(item);
-        }
-    }
-};
-
-// ======================================================================
-// 5. Action: Craft Wiring, Base Alarm & Reinforce Kit at Bench
-//    Recipes:
-//      - Ingot_Copper               -> Copper_Wire       (+15 XP)
-//      - Ingot_Iron  + Copper_Wire  -> Base_Alarm_Kit    (+35 XP)
-//      - Ingot_Steel + Copper_Wire  -> Base_ReinforceKit (+40 XP)
+// 4. Craft at the Engineering Bench
 // ======================================================================
 class ActionCraftEngineeringCB : ActionContinuousBaseCB
 {
@@ -288,36 +194,23 @@ class ActionCraftEngineering : ActionContinuousBase
         m_ConditionItem = new CCINonRuined;
     }
 
-    bool GetEngineeringRecipe(PlayerBase player, ItemBase held, out string resultClass, out bool needsWire, out int xpReward)
+    static bool GetEngineeringRecipe(PlayerBase player, ItemBase held, out string resultClass, out bool needsWire, out int xpReward, out string requiredBlueprint)
     {
         resultClass = "";
         needsWire = false;
         xpReward = 0;
+        requiredBlueprint = "";
 
-        if (!player || !held) return false;
+        if (!player || !held)
+            return false;
 
-        if (held.IsKindOf("Ingot_Copper"))
-        {
-            resultClass = "Copper_Wire";
-            needsWire = false;
-            xpReward = 15;
-            return true;
-        }
-        if (held.IsKindOf("Ingot_Iron"))
-        {
-            resultClass = "Base_Alarm_Kit";
-            needsWire = true;
-            xpReward = 35;
-            return EngineeringHelper.FindItem(player, "Copper_Wire") != null;
-        }
-        if (held.IsKindOf("Ingot_Steel"))
-        {
-            resultClass = "Base_ReinforceKit";
-            needsWire = true;
-            xpReward = 40;
-            return EngineeringHelper.FindItem(player, "Copper_Wire") != null;
-        }
-        return false;
+        if (held.IsKindOf("Ingot_Copper"))     { resultClass = "Copper_Wire";       xpReward = 15; }
+        else if (held.IsKindOf("Ingot_Iron"))  { resultClass = "Base_Alarm_Kit";    xpReward = 35; needsWire = true; }
+        else if (held.IsKindOf("Ingot_Steel")) { resultClass = "Base_ReinforceKit"; xpReward = 40; needsWire = true; requiredBlueprint = "bp_reinforced_gate"; }
+        else
+            return false;
+
+        return !needsWire || MOM_Util.FindItem(player, "Copper_Wire") != null;
     }
 
     override void OnActionInfoUpdate(PlayerBase player, ActionTarget target, ItemBase item)
@@ -325,27 +218,23 @@ class ActionCraftEngineering : ActionContinuousBase
         string resultClass;
         bool needsWire;
         int xpReward;
-        if (GetEngineeringRecipe(player, item, resultClass, needsWire, xpReward))
-        {
+        string bp;
+        if (GetEngineeringRecipe(player, item, resultClass, needsWire, xpReward, bp))
             m_Text = "Craft " + MiscGameplayFunctions.GetItemDisplayName(resultClass);
-        }
         else
-        {
             m_Text = "Craft Engineering Item";
-        }
     }
 
     override bool ActionCondition(PlayerBase player, ActionTarget target, ItemBase item)
     {
-        if (!player || !item) return false;
-
-        Engineering_Station bench = Engineering_Station.Cast(target.GetObject());
-        if (!bench) return false;
+        if (!Engineering_Station.Cast(target.GetObject()))
+            return false;
 
         string resultClass;
         bool needsWire;
         int xpReward;
-        return GetEngineeringRecipe(player, item, resultClass, needsWire, xpReward);
+        string bp;
+        return GetEngineeringRecipe(player, item, resultClass, needsWire, xpReward, bp);
     }
 
     override void OnFinishProgressServer(ActionData action_data)
@@ -353,40 +242,47 @@ class ActionCraftEngineering : ActionContinuousBase
         PlayerBase player = action_data.m_Player;
         ItemBase held = action_data.m_MainItem;
         Engineering_Station bench = Engineering_Station.Cast(action_data.m_Target.GetObject());
-        if (!player || !held || !bench) return;
+        if (!bench)
+            return;
 
         string resultClass;
         bool needsWire;
         int xpReward;
-        if (!GetEngineeringRecipe(player, held, resultClass, needsWire, xpReward)) return;
+        string bp;
+        if (!GetEngineeringRecipe(player, held, resultClass, needsWire, xpReward, bp))
+            return;
 
-        EngineeringHelper.ConsumeOne(held);
+        if (!BlueprintManager.RequireBlueprint(player, bp))
+            return;
+
+        // Check the wire BEFORE consuming anything (the old code ate the ingot first)
+        ItemBase wire = null;
         if (needsWire)
         {
-            ItemBase wire = EngineeringHelper.FindItem(player, "Copper_Wire");
-            if (!wire) return;
-            EngineeringHelper.ConsumeOne(wire);
+            wire = MOM_Util.FindItem(player, "Copper_Wire");
+            if (!wire)
+                return;
         }
 
+        MOM_Util.Consume(held, 1);
+        if (wire)
+            MOM_Util.Consume(wire, 1);
+
+        // Perk: eng_efficient -> 2 copper wire per ingot
         int spawnCount = 1;
         if (resultClass == "Copper_Wire" && SkillManager.HasPerk(player, "eng_efficient"))
-        {
             spawnCount = 2;
-        }
 
         for (int i = 0; i < spawnCount; i++)
-        {
-            vector spawnPos = bench.GetPosition() + Vector(Math.RandomFloat(-0.35, 0.35), 0.15, Math.RandomFloat(-0.35, 0.35));
-            spawnPos[1] = GetGame().SurfaceY(spawnPos[0], spawnPos[2]);
-            GetGame().CreateObjectEx(resultClass, spawnPos, ECE_PLACE_ON_SURFACE);
-        }
+            MOM_Util.SpawnNear(bench, resultClass, 0.35);
 
         SkillManager.AwardXP(player, "Engineering", xpReward);
     }
 };
 
 // ======================================================================
-// 6. Action: Reinforce Base Building Structures (Fence / Gate / Tower)
+// 5. Reinforce vanilla base-building structures (fence / gate / watchtower)
+//    NOTE: BaseBuildingPlus structures may not inherit from BaseBuildingBase - test in game.
 // ======================================================================
 class ActionReinforceBaseCB : ActionContinuousBaseCB
 {
@@ -416,10 +312,10 @@ class ActionReinforceBase : ActionContinuousBase
 
     override bool ActionCondition(PlayerBase player, ActionTarget target, ItemBase item)
     {
-        if (!player || !item || !item.IsKindOf("Base_ReinforceKit")) return false;
+        if (!item || !item.IsKindOf("Base_ReinforceKit"))
+            return false;
 
-        BaseBuildingBase bbb = BaseBuildingBase.Cast(target.GetObject());
-        return bbb != null;
+        return BaseBuildingBase.Cast(target.GetObject()) != null;
     }
 
     override void OnFinishProgressServer(ActionData action_data)
@@ -427,29 +323,15 @@ class ActionReinforceBase : ActionContinuousBase
         PlayerBase player = action_data.m_Player;
         ItemBase kit = action_data.m_MainItem;
         BaseBuildingBase bbb = BaseBuildingBase.Cast(action_data.m_Target.GetObject());
-        if (!player || !kit || !bbb) return;
+        if (!kit || !bbb)
+            return;
 
         float boost = 250.0;
         if (SkillManager.HasPerk(player, "eng_efficient"))
-        {
             boost = 400.0;
-        }
 
         bbb.AddHealth("", "Health", boost);
-        EngineeringHelper.ConsumeOne(kit);
+        MOM_Util.Consume(kit, 1);
         SkillManager.AwardXP(player, "Engineering", 30);
-    }
-};
-
-// ======================================================================
-// 7. Register New Actions
-// ======================================================================
-modded class ActionConstructor
-{
-    override void RegisterActions(TTypenameArray actions)
-    {
-        super.RegisterActions(actions);
-        actions.Insert(ActionCraftEngineering);
-        actions.Insert(ActionReinforceBase);
     }
 };

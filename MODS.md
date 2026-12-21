@@ -19,6 +19,27 @@ All mods below are sourced from the Steam Workshop for **PC**.
 | 13 | **Trader** (by Dr-J0nes) | `1590841260` | Safe-zone Trading Posts and high-risk Black Market trader |
 | 14 | **SF KOTH** | `3726971390` | Dynamic King of the Hill events with loot crates & hazards |
 
+> Workshop IDs above were copied from the planning notes and have **not** been re-checked. Before first boot,
+> open each one on the Steam Workshop and confirm the name/author, then make the `@folder` names in `start.bat`
+> match what's on disk and copy every mod's `.bikey` into the server's `keys\` folder.
+
+## Phase 2 — MiningOresMod + AI Survivors (not active yet)
+
+These are already listed (commented out) in `start.bat`. Enable only after the custom mod is built.
+
+| Load Order | Mod Name | Workshop ID | Purpose |
+| :--- | :--- | :--- | :--- |
+| after 6 | **DayZ-Expansion-AI** | *(look up)* | Required by AI Survivors |
+| after 6 | **DayZ-Expansion-BaseBuilding** | *(look up)* | Required by AI Survivors v0.3.1+ |
+| last | **@MiningOresMod** | local build | Custom mod in [`mods/MiningOresMod`](mods/MiningOresMod/README.md) |
+| `-servermod` | **AI Survivors** | `3841359763` | Server-side AI survivor groups |
+
+**Compatibility to test before going live:**
+- Expansion-BaseBuilding alongside **BaseBuildingPlus** and **Code Lock** (overlapping base-building/lock systems).
+- Two progression systems: **Zens Skill Perk Tree** (key `U`) and MiningOresMod's skill tree (key `K`).
+- **Trader** (Dr-J0nes) is an older mod; Expansion-Market is the Expansion-native alternative if Trader breaks on the current DayZ version.
+- No admin tool is in the list yet, but the test plans assume one (e.g. VPP Admin Tools).
+
 ## Planned Economy & Quest Loop
 1. **Build & Defend:** Establish bases using **BaseBuildingPlus**, **Code Lock**, and **MMG Base Storage**. Upgrade from Tier 1 Wood up to Tier 3 Concrete to resist raiders.
 2. **Survival Progression:** Level up perks via **Zens Skill Perk Tree** (with potential custom perks added later via DayZ Tools).

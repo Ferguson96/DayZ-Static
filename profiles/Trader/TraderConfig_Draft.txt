@@ -25,14 +25,14 @@
 
     <Category> Mid-Tier Gear
         AssaultBag_Green,               *,      900,    300
-        IJ70,                           W,      800,    250
+        MakarovIJ70,                    W,      800,    250
         Mag_IJ70_8Rnd,                  M,      200,    60
 
 <Trader> Black Market (No Safe Zone)
     <Category> High-Tier Weapons
         M4A1,                           W,      18000,  6000
         AKM,                            W,      15000,  5000
-        LAR,                            W,      28000,  9500
+        FAL,                            W,      28000,  9500
         SVD,                            W,      25000,  8500
 
     <Category> Armor & Optics

@@ -24,7 +24,7 @@ Reference sheet for configuring **SF KOTH** (`3726971390`) after first server la
 - **Explosives:** `2x M67Grenade` or `RGD5Grenade`
 
 ### Tier 2 — NW Events (NWAF / Tisy)
-- **Weapons:** `LAR`, `SVD` + optics/mags
+- **Weapons:** `FAL` (LAR), `SVD` + optics/mags
 - **Gear:** `PlateCarrierVest`, `NVGoggles`, high-tier storage (`SeaChest`)
 - **Explosives / Raid Kit:** `Plastic_Explosive`, `RemoteDetonator`, `ClaymoreMine`
 - **Bonus Economy Drop:** `1x` packaged drug brick to cash in at the Black Market

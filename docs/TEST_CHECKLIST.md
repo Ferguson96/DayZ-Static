@@ -8,6 +8,10 @@ Tick a box once it works in game. If something fails, note what happened and sav
 - [x] Server boots and can be joined with all 16 mods
 - [x] VPP Admin Tools opens
 
+## 0. Quick install (covers the setup for sections 1, 5 and 6)
+- [ ] Close the server, unzip `DayZ-Update.zip`, and run `1-INSTALL.bat`. It backs up, installs the loot, Trader and quest files, and offers to reset the test world
+- [ ] After testing, run `2-COLLECT-FILES.bat` and send Claude the zip it makes (newest log, KOTH and BBP settings)
+
 ## 1. Loot update (do this first)
 Setup: `cfgeconomycore.xml` sits directly in the server's `mpmissions\dayzOffline.chernarusplus`, and its `custom` folder has 8 `types_...` files.
 - [ ] Stop the server, delete `storage_1` (wipes the test world), start it again, and join

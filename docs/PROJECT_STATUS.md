@@ -44,7 +44,7 @@ Custom mod (Phase 2): see [`mods/MiningOresMod/README.md`](../mods/MiningOresMod
 - **Trader file format**: Dr-J0nes' Trader also needs the currency header and its other files
   (`TraderObjects.txt`, `TraderVariables.txt`). Start from the example files shipped with the mod.
 - **MiningOresMod** was checked line by line against the 1.30 scripts, but only Workbench / a real boot can prove it compiles.
-- **Mining rock coordinates** are placeholders that may land inside buildings or forests.
+- **Mining rock coordinates** come from vanilla map data and the script looks for clear ground, but nobody has walked them in-game yet.
 
 ## Gameplay notes worth a decision
 
@@ -62,4 +62,4 @@ Custom mod (Phase 2): see [`mods/MiningOresMod/README.md`](../mods/MiningOresMod
 4. Boot once with only CF + Dabs + Expansion to confirm the base works, then add the rest a few at a time.
 5. Read the server `.RPT` for errors; then fill in Trader/KOTH/Quest configs from the generated profile files.
 6. Phase 2: install DayZ Tools, pack `mods/MiningOresMod`, fix compile errors, run the test table in its README.
-7. Decide how players get station kits (Trader, loot or recipe) and pick real rock coordinates.
+7. Decide how players get station kits (Trader, loot or recipe) and check the mining sites in-game.

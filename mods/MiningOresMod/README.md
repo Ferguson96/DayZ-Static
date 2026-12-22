@@ -27,7 +27,7 @@ MiningOresMod/
 │   │   ├── TrophyMounts.c         trophy stand, trophy drops, AI dogtags
 │   │   └── Blueprints.c           research desk, blueprint unlocks + recipe gates
 │   └── 5_Mission/
-│       ├── MiningSpawner.c        spawns all rock nodes (placeholder coordinates!)
+│       ├── MiningSpawner.c        spawns all rocks: list of mining sites
 │       ├── SkillSystem_Mission.c  server: load/save on connect, RPCs
 │       ├── SkillTreeMenu.c        the K window
 │       └── SkillTree_Mission.c    client: K key + data sync
@@ -49,13 +49,14 @@ The server economy file for these items is `mpmissions/dayzOffline.chernarusplus
 6. In `start.bat`, uncomment the two PHASE 2 lines (adds Expansion-AI, Expansion-BaseBuilding,
    `@MiningOresMod` and `-servermod=@AISurvivors`).
 7. In `cfgeconomycore.xml`, uncomment the `types_miningoresmod.xml` line.
-8. Replace the placeholder coordinates in `Scripts/5_Mission/MiningSpawner.c` with real spots.
+8. After the first boot, search the server `.RPT` for `[MiningOresMod]`: it lists every rock position and warns about sites
+   without enough clear ground. Move, add or remove sites in `Scripts/5_Mission/MiningSpawner.c`.
 
 ## Quick in-game test (admin tool)
 
 | Test | Spawn | Expect |
 | :--- | :--- | :--- |
-| Mining | `Pickaxe`, stand at a rock from `MiningSpawner.c` | Copper: ore drops, +100 Mining XP. Iron at level 1: prompt says "[needs Mining 15]" and it is refused |
+| Mining | `Pickaxe`, wait 15 s after boot, teleport to a rock position from the `.RPT` | Copper: ore drops, +100 Mining XP. Iron at level 1: prompt says "[needs Mining 15]" and it is refused |
 | Forge | `Forge_Kit`, `Anvil_Kit`, `Ore_Iron` x4 | Kits place via hologram → stations; smelt ore → ingot; 2 iron ingots → Forged Iron Pickaxe |
 | Munitions | `Reloading_Kit`, `Ore_Sulfur`, `Ore_Saltpeter`, `Ingot_Copper` | Mix Black Powder, then ingot + powder → 7.62 ammo box |
 | Alchemy | `Apothecary_Kit`, `PlantMaterial`, `CharcoalTablets` | Brew Field Stamina Tonic |
@@ -117,6 +118,12 @@ All numbers are in `Scripts/4_World/SkillConfig.c`; Zen's per-action XP stays in
 
 To test higher levels, stop the server, set `MiningXP` / `SmithingXP` in `profiles\MiningOresMod\Players\<Steam64ID>.json`
 (15 = 2411, 30 = 13363, 40 = 37224, 50 = 101333), then start it again.
+
+## Mining sites
+
+133 rocks at 26 sites: 64 copper, 16 bronze, 29 iron, 8 sulfur, 8 saltpeter, 8 steel. Beginner copper is along the coast near
+the spawns, copper/bronze/iron inland, and sulfur, saltpeter and steel mostly in the north. Site centers come from vanilla
+Chernarus map data but have not been walked in-game.
 
 ## Known gaps (design decisions for you)
 

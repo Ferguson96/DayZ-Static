@@ -220,7 +220,7 @@ class ActionCraftEngineering : ActionContinuousBase
         int xpReward;
         string bp;
         if (GetEngineeringRecipe(player, item, resultClass, needsWire, xpReward, bp))
-            m_Text = "Craft " + MiscGameplayFunctions.GetItemDisplayName(resultClass);
+            m_Text = "Craft " + MiscGameplayFunctions.GetItemDisplayName(resultClass) + SkillManager.GetRequirementText(player, "Engineering", resultClass);
         else
             m_Text = "Craft Engineering Item";
     }
@@ -250,6 +250,9 @@ class ActionCraftEngineering : ActionContinuousBase
         int xpReward;
         string bp;
         if (!GetEngineeringRecipe(player, held, resultClass, needsWire, xpReward, bp))
+            return;
+
+        if (!SkillManager.RequireLevel(player, "Engineering", resultClass))
             return;
 
         if (!BlueprintManager.RequireBlueprint(player, bp))

@@ -200,7 +200,7 @@ class ActionCraftMunitions : ActionContinuousBase
         int powderCost;
         string bp;
         if (GetMunitionsRecipe(item, resultClass, powderCost, bp))
-            m_Text = "Craft " + MiscGameplayFunctions.GetItemDisplayName(resultClass) + " (" + powderCost.ToString() + " Powder)";
+            m_Text = "Craft " + MiscGameplayFunctions.GetItemDisplayName(resultClass) + " (" + powderCost.ToString() + " Powder)" + SkillManager.GetRequirementText(player, "Gunsmithing", resultClass);
         else
             m_Text = "Craft Munitions";
     }
@@ -235,6 +235,9 @@ class ActionCraftMunitions : ActionContinuousBase
 
         ItemBase powder = MOM_Util.FindItem(player, "BlackPowder");
         if (!MOM_Util.HasEnough(powder, powderCost))
+            return;
+
+        if (!SkillManager.RequireLevel(player, "Gunsmithing", resultClass))
             return;
 
         if (!BlueprintManager.RequireBlueprint(player, bp))

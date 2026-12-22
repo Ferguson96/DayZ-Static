@@ -35,16 +35,42 @@ FrameWidgetClass rootFrame {
     }
     TextWidgetClass PointsText {
      color 0.95 0.78 0.28 1
-     position 0.04 0.10
-     size 0.92 0.05
+     position 0.04 0.09
+     size 0.92 0.045
      hexactpos 0
      vexactpos 0
      hexactsize 0
      vexactsize 0
-     text "Level: 1  |  Total XP: 0  |  Unspent Skill Points: 0"
+     text "Total Level: 11  |  Total XP: 0  |  Unspent Perk Points: 0"
      font "gui/fonts/sdf_MetronBook24"
      "exact text" 1
      "exact text size" 18
+     "text valign" center
+    }
+    TextWidgetClass SkillsText {
+     position 0.04 0.135
+     size 0.92 0.022
+     hexactpos 0
+     vexactpos 0
+     hexactsize 0
+     vexactsize 0
+     text ""
+     font "gui/fonts/sdf_MetronBook24"
+     "exact text" 1
+     "exact text size" 14
+     "text valign" center
+    }
+    TextWidgetClass SkillsText2 {
+     position 0.04 0.157
+     size 0.92 0.022
+     hexactpos 0
+     vexactpos 0
+     hexactsize 0
+     vexactsize 0
+     text ""
+     font "gui/fonts/sdf_MetronBook24"
+     "exact text" 1
+     "exact text size" 14
      "text valign" center
     }
     ButtonWidgetClass BtnClose {

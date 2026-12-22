@@ -1,6 +1,6 @@
 // P:\MiningOresMod\Scripts\5_Mission\SkillTreeMenu.c
 //
-// Skill Tree window (press K). Shows level / XP / points and one UNLOCK button per perk.
+// Skill Tree window (press K). Shows skill levels / XP / points and one UNLOCK button per perk.
 // Data comes from the server through the same "SyncSkillData" RPC the rest of the
 // skill system uses (SkillManager.GetClientData()).
 
@@ -11,6 +11,8 @@ class SkillTreeMenu : UIScriptedMenu
     static const int PERK_COUNT = 8;
 
     protected TextWidget m_PointsText;
+    protected TextWidget m_SkillsText;
+    protected TextWidget m_SkillsText2;
     protected ButtonWidget m_BtnClose;
     protected ref array<ButtonWidget> m_PerkButtons;
     protected ref array<string> m_PerkIds;
@@ -34,6 +36,8 @@ class SkillTreeMenu : UIScriptedMenu
     {
         layoutRoot = GetGame().GetWorkspace().CreateWidgets("MiningOresMod/GUI/layouts/SkillTree.layout");
         m_PointsText = TextWidget.Cast(layoutRoot.FindAnyWidget("PointsText"));
+        m_SkillsText = TextWidget.Cast(layoutRoot.FindAnyWidget("SkillsText"));
+        m_SkillsText2 = TextWidget.Cast(layoutRoot.FindAnyWidget("SkillsText2"));
         m_BtnClose = ButtonWidget.Cast(layoutRoot.FindAnyWidget("BtnClose"));
 
         m_PerkButtons.Clear();
@@ -92,7 +96,26 @@ class SkillTreeMenu : UIScriptedMenu
             return;
 
         if (m_PointsText)
-            m_PointsText.SetText("Level: " + data.Level.ToString() + "  |  Total XP: " + data.GetTotalXP().ToString() + "  |  Unspent Skill Points: " + data.SkillPoints.ToString());
+            m_PointsText.SetText("Total Level: " + data.GetTotalLevel().ToString() + "  |  Total XP: " + data.GetTotalXP().ToString() + "  |  Unspent Perk Points: " + data.SkillPoints.ToString());
+
+        if (m_SkillsText && m_SkillsText2)
+        {
+            array<string> names = new array<string>;
+            SkillPlayerData.GetSkillNames(names);
+
+            string line1 = "";
+            string line2 = "";
+            foreach (int idx, string skillName : names)
+            {
+                string entry = skillName + " " + data.GetSkillLevel(skillName).ToString() + "     ";
+                if (idx < 6)
+                    line1 += entry;
+                else
+                    line2 += entry;
+            }
+            m_SkillsText.SetText(line1);
+            m_SkillsText2.SetText(line2);
+        }
 
         for (int i = 0; i < m_PerkButtons.Count(); i++)
             UpdateButton(m_PerkButtons[i], m_PerkIds[i], data);

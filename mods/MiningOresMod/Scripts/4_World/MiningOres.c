@@ -200,7 +200,7 @@ class ActionMineOreRock : ActionContinuousBase
     {
         MiningRock_Base rock = MiningRock_Base.Cast(target.GetObject());
         if (rock)
-            m_Text = "Mine " + MiscGameplayFunctions.GetItemDisplayName(rock.GetOreClassName()) + " (" + rock.GetRemainingYield().ToString() + " left)";
+            m_Text = "Mine " + MiscGameplayFunctions.GetItemDisplayName(rock.GetOreClassName()) + " (" + rock.GetRemainingYield().ToString() + " left)" + SkillManager.GetRequirementText(player, "Mining", rock.GetOreClassName());
         else
             m_Text = "Mine Ore";
     }
@@ -220,7 +220,10 @@ class ActionMineOreRock : ActionContinuousBase
         PlayerBase player = action_data.m_Player;
         ItemBase tool = action_data.m_MainItem;
 
-        if (!rock || !rock.MineOnce(player))
+        if (!rock || !SkillManager.RequireLevel(player, "Mining", rock.GetOreClassName()))
+            return;
+
+        if (!rock.MineOnce(player))
             return;
 
         // Perk: mining_efficiency -> 25% less tool wear
@@ -231,11 +234,18 @@ class ActionMineOreRock : ActionContinuousBase
         if (tool)
             tool.DecreaseHealth("", "", dmg);
 
-        // Perk: mining_yield -> 25% chance for a bonus ore nugget
-        if (SkillManager.HasPerk(player, "mining_yield") && Math.RandomFloat01() < 0.25)
+        // Bonus ore nugget: grows with Mining level, perk mining_yield adds 25%
+        float bonusChance = 0;
+        int miningLevel = SkillManager.GetSkillLevel(player, "Mining");
+        if (miningLevel >= MOM_SkillConfig.BONUS_ORE_LEVEL)
+            bonusChance = MOM_SkillConfig.BONUS_ORE_BASE + (miningLevel - MOM_SkillConfig.BONUS_ORE_LEVEL) * MOM_SkillConfig.BONUS_ORE_PER_LEVEL;
+        if (SkillManager.HasPerk(player, "mining_yield"))
+            bonusChance += 0.25;
+
+        if (Math.RandomFloat01() < bonusChance)
             MOM_Util.SpawnNear(player, rock.GetOreClassName(), 0.3, 1);
 
-        SkillManager.AwardXP(player, "Mining", 20);
+        SkillManager.AwardXP(player, "Mining", 20);   // x MOM_SkillConfig.XP_RATE = 100 XP
     }
 };
 

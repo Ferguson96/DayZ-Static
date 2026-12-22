@@ -220,7 +220,7 @@ class ActionBrewAlchemy : ActionContinuousBase
         int xpReward;
         string bp;
         if (GetAlchemyRecipe(player, item, resultClass, secondItem, heldCost, secondCost, xpReward, bp))
-            m_Text = "Brew " + MiscGameplayFunctions.GetItemDisplayName(resultClass);
+            m_Text = "Brew " + MiscGameplayFunctions.GetItemDisplayName(resultClass) + SkillManager.GetRequirementText(player, "Alchemy", resultClass);
         else
             m_Text = "Brew Medicine";
     }
@@ -252,6 +252,9 @@ class ActionBrewAlchemy : ActionContinuousBase
         int xpReward;
         string bp;
         if (!GetAlchemyRecipe(player, held, resultClass, secondItem, heldCost, secondCost, xpReward, bp))
+            return;
+
+        if (!SkillManager.RequireLevel(player, "Alchemy", resultClass))
             return;
 
         if (!BlueprintManager.RequireBlueprint(player, bp))

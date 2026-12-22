@@ -88,7 +88,7 @@ class ActionSmeltOre : ActionContinuousBase
     {
         string ingotClass = GetResultIngot(item);
         if (ingotClass != "")
-            m_Text = "Smelt into " + MiscGameplayFunctions.GetItemDisplayName(ingotClass);
+            m_Text = "Smelt into " + MiscGameplayFunctions.GetItemDisplayName(ingotClass) + SkillManager.GetRequirementText(player, "Smithing", ingotClass);
         else
             m_Text = "Smelt Ore";
     }
@@ -107,6 +107,9 @@ class ActionSmeltOre : ActionContinuousBase
         Forge_Station forge = Forge_Station.Cast(action_data.m_Target.GetObject());
         string ingotClass = GetResultIngot(ore);
         if (!forge || ingotClass == "")
+            return;
+
+        if (!SkillManager.RequireLevel(action_data.m_Player, "Smithing", ingotClass))
             return;
 
         MOM_Util.SpawnNear(forge, ingotClass, 0.4, 1);
@@ -168,7 +171,7 @@ class ActionSmithItem : ActionContinuousBase
         int reqQty;
         string bp;
         if (GetRecipe(item, resultClass, reqQty, bp))
-            m_Text = "Forge " + MiscGameplayFunctions.GetItemDisplayName(resultClass) + " (" + reqQty.ToString() + "x)";
+            m_Text = "Forge " + MiscGameplayFunctions.GetItemDisplayName(resultClass) + " (" + reqQty.ToString() + "x)" + SkillManager.GetRequirementText(player, "Smithing", resultClass);
         else
             m_Text = "Forge Item";
     }
@@ -196,6 +199,9 @@ class ActionSmithItem : ActionContinuousBase
         int reqQty;
         string bp;
         if (!GetRecipe(ingot, resultClass, reqQty, bp) || ingot.GetQuantity() < reqQty)
+            return;
+
+        if (!SkillManager.RequireLevel(player, "Smithing", resultClass))
             return;
 
         if (!BlueprintManager.RequireBlueprint(player, bp))

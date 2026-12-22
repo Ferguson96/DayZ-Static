@@ -18,7 +18,9 @@ MiningOresMod/
 │   │   ├── ActionRegistry.c       registers every custom action (one place)
 │   │   ├── MiningOres.c           ores, rock nodes, Mine Ore action
 │   │   ├── ForgeAndAnvil.c        ingots, forge/anvil, smelt + smith actions
+│   │   ├── SkillConfig.c          level cap, XP rate, level requirements (tune here)
 │   │   ├── SkillSystem.c          XP, levels, perks, JSON saves
+│   │   ├── ZenBridge.c            feeds Zen's four skills into the same leveling
 │   │   ├── Munitions.c            sulfur/saltpeter, black powder, ammo
 │   │   ├── Alchemy.c              apothecary table, tonics/salves/injectors
 │   │   ├── Engineering.c          copper wire, motion alarm, reinforce kit
@@ -53,14 +55,15 @@ The server economy file for these items is `mpmissions/dayzOffline.chernarusplus
 
 | Test | Spawn | Expect |
 | :--- | :--- | :--- |
-| Mining | `Pickaxe`, stand at a rock from `MiningSpawner.c` | "Mine Iron Ore (6 left)", ore drops, +20 Mining XP |
+| Mining | `Pickaxe`, stand at a rock from `MiningSpawner.c` | Copper: ore drops, +100 Mining XP. Iron at level 1: prompt says "[needs Mining 15]" and it is refused |
 | Forge | `Forge_Kit`, `Anvil_Kit`, `Ore_Iron` x4 | Kits place via hologram → stations; smelt ore → ingot; 2 iron ingots → Forged Iron Pickaxe |
 | Munitions | `Reloading_Kit`, `Ore_Sulfur`, `Ore_Saltpeter`, `Ingot_Copper` | Mix Black Powder, then ingot + powder → 7.62 ammo box |
 | Alchemy | `Apothecary_Kit`, `PlantMaterial`, `CharcoalTablets` | Brew Field Stamina Tonic |
 | Engineering | `Engineering_Kit`, `Ingot_Copper`, `Ingot_Iron` | Copper Wire, then Motion Alarm Kit; alarm warns you when another player/AI comes within 25 m |
 | Blueprints | `ResearchDesk_Kit`, `BP_SteelGear`, `Ingot_Steel` x4 | Steel vest is refused before studying, allowed after |
+| Zen skills | Do a Zen action, e.g. skin an animal | Hunting XP in chat, Hunting level rises in K, Zen perk progress rises in U |
 | Trophies | `Trophy_Stand_Kit`, `Trophy_ClanDogtag` | Mount → +75 Hunting XP, trophy is consumed |
-| Skill tree | press **K** | Level / XP / points shown; unlocking a perk spends a point |
+| Skill tree | press **K** | Every skill level, total level and points shown; unlocking a perk spends a point |
 
 Check the server `.RPT` for `[MiningOresMod]` lines and `profiles\MiningOresMod\Players\<Steam64ID>.json`.
 
@@ -89,6 +92,32 @@ Things that would have compiled but not worked
 - The perk-unlock RPC let the client choose the cost and any perk name.
 - Engineering consumed the ingot before checking for copper wire.
 
+## Leveling
+
+Eleven skills level separately from 1 to 50 on the RuneScape XP curve (level 50 = 101,333 XP). Mining gives 100 XP per ore.
+All numbers are in `Scripts/4_World/SkillConfig.c`; Zen's per-action XP stays in `ZenSkillsEXP.json` (multiplied by the same `XP_RATE` of 5).
+
+| Level | Mining | Smithing | Gunsmithing | Alchemy | Engineering |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Copper | Copper ingot | Black powder, 7.62x39 | Stamina tonic | Copper wire |
+| 10 | Bronze | Bronze ingot | | Infection salve | |
+| 15 | Iron | Iron ingot, iron pickaxe | 5.56x45 | | Motion alarm |
+| 20 | | Bronze chest | | | |
+| 25 | | | .308 | | |
+| 30 | Sulfur, saltpeter | Steel ingot | | Adrenaline (blueprint) | Reinforce kit (blueprint) |
+| 40 | Steel; bonus ore chance (10%, up to 20% at 50) | Steel vest (blueprint) | M67 (blueprint) | | |
+
+- **Survival, Crafting, Hunting, Gathering** come from Zen's Skill Perk Tree, which this mod now **requires** (`ZenBridge.c`).
+  Their levels give perk points in Zen's menu (U): none at level 1, all 20 at level 50, about one every 2.5 levels.
+- **All other skills, including Fishing and Building**, give one point for this mod's menu (K) every 10 levels.
+- Catching fish also trains Hunting, and building also trains Crafting, because Zen counts them there.
+- In Zen's `ZenSkillsConfig.json`, set `PercentOfExpLostOnDeath` to 0: lost points come back with the next XP gain anyway.
+  `EXP_Perk_Modifier`, `StartingEXP` and `ShareExpRange` no longer do anything for these skills.
+- The `+XP` number on Zen's HUD is progress toward a Zen perk point, not skill XP. The chat message shows skill XP.
+
+To test higher levels, stop the server, set `MiningXP` / `SmithingXP` in `profiles\MiningOresMod\Players\<Steam64ID>.json`
+(15 = 2411, 30 = 13363, 40 = 37224, 50 = 101333), then start it again.
+
 ## Known gaps (design decisions for you)
 
 - **No way to obtain the station kits** (`Forge_Kit`, `Anvil_Kit`, ...) except admin spawn. Pick one: sell them at the
@@ -97,4 +126,4 @@ Things that would have compiled but not worked
   iron pickaxe (placeholder).
 - All models are vanilla placeholders (crate, fireplace, stone, bone, paper).
 - `Base_ReinforceKit` only targets vanilla `BaseBuildingBase` (fences/watchtowers). BaseBuildingPlus parts may not count.
-- Two progression systems: this mod's Skill Tree (K) and Zen's Skill Perk Tree (U). Decide if you want both.
+- Two menus: this mod's Skill Tree (K) and Zen's Skill Perk Tree (U). Leveling is shared; merging the menus is a later step.

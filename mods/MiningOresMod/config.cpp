@@ -46,7 +46,8 @@ class CfgPatches
             "DZ_Gear_Medical",
             "DZ_Characters_Vests",
             "DZ_Weapons_Melee",
-            "JM_CF_Scripts"
+            "JM_CF_Scripts",
+            "ZenSkills"            // Zen's Skill Perk Tree (see ZenBridge.c)
         };
     };
 };

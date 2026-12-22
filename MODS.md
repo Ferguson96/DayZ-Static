@@ -12,12 +12,13 @@ All mods below are sourced from the Steam Workshop for **PC**.
 | 6 | **DayZ-Expansion-Quests** | `2828486817` | Custom quest NPCs, objectives, and rewards |
 | 7 | **BaseBuildingPlus (BBP)** | `1710977250` | Snap-to-grid Ark-style building (Wood → Metal → Concrete) |
 | 8 | **Code Lock** | `1646187754` | Digital PIN-code locks for doors, gates, and storage |
-| 9 | **MMG Base Storage** | `2819118824` | Gun racks, lockers, safes, and base storage cabinets |
+| 9 | **MMG Base Storage** | *(re-uploaded; old `2819118824` was removed)* | Gun racks, lockers, safes, and base storage cabinets |
 | 10 | **TreeHouse** | `3467458480` | Static treehouse props & stairs for custom map spots/outposts |
 | 11 | **Zens Skill Perk Tree** | `3601119520` | Survival progression & perks (key: `U`) — candidate for custom fork |
-| 12 | **CannabisPlus** | `1932611410` | Growing, drying, packaging, and selling drugs |
-| 13 | **Trader** (by Dr-J0nes) | `1590841260` | Safe-zone Trading Posts and high-risk Black Market trader |
-| 14 | **SF KOTH** | `3726971390` | Dynamic King of the Hill events with loot crates & hazards |
+| 12 | **AgricultureCore** | *(confirm on Workshop)* | Required by CannabisPlus |
+| 13 | **CannabisPlus** | `1932611410` | Growing, drying, packaging, and selling drugs |
+| 14 | **Trader** (by Dr-J0nes) | `1590841260` | Safe-zone Trading Posts and high-risk Black Market trader |
+| 15 | **SF KOTH** | `3726971390` | Dynamic King of the Hill events with loot crates & hazards |
 
 > Workshop IDs above were copied from the planning notes and have **not** been re-checked. Before first boot,
 > open each one on the Steam Workshop and confirm the name/author, then make the `@folder` names in `start.bat`

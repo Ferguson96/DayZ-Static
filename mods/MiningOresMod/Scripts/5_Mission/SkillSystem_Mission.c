@@ -11,8 +11,9 @@ modded class MissionServer
 
         SkillManager.EnsureDirectories();
         BlueprintManager.EnsureDirectories();
-        // Delayed so saved player bases are loaded first and rocks can avoid them
-        GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(this.SpawnMiningRocks, 15000, false);
+        // Delayed 2 minutes: map objects can ignore collision checks for about a minute after
+        // startup, and saved player bases must be loaded so rocks can avoid them
+        GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(this.SpawnMiningRocks, 120000, false);
 
         GetRPCManager().AddRPC(SkillManager.RPC_NAMESPACE, "RequestSkillTreeData", this, SingleplayerExecutionType.Server);
         GetRPCManager().AddRPC(SkillManager.RPC_NAMESPACE, "UnlockSkillPerkUI", this, SingleplayerExecutionType.Server);

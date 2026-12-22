@@ -39,6 +39,8 @@ The server economy file for these items is `mpmissions/dayzOffline.chernarusplus
 
 ## Build & install
 
+**Quick way: double-click [`pc-setup/1-INSTALL-TEST.bat`](../../pc-setup/README.md).** The manual steps are below.
+
 1. DayZ Tools → **Workdrive**: mount `P:\` and extract game data (needed so the `\dz\...` model paths resolve).
 2. Copy this folder to `P:\MiningOresMod\`.
 3. **Addon Builder**: source `P:\MiningOresMod`, destination `P:\Mods\@MiningOresMod\addons\`.
@@ -56,7 +58,7 @@ The server economy file for these items is `mpmissions/dayzOffline.chernarusplus
 
 | Test | Spawn | Expect |
 | :--- | :--- | :--- |
-| Mining | `Pickaxe`, wait 15 s after boot, teleport to a rock position from the `.RPT` | Copper: ore drops, +100 Mining XP. Iron at level 1: prompt says "[needs Mining 15]" and it is refused |
+| Mining | `Pickaxe`, wait 2 minutes after boot, teleport to a rock position from the `.RPT` | Copper: ore drops, +100 Mining XP. Iron at level 1: prompt says "[needs Mining 15]" and it is refused |
 | Forge | `Forge_Kit`, `Anvil_Kit`, `Ore_Iron` x4 | Kits place via hologram → stations; smelt ore → ingot; 2 iron ingots → Forged Iron Pickaxe |
 | Munitions | `Reloading_Kit`, `Ore_Sulfur`, `Ore_Saltpeter`, `Ingot_Copper` | Mix Black Powder, then ingot + powder → 7.62 ammo box |
 | Alchemy | `Apothecary_Kit`, `PlantMaterial`, `CharcoalTablets` | Brew Field Stamina Tonic |

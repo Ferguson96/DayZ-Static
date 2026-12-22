@@ -1,6 +1,6 @@
 // P:\MiningOresMod\Scripts\5_Mission\MiningSpawner.c
 //
-// Spawns every mineable rock shortly after the server starts. Rocks are not saved to
+// Spawns every mineable rock 2 minutes after the server starts. Rocks are not saved to
 // persistence, so they are simply re-created on each restart.
 //
 // Rocks are grouped into mining sites. Each site has a center and a number of rocks per ore;

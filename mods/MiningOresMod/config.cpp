@@ -137,7 +137,7 @@ class CfgVehicles
         scope = 0;
         displayName = "Ore Deposit";
         descriptionShort = "A rich rock formation that can be mined with a pickaxe or sledgehammer.";
-        model = "\dz\rocks\stone6_lava_boulder.p3d"; // placeholder - verify path exists under P:\dz\rocks\
+        model = "\dz\rocks\stone5.p3d"; // vanilla rock (listed in the vanilla mapclusterproto.xml)
         forceFarBubble = "true";
     };
     class MiningRock_Iron: MiningRock_Base      { scope = 2; displayName = "Iron Ore Deposit";    descriptionShort = "A dark metallic rock rich in iron ore."; };

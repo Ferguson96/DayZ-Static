@@ -126,32 +126,6 @@
 		WolfPelt,                           *,    -1,       700
 		BearPelt,                           *,    -1,       2500
 
-	<Category> Sell Drugs (75% of Black Market)
-		CP_CannabisBrickSkunk,              1,    -1,       3750
-		CP_CannabisBrickBlueGod,            1,    -1,       7500
-		CP_CannabisBrickPurpleKush,         1,    -1,       11250
-		CP_CannabisBrickStardawg,           1,    -1,       15000
-		CP_CannabisBrickFuture,             1,    -1,       15000
-		CP_CannabisBrickS1,                 1,    -1,       15000
-		CP_CannabisBrickNomad,              1,    -1,       15000
-		CP_CannabisBrickBlackFrost,         1,    -1,       15000
-		CP_CannabisBagSkunk,                1,    -1,       230
-		CP_CannabisBagBlueGod,              1,    -1,       470
-		CP_CannabisBagPurpleKush,           1,    -1,       705
-		CP_CannabisBagStardawg,             1,    -1,       935
-		CP_CannabisBagFuture,               1,    -1,       935
-		CP_CannabisBagS1,                   1,    -1,       935
-		CP_CannabisBagNomad,                1,    -1,       935
-		CP_CannabisBagBlackFrost,           1,    -1,       935
-		CP_JointPack_Skunk,                 *,    -1,       600
-		CP_JointPack_BlueGod,               *,    -1,       1200
-		CP_JointPack_PurpleKush,            *,    -1,       1760
-		CP_JointPack_Stardawg,              *,    -1,       2360
-		CP_JointPack_Future,                *,    -1,       2360
-		CP_JointPack_S1,                    *,    -1,       2360
-		CP_JointPack_Nomad,                 *,    -1,       2360
-		CP_JointPack_BlackFrost,            *,    -1,       2360
-
 	<Category> Money Exchange
 		MoneyRuble1,                        1,    1,        -1
 		MoneyRuble5,                        1,    5,        -1
@@ -666,9 +640,9 @@
 
 
 
-// ID 6: Black Market (Green Mountain, no safe zone). Pays full price for drugs
+// ID 6: Black Market (Green Mountain, no safe zone). The only trader that buys drugs
 <Trader> Black Market Drug Dealer
-	<Category> Sell Drugs (full price)
+	<Category> Sell Drugs
 		CP_CannabisBrickSkunk,              1,    -1,       5000
 		CP_CannabisBrickBlueGod,            1,    -1,       10000
 		CP_CannabisBrickPurpleKush,         1,    -1,       15000

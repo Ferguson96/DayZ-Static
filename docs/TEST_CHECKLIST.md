@@ -44,7 +44,8 @@ Setup: copy `TraderConfig.txt` and `TraderObjects.txt` into the server's `profil
 - [ ] Green Mountain: 3 Black Market traders standing on the ground
 - [ ] Every category opens at all 7 traders
 - [ ] Spawn `MoneyRuble100` with VPP, then buy a pistol, a magazine, an ammo box and a barrel
-- [ ] Sell a rifle, 10 loose rounds and a cannabis bag
+- [ ] Sell a rifle and 10 loose rounds
+- [ ] Cannabis sells at the Black Market drug dealer, and no Kumyrna trader buys it
 - [ ] Kumyrna: you can't be hurt in the safe zone. Green Mountain: you can
 - [ ] The Black Market traders can't be killed
 

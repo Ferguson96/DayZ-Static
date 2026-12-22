@@ -16,8 +16,8 @@ Reference sheet for configuring **SF KOTH** (`3726971390`) after first server la
 | **NWAF (Bashnya)** | Northwest | High | End-game military compound fights |
 | **Tisy Military** | Far Northwest | Extreme | Top-tier raid loot only |
 
-> **Conflict to settle:** the Black Market now stands at Green Mountain (see `profiles/Trader/TraderObjects.txt`).
-> Before setting up KOTH, move this zone (for example to Altar) or accept fights on top of the traders.
+> **Green Mountain is also the Black Market** (see `profiles/Trader/TraderObjects.txt`). This is on purpose: KOTH fights
+> happen on top of the only place that buys drugs. When setting up the zone, keep its crate, gas and spawned objects off the traders and the Fixer.
 
 ## Reward Crate Loot Pools
 ### Tier 1 — Central Events (Staryy Sobor / Green Mountain)

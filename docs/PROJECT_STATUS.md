@@ -56,7 +56,7 @@ Custom mod (Phase 2): see [`mods/MiningOresMod/README.md`](../mods/MiningOresMod
 ## Next steps (in order)
 
 1. Run the open tests in [`TEST_CHECKLIST.md`](TEST_CHECKLIST.md), loot and saving first.
-2. Install and test the Trader and quest files, then set up KOTH (first settle its Green Mountain conflict with the Black Market).
+2. Install and test the Trader and quest files, then set up KOTH (Green Mountain stays a KOTH zone, on top of the Black Market).
 3. Playtest with friends and tune loot and prices.
 4. Phase 2: install DayZ Tools, pack `mods/MiningOresMod`, fix compile errors, run the test table in its README.
 5. Decide how players get station kits (Trader, loot or recipe) and pick real rock coordinates.

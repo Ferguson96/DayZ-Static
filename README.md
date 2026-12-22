@@ -45,17 +45,23 @@ DayZ-Static/
 │       ├── init.c
 │       └── custom/
 │           ├── types_custom.xml
+│           ├── types_trader.xml          (money items)
 │           └── types_miningoresmod.xml   (Phase 2, disabled by default)
 ├── mods/
 │   └── MiningOresMod/              source for the custom mod (pack with DayZ Tools)
 └── profiles/
     ├── Trader/
-    │   └── TraderConfig_Draft.txt
+    │   ├── TraderConfig.txt        shops and prices
+    │   ├── TraderObjects.txt       trader positions and scenery
+    │   └── mod_price_lists/        price lists shipped with the mods (reference)
     ├── SF_KOTH/
     │   └── KOTH_Plan.md
     └── ExpansionMod/
         └── Quests/
-            └── Quests_Plan.md
+            ├── Quests_Plan.md          quest overview
+            ├── NPCs/
+            ├── Quests/
+            └── Objectives/
 ```
 
 > The mission folder here is an **overlay**: start from the vanilla `dayzOffline.chernarusplus` that ships with

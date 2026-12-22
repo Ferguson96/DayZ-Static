@@ -1,0 +1,66 @@
+{
+    "ConfigVersion": 22,
+    "ID": 205,
+    "Type": 1,
+    "Title": "Daily: Airfield Pest Control",
+    "Descriptions": [
+        "The dead always come back to the airfield. So does my money.",
+        "Fifteen infected at the Northwest Airfield.",
+        "Pay's the same tomorrow."
+    ],
+    "ObjectiveText": "Kill 15 infected at the Northwest Airfield. Resets daily.",
+    "FollowUpQuest": -1,
+    "Repeatable": true,
+    "IsDailyQuest": true,
+    "IsWeeklyQuest": false,
+    "CancelQuestOnPlayerDeath": false,
+    "Autocomplete": false,
+    "IsGroupQuest": false,
+    "ObjectSetFileName": "",
+    "QuestItems": [],
+    "Rewards": [
+        {
+            "ClassName": "MoneyRuble100",
+            "Amount": 50,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        }
+    ],
+    "NeedToSelectReward": false,
+    "RandomReward": false,
+    "RandomRewardAmount": -1,
+    "RewardsForGroupOwnerOnly": true,
+    "RewardBehavior": 0,
+    "QuestGiverIDs": [
+        102
+    ],
+    "QuestTurnInIDs": [
+        102
+    ],
+    "IsAchievement": false,
+    "Objectives": [
+        {
+            "ConfigVersion": 28,
+            "ID": 203,
+            "ObjectiveType": 2
+        }
+    ],
+    "QuestColor": 0,
+    "ReputationReward": 0,
+    "ReputationRequirement": -1,
+    "PreQuestIDs": [
+        203
+    ],
+    "RequiredFaction": "",
+    "FactionReward": "",
+    "PlayerNeedQuestItems": true,
+    "DeleteQuestItems": true,
+    "SequentialObjectives": true,
+    "FactionReputationRequirements": {},
+    "FactionReputationRewards": {},
+    "SuppressQuestLogOnCompetion": false,
+    "Active": true
+}

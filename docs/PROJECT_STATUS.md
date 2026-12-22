@@ -9,7 +9,7 @@ _Last reviewed: 2026-12-21, against DayZ 1.30 vanilla mission files and scripts.
 | 0. Planning | Server concept, mod list, economy/KOTH/quest drafts | ✅ Done |
 | 1a. Server config | `serverDZ.cfg`, `start.bat`, mission overlay files | ✅ Written and reviewed (this pass) |
 | 1b. First boot | Install server, download 16 Workshop mods, boot once | ✅ Boots and joinable with all mods |
-| 1c. Mod configs | Trader / KOTH / Quests / BBP / CannabisPlus configs from generated files | 🟡 Loot files merged, not tested. Trader, KOTH and quests still to do |
+| 1c. Mod configs | Trader / KOTH / Quests / BBP / CannabisPlus configs from generated files | 🟡 Loot files merged; Trader and quests written. None of it tested in game. KOTH still to do |
 | 1d. Playtest | Friends join, tune loot and prices | ⬜ |
 | 2a. Custom mod source | `mods/MiningOresMod` (all systems + Expansion Pack 2) | 🟡 Consolidated and reviewed, **never compiled** |
 | 2b. Build & test mod | DayZ Tools pack/sign, fix compile errors, in-game tests | ⬜ |
@@ -18,7 +18,7 @@ _Last reviewed: 2026-12-21, against DayZ 1.30 vanilla mission files and scripts.
 
 **In short:** planning and first boot are done.
 The server boots with all 16 mods and is joinable. Next: run the open tests in
-[`TEST_CHECKLIST.md`](TEST_CHECKLIST.md), then set up Trader, KOTH and quests.
+[`TEST_CHECKLIST.md`](TEST_CHECKLIST.md), including the Trader and quest sections, then set up KOTH.
 
 ## Fixed in this review
 
@@ -40,8 +40,8 @@ Custom mod (Phase 2): see [`mods/MiningOresMod/README.md`](../mods/MiningOresMod
 ## Things I could not verify from here
 
 - **Workshop IDs and @folder names** (no access to Steam). Check each one before downloading.
-- **Trader file format**: Dr-J0nes' Trader also needs the currency header and its other files
-  (`TraderObjects.txt`, `TraderVariables.txt`). Start from the example files shipped with the mod.
+- **Trader and quests in game**: the files follow the Trader author's example configs and the Expansion Quests 1.9.78 source,
+  but have not been loaded on a server. If the server runs another Expansion version, watch the first boot's `.RPT`.
 - **MiningOresMod** was checked line by line against the 1.30 scripts, but only Workbench / a real boot can prove it compiles.
 - **Mining rock coordinates** are placeholders that may land inside buildings or forests.
 
@@ -56,7 +56,7 @@ Custom mod (Phase 2): see [`mods/MiningOresMod/README.md`](../mods/MiningOresMod
 ## Next steps (in order)
 
 1. Run the open tests in [`TEST_CHECKLIST.md`](TEST_CHECKLIST.md), loot and saving first.
-2. Set up Trader, then KOTH, then quests, from the files the mods generated in the server's `profiles` folder.
+2. Install and test the Trader and quest files, then set up KOTH (first settle its Green Mountain conflict with the Black Market).
 3. Playtest with friends and tune loot and prices.
 4. Phase 2: install DayZ Tools, pack `mods/MiningOresMod`, fix compile errors, run the test table in its README.
 5. Decide how players get station kits (Trader, loot or recipe) and pick real rock coordinates.

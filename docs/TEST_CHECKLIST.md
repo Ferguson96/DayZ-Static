@@ -9,7 +9,7 @@ Tick a box once it works in game. If something fails, note what happened and sav
 - [x] VPP Admin Tools opens
 
 ## 1. Loot update (do this first)
-Setup: `cfgeconomycore.xml` sits directly in the server's `mpmissions\dayzOffline.chernarusplus`, and its `custom` folder has 7 `types_...` files.
+Setup: `cfgeconomycore.xml` sits directly in the server's `mpmissions\dayzOffline.chernarusplus`, and its `custom` folder has 8 `types_...` files.
 - [ ] Stop the server, delete `storage_1` (wipes the test world), start it again, and join
 - [ ] The newest `.RPT` has no `will be ignored` lines naming `BBP_`, `mmg_`, `CP_`, `AC_` or `CodeLock`
 - [ ] Industrial areas and farms: code locks, BBP cement or blueprints, MMG kits
@@ -37,13 +37,33 @@ Place these, wait a few minutes, restart the server, then check they're still th
 - [ ] A friend can join with the password and isn't kicked for mods
 - [ ] A friend can't open your code lock
 
+## 5. Trader
+Setup: copy `TraderConfig.txt` and `TraderObjects.txt` into the server's `profiles\Trader`. Keep the server's own `TraderVariables.txt`, `TraderVehicleParts.txt` and `TraderAdmins.txt`.
+- [ ] Server boots with the new files, and the `.RPT` has no Trader errors
+- [ ] Kumyrna: 4 traders standing on the ground, not floating or sunk
+- [ ] Green Mountain: 3 Black Market traders standing on the ground
+- [ ] Every category opens at all 7 traders
+- [ ] Spawn `MoneyRuble100` with VPP, then buy a pistol, a magazine, an ammo box and a barrel
+- [ ] Sell a rifle, 10 loose rounds and a cannabis bag
+- [ ] Kumyrna: you can't be hurt in the safe zone. Green Mountain: you can
+- [ ] The Black Market traders can't be killed
+
+## 6. Quests
+Setup: with the server stopped, delete the `Quests`, `Objectives` and `NPCs` folders inside the server's `profiles\ExpansionMod\Quests` (Expansion's examples), then copy ours in.
+- [ ] The `.RPT` has no `ValidateQuestConfiguration` errors
+- [ ] The Quartermaster (Kumyrna) and the Fixer (Green Mountain) stand on the ground and open a quest menu
+- [ ] Starter Supply Run: take it, turn it in, and get the items plus 500 rubles
+- [ ] Clean Streets: kills count up
+- [ ] Base Builder's Contract: lets you choose the Code Lock or the cement
+- [ ] A Word at Green Mountain: completes at the Fixer and unlocks the Fixer's quests
+- [ ] Airfield clearance: kills count at the airfield and don't count elsewhere
+- [ ] A daily quest disappears after turning it in and comes back the next day
+
 ## Later (needs setup first)
-- [ ] Trader: buy and sell at both traders
 - [ ] KOTH: an event starts, can be captured, and drops its crate
-- [ ] Expansion quests: accept, complete, and get the reward
 - [ ] MiningOresMod: see the test table in [`mods/MiningOresMod/README.md`](../mods/MiningOresMod/README.md)
 
 ## Files still to send Claude
-- [ ] The Trader, KOTH and Expansion quest files from `profiles`
+- [ ] The KOTH files from `profiles`
 - [ ] `BBP_Settings.json` from the BBP folder in `profiles`
 - [ ] BBP's trader file, if there's one in `@BaseBuildingPlus\info`

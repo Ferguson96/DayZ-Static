@@ -1,0 +1,20 @@
+{
+    "ConfigVersion": 6,
+    "ID": 102,
+    "ClassName": "ExpansionQuestNPCDenis",
+    "Position": [
+        3724.33,
+        402.012,
+        5989.19
+    ],
+    "Orientation": [
+        -43.954433,
+        0.0,
+        0.0
+    ],
+    "NPCName": "The Fixer",
+    "DefaultNPCText": "Nobody sent you? Then we have nothing to talk about.",
+    "NPCLoadoutFile": "BanditLoadout",
+    "NPCType": 0,
+    "Active": true
+}

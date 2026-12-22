@@ -1,0 +1,66 @@
+{
+    "ConfigVersion": 22,
+    "ID": 108,
+    "Type": 1,
+    "Title": "Daily: Gate Duty",
+    "Descriptions": [
+        "There is always more of them. Twenty, and I pay the same every day.",
+        "Twenty infected. Any kind, anywhere.",
+        "Same time tomorrow?"
+    ],
+    "ObjectiveText": "Kill 20 infected anywhere. Resets daily.",
+    "FollowUpQuest": -1,
+    "Repeatable": true,
+    "IsDailyQuest": true,
+    "IsWeeklyQuest": false,
+    "CancelQuestOnPlayerDeath": false,
+    "Autocomplete": false,
+    "IsGroupQuest": false,
+    "ObjectSetFileName": "",
+    "QuestItems": [],
+    "Rewards": [
+        {
+            "ClassName": "MoneyRuble100",
+            "Amount": 25,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        }
+    ],
+    "NeedToSelectReward": false,
+    "RandomReward": false,
+    "RandomRewardAmount": -1,
+    "RewardsForGroupOwnerOnly": true,
+    "RewardBehavior": 0,
+    "QuestGiverIDs": [
+        101
+    ],
+    "QuestTurnInIDs": [
+        101
+    ],
+    "IsAchievement": false,
+    "Objectives": [
+        {
+            "ConfigVersion": 28,
+            "ID": 104,
+            "ObjectiveType": 2
+        }
+    ],
+    "QuestColor": 0,
+    "ReputationReward": 0,
+    "ReputationRequirement": -1,
+    "PreQuestIDs": [
+        102
+    ],
+    "RequiredFaction": "",
+    "FactionReward": "",
+    "PlayerNeedQuestItems": true,
+    "DeleteQuestItems": true,
+    "SequentialObjectives": true,
+    "FactionReputationRequirements": {},
+    "FactionReputationRewards": {},
+    "SuppressQuestLogOnCompetion": false,
+    "Active": true
+}

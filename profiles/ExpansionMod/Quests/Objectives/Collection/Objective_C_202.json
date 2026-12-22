@@ -1,0 +1,19 @@
+{
+    "ConfigVersion": 28,
+    "ID": 202,
+    "ObjectiveType": 4,
+    "ObjectiveText": "Bring a Purple Kush brick",
+    "TimeLimit": -1,
+    "Active": true,
+    "Collections": [
+        {
+            "Amount": 1,
+            "ClassName": "CP_CannabisBrickPurpleKush",
+            "QuantityPercent": -1,
+            "MinQuantityPercent": -1
+        }
+    ],
+    "ShowDistance": true,
+    "AddItemsToNearbyMarketZone": false,
+    "NeedAnyCollection": false
+}

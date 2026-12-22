@@ -1,0 +1,75 @@
+{
+    "ConfigVersion": 22,
+    "ID": 107,
+    "Type": 1,
+    "Title": "A Word at Green Mountain",
+    "Descriptions": [
+        "You are reliable, so I will tell you something. There is another market at Green Mountain. Guns, explosives, drugs. No rules, and no safe zone. Ask for the Fixer.",
+        "Green Mountain, in the west. Look for the radio tower. Keep your gun ready.",
+        "The Quartermaster sent you? Fine. Then maybe you are useful."
+    ],
+    "ObjectiveText": "Find the Fixer at Green Mountain. There is no safe zone there.",
+    "FollowUpQuest": -1,
+    "Repeatable": false,
+    "IsDailyQuest": false,
+    "IsWeeklyQuest": false,
+    "CancelQuestOnPlayerDeath": false,
+    "Autocomplete": false,
+    "IsGroupQuest": false,
+    "ObjectSetFileName": "",
+    "QuestItems": [],
+    "Rewards": [
+        {
+            "ClassName": "MoneyRuble100",
+            "Amount": 20,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        },
+        {
+            "ClassName": "Mag_AKM_30Rnd",
+            "Amount": 1,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        }
+    ],
+    "NeedToSelectReward": false,
+    "RandomReward": false,
+    "RandomRewardAmount": -1,
+    "RewardsForGroupOwnerOnly": true,
+    "RewardBehavior": 0,
+    "QuestGiverIDs": [
+        101
+    ],
+    "QuestTurnInIDs": [
+        102
+    ],
+    "IsAchievement": false,
+    "Objectives": [
+        {
+            "ConfigVersion": 28,
+            "ID": 101,
+            "ObjectiveType": 3
+        }
+    ],
+    "QuestColor": 0,
+    "ReputationReward": 0,
+    "ReputationRequirement": -1,
+    "PreQuestIDs": [
+        104
+    ],
+    "RequiredFaction": "",
+    "FactionReward": "",
+    "PlayerNeedQuestItems": true,
+    "DeleteQuestItems": true,
+    "SequentialObjectives": true,
+    "FactionReputationRequirements": {},
+    "FactionReputationRewards": {},
+    "SuppressQuestLogOnCompetion": false,
+    "Active": true
+}

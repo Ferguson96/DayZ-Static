@@ -1,0 +1,29 @@
+{
+    "ConfigVersion": 28,
+    "ID": 102,
+    "ObjectiveType": 2,
+    "ObjectiveText": "Hunt deer or boar",
+    "TimeLimit": -1,
+    "Active": true,
+    "Position": [
+        0.0,
+        0.0,
+        0.0
+    ],
+    "MaxDistance": -1.0,
+    "MinDistance": -1.0,
+    "Amount": 3,
+    "ClassNames": [
+        "Animal_CervusElaphus",
+        "Animal_CervusElaphusF",
+        "Animal_CapreolusCapreolus",
+        "Animal_CapreolusCapreolusF",
+        "Animal_SusScrofa"
+    ],
+    "CountSelfKill": false,
+    "AllowedWeapons": [],
+    "ExcludedClassNames": [],
+    "CountAIPlayers": false,
+    "AllowedTargetFactions": [],
+    "AllowedDamageZones": []
+}

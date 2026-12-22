@@ -48,6 +48,7 @@ Do not forget to add attribute act="car", if root class represents moveable vehi
 		<file name="types_codelock.xml" type="types" />
 		<file name="types_mmg_storage.xml" type="types" />
 		<file name="types_bbp.xml" type="types" />
+		<file name="types_cannabisplus.xml" type="types" />
 		<!-- Phase 2: uncomment once @MiningOresMod is built and loaded on the server -->
 		<!-- <file name="types_miningoresmod.xml" type="types" /> -->
 	</ce>

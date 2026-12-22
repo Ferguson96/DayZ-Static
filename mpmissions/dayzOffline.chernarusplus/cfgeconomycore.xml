@@ -45,6 +45,7 @@ Do not forget to add attribute act="car", if root class represents moveable vehi
 	-->
 	<ce folder="custom">
 		<file name="types_custom.xml" type="types" />
+		<file name="types_codelock.xml" type="types"/>
 		<!-- Phase 2: uncomment once @MiningOresMod is built and loaded on the server -->
 		<!-- <file name="types_miningoresmod.xml" type="types" /> -->
 	</ce>

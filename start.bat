@@ -10,7 +10,7 @@ set PROFILES_DIR=profiles
 
 :: Client + server mods (-mod=). Load order matters: frameworks first.
 :: Folder names must match the @folders on disk exactly (note the space in "@Dabs Framework").
-set MODS=@CF;@Dabs Framework;@ZenModCore;@DayZ-Expansion-Licensed;@DayZ-Expansion-Core;@DayZ-Expansion-Quests;@BaseBuildingPlus;@CodeLock;@MMG_Base_Storage;@TreeHouse;@ZensSkillPerkTree;@CannabisPlus;@Trader;@SF_KOTH
+set MODS=@CF;@Dabs Framework;@ZenModCore;@DayZ-Expansion-Licensed;@DayZ-Expansion-Core;@DayZ-Expansion-Quests;@AgricultureCore;@BaseBuildingPlus;@CodeLock;@MMG_Base_Storage;@TreeHouse;@ZensSkillPerkTree;@CannabisPlus;@Trader;@SF_KOTH;@VPPAdminTools
 
 :: Server-only mods (-servermod=). Empty for now.
 set SERVERMODS=

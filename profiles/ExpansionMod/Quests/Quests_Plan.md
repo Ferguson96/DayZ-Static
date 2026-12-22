@@ -12,7 +12,7 @@ Reference sheet for configuring quest NPCs (`2828486817`) after first server lau
 
 ## Quest NPC 2 — Black Market Fixer (No Safe Zone)
 - **Hot Delivery (Delivery):**
-  - **Objective:** Deliver `1x CP_CannabisBrickKush` (packaged drug brick)
+  - **Objective:** Deliver `1x CP_CannabisBrickPurpleKush` (packaged drug brick)
   - **Reward:** `2x M67Grenade` + `1x ClaymoreMine`
 - **High-Tier Clearance (Target Elimination):**
   - **Objective:** Eliminate `10x` infected at **NWAF** or **Tisy Military**

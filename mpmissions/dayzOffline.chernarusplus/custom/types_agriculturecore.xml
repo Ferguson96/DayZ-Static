@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- AgricultureCore 1.1.0 (needed by CannabisPlus), based on the mod's own sample types file.
+     Spawn counts and lifetimes are the mod's defaults. Added: missing categories. -->
+<types>
+    <type name="AC_EmptyBag">
+        <nominal>60</nominal>
+        <lifetime>7200</lifetime>
+        <restock>1800</restock>
+        <min>45</min>
+        <quantmin>20</quantmin>
+        <quantmax>100</quantmax>
+        <cost>100</cost>
+        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="0" deloot="0" />
+        <category name="tools" />
+        <tag name="shelves" />
+        <usage name="Town" />
+        <usage name="Village" />
+        <usage name="School" />
+    </type>
+    <type name="AC_CigarettePack_Empty">
+        <nominal>40</nominal>
+        <lifetime>7200</lifetime>
+        <restock>1800</restock>
+        <min>25</min>
+        <quantmin>-1</quantmin>
+        <quantmax>-1</quantmax>
+        <cost>100</cost>
+        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="0" deloot="0" />
+        <category name="tools" />
+        <usage name="Medic" />
+        <usage name="Town" />
+        <tag name="shelves" />
+        <value name="Tier1" />
+        <value name="Tier2" />
+    </type>
+    <type name="AC_RollingPapers">
+        <nominal>45</nominal>
+        <lifetime>7200</lifetime>
+        <restock>1800</restock>
+        <min>35</min>
+        <quantmin>1</quantmin>
+        <quantmax>100</quantmax>
+        <cost>100</cost>
+        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="0" deloot="0" />
+        <category name="tools" />
+        <usage name="Medic" />
+        <usage name="Town" />
+        <tag name="shelves" />
+        <value name="Tier1" />
+        <value name="Tier2" />
+    </type>
+    <type name="AC_RollingPapers_Green">
+        <nominal>20</nominal>
+        <lifetime>7200</lifetime>
+        <restock>1800</restock>
+        <min>10</min>
+        <quantmin>1</quantmin>
+        <quantmax>100</quantmax>
+        <cost>100</cost>
+        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="0" deloot="0" />
+        <category name="tools" />
+        <usage name="Medic" />
+        <usage name="Town" />
+        <tag name="shelves" />
+        <value name="Tier2" />
+        <value name="Tier3" />
+    </type>
+    <type name="AC_RollingPapers_Silver">
+        <nominal>15</nominal>
+        <lifetime>7200</lifetime>
+        <restock>1800</restock>
+        <min>8</min>
+        <quantmin>1</quantmin>
+        <quantmax>100</quantmax>
+        <cost>100</cost>
+        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="0" deloot="0" />
+        <category name="tools" />
+        <usage name="Medic" />
+        <usage name="Town" />
+        <tag name="shelves" />
+        <value name="Tier3" />
+        <value name="Tier4" />
+    </type>
+    <type name="AC_CompostBin">
+        <nominal>0</nominal>
+        <lifetime>3888000</lifetime>
+        <restock>0</restock>
+        <min>0</min>
+        <quantmin>-1</quantmin>
+        <quantmax>-1</quantmax>
+        <cost>100</cost>
+        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="1" deloot="0" />
+        <category name="containers" />
+    </type>
+    <type name="AC_Compost">
+        <nominal>0</nominal>
+        <lifetime>14400</lifetime>
+        <restock>0</restock>
+        <min>0</min>
+        <quantmin>-1</quantmin>
+        <quantmax>-1</quantmax>
+        <cost>100</cost>
+        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="1" deloot="0" />
+        <category name="tools" />
+    </type>
+</types>

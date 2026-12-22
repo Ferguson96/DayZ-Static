@@ -1,0 +1,7 @@
+<Trader> Misc Trader
+	<Category> AgricultureCore
+		AC_EmptyBag,			*,	500,	200
+		AC_CigarettePack_Empty,		*,	300,	100
+		AC_RollingPapers,		*,	200,	100
+		AC_RollingPapers_Green,		*,	200,	100
+		AC_RollingPapers_Silver,	*,	200,	100

@@ -9,6 +9,10 @@
         BBP_Mortar_Mix,                 *,      1500,   500
         BBP_Concrete_Brick,             *,      600,    200
 
+    <Category> Mining & Smithing
+        Forge_Kit,                      *,      5000,   1500
+        Anvil_Kit,                      *,      3500,   1000
+
     <Category> Storage & Safes
         SeaChest,                       *,      4000,   1200
         Barrel_Green,                   *,      3500,   1000

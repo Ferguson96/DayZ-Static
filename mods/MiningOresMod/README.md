@@ -129,8 +129,9 @@ Chernarus map data but have not been walked in-game.
 
 ## Known gaps (design decisions for you)
 
-- **No way to obtain the station kits** (`Forge_Kit`, `Anvil_Kit`, ...) except admin spawn. Pick one: sell them at the
-  Trader, add them as loot in `types_miningoresmod.xml`, or add crafting recipes.
+- **Forge and anvil kits** are in the Trader draft (`profiles/Trader/TraderConfig_Draft.txt`, Safe Zone Trader). The other
+  station kits (`Reloading_Kit`, `Apothecary_Kit`, `Engineering_Kit`, `ResearchDesk_Kit`, `Trophy_Stand_Kit`) are still admin
+  spawn only: sell them too, add them as loot in `types_miningoresmod.xml`, or add crafting recipes.
 - `Smith_SteelMachete` and `Brass_Casing` exist but no recipe produces/uses them. Copper ingots at the anvil make an
   iron pickaxe (placeholder).
 - All models are vanilla placeholders (crate, fireplace, stone, bone, paper).

@@ -10,15 +10,16 @@ All mods below are sourced from the Steam Workshop for **PC**.
 | 4 | **DayZ-Expansion-Licensed** | `2116157322` | Licensed assets required by DayZ Expansion |
 | 5 | **DayZ-Expansion-Core** | `2291785308` | Foundation mod required by Expansion Quests |
 | 6 | **DayZ-Expansion-Quests** | `2828486817` | Custom quest NPCs, objectives, and rewards |
-| 7 | **BaseBuildingPlus (BBP)** | `1710977250` | Snap-to-grid Ark-style building (Wood → Metal → Concrete) |
-| 8 | **Code Lock** | `1646187754` | Digital PIN-code locks for doors, gates, and storage |
-| 9 | **MMG Base Storage** | *(re-uploaded; old `2819118824` was removed)* | Gun racks, lockers, safes, and base storage cabinets |
-| 10 | **TreeHouse** | `3467458480` | Static treehouse props & stairs for custom map spots/outposts |
-| 11 | **Zens Skill Perk Tree** | `3601119520` | Survival progression & perks (key: `U`) — candidate for custom fork |
-| 12 | **AgricultureCore** | *(confirm on Workshop)* | Required by CannabisPlus |
+| 7 | **AgricultureCore** | *(confirm on Workshop)* | Required by CannabisPlus |
+| 8 | **BaseBuildingPlus (BBP)** | `1710977250` | Snap-to-grid Ark-style building (Wood → Metal → Concrete) |
+| 9 | **Code Lock** | `1646187754` | Digital PIN-code locks for doors, gates, and storage |
+| 10 | **MMG Base Storage** | *(re-uploaded; old `2819118824` was removed)* | Gun racks, lockers, safes, and base storage cabinets |
+| 11 | **TreeHouse** | `3467458480` | Static treehouse props & stairs for custom map spots/outposts |
+| 12 | **Zens Skill Perk Tree** | `3601119520` | Survival progression & perks (key: `U`) — candidate for custom fork |
 | 13 | **CannabisPlus** | `1932611410` | Growing, drying, packaging, and selling drugs |
 | 14 | **Trader** (by Dr-J0nes) | `1590841260` | Safe-zone Trading Posts and high-risk Black Market trader |
 | 15 | **SF KOTH** | `3726971390` | Dynamic King of the Hill events with loot crates & hazards |
+| 16 | **VPP Admin Tools** | *(confirm on Workshop)* | Admin menu: item spawning, teleport (End = login, Home = menu) |
 
 > Workshop IDs above were copied from the planning notes and have **not** been re-checked. Before first boot,
 > open each one on the Steam Workshop and confirm the name/author, then make the `@folder` names in `start.bat`
@@ -39,7 +40,6 @@ These are already listed (commented out) in `start.bat`. Enable only after the c
 - Expansion-BaseBuilding alongside **BaseBuildingPlus** and **Code Lock** (overlapping base-building/lock systems).
 - Two progression systems: **Zens Skill Perk Tree** (key `U`) and MiningOresMod's skill tree (key `K`).
 - **Trader** (Dr-J0nes) is an older mod; Expansion-Market is the Expansion-native alternative if Trader breaks on the current DayZ version.
-- No admin tool is in the list yet, but the test plans assume one (e.g. VPP Admin Tools).
 
 ## Planned Economy & Quest Loop
 1. **Build & Defend:** Establish bases using **BaseBuildingPlus**, **Code Lock**, and **MMG Base Storage**. Upgrade from Tier 1 Wood up to Tier 3 Concrete to resist raiders.

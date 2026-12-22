@@ -16,8 +16,8 @@ _Last reviewed: 2026-12-21, against DayZ 1.30 vanilla mission files and scripts.
 | 2c. AI Survivors | Expansion-AI + BaseBuilding + AI Survivors | ⬜ After 2b |
 | 3. Backlog | Homesteading, logistics, hazards, social (see planning notes) | ⬜ Ideas only |
 
-**In short:** planning is done and the config is now correct on paper, but nothing has been run yet.
-The server boots with all 16 mods and players can join. Next: mod loot files, then Trader, KOTH and quest configs.
+**In short:** planning and first boot are done.
+The server boots with all 16 mods and is joinable. Next: mod loot files, then Trader, KOTH and quest configs.
 
 ## Fixed in this review
 

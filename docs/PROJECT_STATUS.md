@@ -62,4 +62,4 @@ Custom mod (Phase 2): see [`mods/MiningOresMod/README.md`](../mods/MiningOresMod
 4. Boot once with only CF + Dabs + Expansion to confirm the base works, then add the rest a few at a time.
 5. Read the server `.RPT` for errors; then fill in Trader/KOTH/Quest configs from the generated profile files.
 6. Phase 2: follow [`pc-setup/README.md`](../pc-setup/README.md) to pack, install and test `mods/MiningOresMod`, then fix compile errors.
-7. Forge and anvil kits are in the Trader draft; decide how players get the other station kits (Trader, loot or recipe) and check the mining sites in-game.
+7. Copy the Crafting Stations category from the Trader draft into the live Trader config, and check the mining sites in-game.

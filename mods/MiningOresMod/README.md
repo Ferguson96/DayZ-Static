@@ -129,9 +129,11 @@ Chernarus map data but have not been walked in-game.
 
 ## Known gaps (design decisions for you)
 
-- **Forge and anvil kits** are in the Trader draft (`profiles/Trader/TraderConfig_Draft.txt`, Safe Zone Trader). The other
-  station kits (`Reloading_Kit`, `Apothecary_Kit`, `Engineering_Kit`, `ResearchDesk_Kit`, `Trophy_Stand_Kit`) are still admin
-  spawn only: sell them too, add them as loot in `types_miningoresmod.xml`, or add crafting recipes.
+- **Station kits:** forge, anvil, reloading, apothecary and engineering kits are in the Trader draft
+  (`profiles/Trader/TraderConfig_Draft.txt`, Safe Zone Trader). `ResearchDesk_Kit` (offices, schools) and `Trophy_Stand_Kit`
+  (hunting spots) are rare loot in `types_miningoresmod.xml`, up to 4 of each in the world.
+- **Blueprints have no source** except admin spawn (`TryDropRandomBlueprint()` is never called), so the research desk has
+  nothing to study and the steel vest, M67, adrenaline and reinforce kit stay locked.
 - `Smith_SteelMachete` and `Brass_Casing` exist but no recipe produces/uses them. Copper ingots at the anvil make an
   iron pickaxe (placeholder).
 - All models are vanilla placeholders (crate, fireplace, stone, bone, paper).

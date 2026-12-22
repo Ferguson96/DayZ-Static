@@ -3,6 +3,7 @@
 MiningOresMod economy entries. Enable in cfgeconomycore.xml ONLY after @MiningOresMod is
 loaded on the server (types for classes that don't exist just produce errors in the RPT).
 
+Trophy_Stand_Kit and ResearchDesk_Kit spawn as rare world loot. For everything else,
 nominal/min = 0 and no <usage>: the Central Economy never spawns these as random loot,
 it only tracks their lifetime once players craft/place them. Mining rocks are spawned by
 script (MiningSpawner.c) and are intentionally not listed.
@@ -141,15 +142,18 @@ nominal/min, a <category> and <usage>/<value> tags like the vanilla entries.
         <cost>100</cost>
         <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="1" deloot="0"/>
     </type>
+    <!-- Rare loot: at most 4 unplaced kits in the world, counting ones players carry or store -->
     <type name="Trophy_Stand_Kit">
-        <nominal>0</nominal>
-        <lifetime>3888000</lifetime>
-        <restock>0</restock>
-        <min>0</min>
+        <nominal>4</nominal>
+        <lifetime>14400</lifetime>
+        <restock>1800</restock>
+        <min>2</min>
         <quantmin>-1</quantmin>
         <quantmax>-1</quantmax>
         <cost>100</cost>
-        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="1" deloot="0"/>
+        <flags count_in_cargo="1" count_in_hoarder="1" count_in_map="1" count_in_player="1" crafted="0" deloot="0"/>
+        <category name="containers"/>
+        <usage name="Hunting"/>
     </type>
     <type name="Trophy_Stand_Station">
         <nominal>0</nominal>
@@ -161,15 +165,19 @@ nominal/min, a <category> and <usage>/<value> tags like the vanilla entries.
         <cost>100</cost>
         <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="1" deloot="0"/>
     </type>
+    <!-- Rare loot: at most 4 unplaced kits in the world, counting ones players carry or store -->
     <type name="ResearchDesk_Kit">
-        <nominal>0</nominal>
-        <lifetime>3888000</lifetime>
-        <restock>0</restock>
-        <min>0</min>
+        <nominal>4</nominal>
+        <lifetime>14400</lifetime>
+        <restock>1800</restock>
+        <min>2</min>
         <quantmin>-1</quantmin>
         <quantmax>-1</quantmax>
         <cost>100</cost>
-        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="1" deloot="0"/>
+        <flags count_in_cargo="1" count_in_hoarder="1" count_in_map="1" count_in_player="1" crafted="0" deloot="0"/>
+        <category name="containers"/>
+        <usage name="Office"/>
+        <usage name="School"/>
     </type>
     <type name="ResearchDesk_Station">
         <nominal>0</nominal>

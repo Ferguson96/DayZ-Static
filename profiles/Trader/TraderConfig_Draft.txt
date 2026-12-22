@@ -9,9 +9,12 @@
         BBP_Mortar_Mix,                 *,      1500,   500
         BBP_Concrete_Brick,             *,      600,    200
 
-    <Category> Mining & Smithing
+    <Category> Crafting Stations
         Forge_Kit,                      *,      5000,   1500
         Anvil_Kit,                      *,      3500,   1000
+        Reloading_Kit,                  *,      6000,   2000
+        Apothecary_Kit,                 *,      4000,   1200
+        Engineering_Kit,                *,      5500,   1800
 
     <Category> Storage & Safes
         SeaChest,                       *,      4000,   1200

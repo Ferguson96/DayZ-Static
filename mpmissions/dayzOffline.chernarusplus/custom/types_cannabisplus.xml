@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <!-- CannabisPlus 3.2.0, based on the mod's own sample types file. Spawn counts and lifetimes are the mod's defaults.
      Added: missing categories, and spawn locations for CP_PlasticRoll (the mod's file had none).
-     AC_ items belong to AgricultureCore; don't list them twice. -->
+     AC_ items (bags, rolling papers) are in types_agriculturecore.xml. -->
 <types>
     <type name="CP_Plant_CannabisSkunk">
         <nominal>0</nominal>
@@ -383,22 +383,6 @@
         <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="0" deloot="0" />
         <category name="food" />
         <usage name="Medic" />
-        <tag name="shelves" />
-        <value name="Tier1" />
-        <value name="Tier2" />
-    </type>
-    <type name="AC_RollingPapers">
-        <nominal>45</nominal>
-        <lifetime>7200</lifetime>
-        <restock>1800</restock>
-        <min>35</min>
-        <quantmin>1</quantmin>
-        <quantmax>100</quantmax>
-        <cost>100</cost>
-        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="0" deloot="0" />
-        <category name="tools" />
-        <usage name="Medic" />
-        <usage name="Town" />
         <tag name="shelves" />
         <value name="Tier1" />
         <value name="Tier2" />
@@ -898,21 +882,6 @@
         <usage name="School" />
         <value name="Tier3" />
         <value name="Tier4" />
-    </type>
-    <type name="AC_EmptyBag">
-        <nominal>60</nominal>
-        <lifetime>7200</lifetime>
-        <restock>1800</restock>
-        <min>45</min>
-        <quantmin>20</quantmin>
-        <quantmax>100</quantmax>
-        <cost>100</cost>
-        <flags count_in_cargo="0" count_in_hoarder="0" count_in_map="1" count_in_player="0" crafted="0" deloot="0" />
-        <category name="tools" />
-        <tag name="shelves" />
-        <usage name="Town" />
-        <usage name="Village" />
-        <usage name="School" />
     </type>
     <type name="CP_PlasticRoll">
         <nominal>40</nominal>

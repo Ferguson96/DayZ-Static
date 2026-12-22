@@ -48,10 +48,10 @@
 
     <Category> Drugs (High Payout Sell-Only)
         CP_CannabisBagSkunk,            *,      -1,     1800
-        CP_CannabisBagBlue,             *,      -1,     2200
-        CP_CannabisBagKush,             *,      -1,     2600
+        CP_CannabisBagBlueGod,             *,      -1,     2200
+        CP_CannabisBagPurpleKush,             *,      -1,     2600
         CP_CannabisBrickSkunk,          *,      -1,     9500
-        CP_CannabisBrickBlue,           *,      -1,     11500
-        CP_CannabisBrickKush,           *,      -1,     14000
+        CP_CannabisBrickBlueGod,           *,      -1,     11500
+        CP_CannabisBrickPurpleKush,           *,      -1,     14000
 
 <FileEnd>

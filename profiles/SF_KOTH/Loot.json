@@ -1,0 +1,258 @@
+{
+    "ArmourRewardCount": 2,
+    "WeaponsRewardCount": 2,
+    "MiscRewardCount": 6,
+    "ValuablesRewardCount": 3,
+    "ArmourRewards": [
+        {
+            "TypeName": "PlateCarrierVest",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 1.0,
+            "LootAttachments": [
+                "PlateCarrierPouches"
+            ]
+        },
+        {
+            "TypeName": "BallisticHelmet_Black",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.7,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "PlateCarrierHolster",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.5,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "PressVest_Blue",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.35,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "NVGoggles",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.35,
+            "LootAttachments": []
+        }
+    ],
+    "WeaponsRewards": [
+        {
+            "TypeName": "AKM",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 1.0,
+            "LootAttachments": [
+                "AK_PlasticBttstck",
+                "AK_PlasticHndgrd"
+            ]
+        },
+        {
+            "TypeName": "M4A1",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.8,
+            "LootAttachments": [
+                "M4_RISHndgrd",
+                "M4_MPBttstck",
+                "M68Optic"
+            ]
+        },
+        {
+            "TypeName": "FAL",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.35,
+            "LootAttachments": [
+                "Fal_OeBttstck"
+            ]
+        },
+        {
+            "TypeName": "SVD",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.25,
+            "LootAttachments": [
+                "PSO1Optic"
+            ]
+        }
+    ],
+    "MiscRewards": [
+        {
+            "TypeName": "BandageDressing",
+            "MinQuantity": 2,
+            "MaxQuantity": 6,
+            "Chance": 0.8,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "Morphine",
+            "MinQuantity": 1,
+            "MaxQuantity": 3,
+            "Chance": 0.4,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "Epinephrine",
+            "MinQuantity": 1,
+            "MaxQuantity": 2,
+            "Chance": 0.35,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "Mag_AKM_30Rnd",
+            "MinQuantity": 1,
+            "MaxQuantity": 3,
+            "Chance": 0.9,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "Mag_STANAG_30Rnd",
+            "MinQuantity": 1,
+            "MaxQuantity": 3,
+            "Chance": 0.8,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "Mag_FAL_20Rnd",
+            "MinQuantity": 1,
+            "MaxQuantity": 2,
+            "Chance": 0.4,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "Mag_SVD_10Rnd",
+            "MinQuantity": 1,
+            "MaxQuantity": 2,
+            "Chance": 0.3,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "AmmoBox_762x39_20Rnd",
+            "MinQuantity": 2,
+            "MaxQuantity": 4,
+            "Chance": 0.8,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "AmmoBox_556x45_20Rnd",
+            "MinQuantity": 2,
+            "MaxQuantity": 4,
+            "Chance": 0.75,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "AmmoBox_308Win_20Rnd",
+            "MinQuantity": 1,
+            "MaxQuantity": 3,
+            "Chance": 0.45,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "AmmoBox_762x54_20Rnd",
+            "MinQuantity": 1,
+            "MaxQuantity": 2,
+            "Chance": 0.3,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "M67Grenade",
+            "MinQuantity": 2,
+            "MaxQuantity": 2,
+            "Chance": 0.4,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "RGD5Grenade",
+            "MinQuantity": 2,
+            "MaxQuantity": 2,
+            "Chance": 0.5,
+            "LootAttachments": []
+        }
+    ],
+    "ValuablesRewards": [
+        {
+            "TypeName": "NailBox",
+            "MinQuantity": 1,
+            "MaxQuantity": 3,
+            "Chance": 1.0,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "DuctTape",
+            "MinQuantity": 1,
+            "MaxQuantity": 2,
+            "Chance": 0.9,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "CombinationLock4",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.7,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "CodeLock",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.25,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "Battery9V",
+            "MinQuantity": 1,
+            "MaxQuantity": 2,
+            "Chance": 0.5,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "SeaChest",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.25,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "Plastic_Explosive",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.15,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "RemoteDetonator",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.15,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "ClaymoreMine",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.15,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "CP_CannabisBrickSkunk",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.2,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "CP_CannabisBrickBlueGod",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.1,
+            "LootAttachments": []
+        }
+    ]
+}

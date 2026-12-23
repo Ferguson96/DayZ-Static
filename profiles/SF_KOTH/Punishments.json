@@ -1,0 +1,26 @@
+{
+    "VehicleBanEventChance": 1.0,
+    "VehicleWarningSeconds": 15,
+    "VehicleScanRadiusExtra": 15.0,
+    "VehicleBanKillEngine": 1,
+    "VehicleBanRuinParts": 1,
+    "VehicleBanPartsToRuin": [
+        "CarBattery",
+        "SparkPlug",
+        "CarRadiator",
+        "Wheels"
+    ],
+    "VehicleBanScreenMessage": "VEHICLE BAN ACTIVE - leave the KOTH zone now. Your vehicle will be disabled.",
+    "VehicleBanScreenEffectSeconds": 6,
+    "VehicleBanWarningBackgroundColor": "3 3 3",
+    "VehicleBanWarningBackgroundOpacity": 0.72,
+    "VehicleBanWarningBlurEnabled": 1,
+    "VehicleBanWarningBlurIntensity": 0.5,
+    "ApplyBleedsOnInitialWarning": 1,
+    "InitialWarningBleedSources": 1,
+    "BreakLegsOnInitialWarning": 1,
+    "EnableStationaryPunishment": 1,
+    "StationaryDistanceThreshold": 4.0,
+    "StationaryWarningSeconds": 180,
+    "StationaryKillSeconds": 540
+}

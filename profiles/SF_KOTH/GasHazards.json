@@ -1,0 +1,18 @@
+{
+    "GasHazardChance": 1.0,
+    "GasEmitterObjectType": "SF_KOTHFogEmitter",
+    "GasParticleType": 0,
+    "GasZoneCountMin": 2,
+    "GasZoneCountMax": 3,
+    "GasZoneMinDistanceFromCenter": 105.0,
+    "GasZoneMaxDistanceFromCenter": 130.0,
+    "GasZoneRadius": 30.0,
+    "GasZoneCoversWholeKOTH": 0,
+    "GasZonePositiveHeight": 35.0,
+    "GasZoneNegativeHeight": 15.0,
+    "GasEmitterHeightOffset": 1.2,
+    "GasEmitterCountPerZone": 12,
+    "GasHealthDamagePerTick": 4.0,
+    "GasBloodDamagePerTick": 35.0,
+    "GasShockDamagePerTick": 8.0
+}

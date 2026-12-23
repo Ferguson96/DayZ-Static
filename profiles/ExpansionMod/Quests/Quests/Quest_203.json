@@ -1,0 +1,75 @@
+{
+    "ConfigVersion": 22,
+    "ID": 203,
+    "Type": 1,
+    "Title": "High-Tier Clearance: Airfield",
+    "Descriptions": [
+        "My people want into the Northwest Airfield, but it is crawling with dead. Clear ten of them and I have something loud for you.",
+        "Ten infected at the Northwest Airfield. Kills anywhere else don't count.",
+        "I heard the shooting from here. This is yours. Point it away from my shop."
+    ],
+    "ObjectiveText": "Kill 10 infected at the Northwest Airfield.",
+    "FollowUpQuest": -1,
+    "Repeatable": false,
+    "IsDailyQuest": false,
+    "IsWeeklyQuest": false,
+    "CancelQuestOnPlayerDeath": false,
+    "Autocomplete": false,
+    "IsGroupQuest": false,
+    "ObjectSetFileName": "",
+    "QuestItems": [],
+    "Rewards": [
+        {
+            "ClassName": "Plastic_Explosive",
+            "Amount": 1,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        },
+        {
+            "ClassName": "RemoteDetonator",
+            "Amount": 1,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        }
+    ],
+    "NeedToSelectReward": false,
+    "RandomReward": false,
+    "RandomRewardAmount": -1,
+    "RewardsForGroupOwnerOnly": true,
+    "RewardBehavior": 0,
+    "QuestGiverIDs": [
+        102
+    ],
+    "QuestTurnInIDs": [
+        102
+    ],
+    "IsAchievement": false,
+    "Objectives": [
+        {
+            "ConfigVersion": 28,
+            "ID": 201,
+            "ObjectiveType": 2
+        }
+    ],
+    "QuestColor": 0,
+    "ReputationReward": 0,
+    "ReputationRequirement": -1,
+    "PreQuestIDs": [
+        107
+    ],
+    "RequiredFaction": "",
+    "FactionReward": "",
+    "PlayerNeedQuestItems": true,
+    "DeleteQuestItems": true,
+    "SequentialObjectives": true,
+    "FactionReputationRequirements": {},
+    "FactionReputationRewards": {},
+    "SuppressQuestLogOnCompetion": false,
+    "Active": true
+}

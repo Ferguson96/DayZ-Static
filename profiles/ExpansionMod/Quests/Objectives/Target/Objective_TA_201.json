@@ -1,0 +1,25 @@
+{
+    "ConfigVersion": 28,
+    "ID": 201,
+    "ObjectiveType": 2,
+    "ObjectiveText": "Kill infected at NWAF",
+    "TimeLimit": -1,
+    "Active": true,
+    "Position": [
+        4600.0,
+        340.0,
+        10300.0
+    ],
+    "MaxDistance": 1000.0,
+    "MinDistance": -1.0,
+    "Amount": 10,
+    "ClassNames": [
+        "ZombieBase"
+    ],
+    "CountSelfKill": false,
+    "AllowedWeapons": [],
+    "ExcludedClassNames": [],
+    "CountAIPlayers": false,
+    "AllowedTargetFactions": [],
+    "AllowedDamageZones": []
+}

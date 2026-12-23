@@ -1,0 +1,20 @@
+{
+    "ConfigVersion": 6,
+    "ID": 101,
+    "ClassName": "ExpansionQuestNPCBoris",
+    "Position": [
+        8365.63,
+        292.012,
+        5977.71
+    ],
+    "Orientation": [
+        -22.091135,
+        0.0,
+        0.0
+    ],
+    "NPCName": "Quartermaster",
+    "DefaultNPCText": "Buy, sell or work. No fighting inside the post.",
+    "NPCLoadoutFile": "SurvivorLoadout",
+    "NPCType": 0,
+    "Active": true
+}

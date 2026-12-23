@@ -18,7 +18,8 @@
     }
   },
   "WorldsData": {
-    "lightingConfig": 0
+    "lightingConfig": 0,
+    "wetnessWeightModifiers": [1.0, 1.0, 1.33, 1.66, 2.0]
   },
   "BaseBuildingData": {
     "HologramData": {

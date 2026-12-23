@@ -1,0 +1,19 @@
+{
+    "ConfigVersion": 28,
+    "ID": 201,
+    "ObjectiveType": 4,
+    "ObjectiveText": "Bring Skunk bags",
+    "TimeLimit": -1,
+    "Active": true,
+    "Collections": [
+        {
+            "Amount": 2,
+            "ClassName": "CP_CannabisBagSkunk",
+            "QuantityPercent": -1,
+            "MinQuantityPercent": -1
+        }
+    ],
+    "ShowDistance": true,
+    "AddItemsToNearbyMarketZone": false,
+    "NeedAnyCollection": false
+}

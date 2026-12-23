@@ -1,0 +1,19 @@
+{
+    "ConfigVersion": 28,
+    "ID": 203,
+    "ObjectiveType": 4,
+    "ObjectiveText": "Bring Skunk bricks",
+    "TimeLimit": -1,
+    "Active": true,
+    "Collections": [
+        {
+            "Amount": 2,
+            "ClassName": "CP_CannabisBrickSkunk",
+            "QuantityPercent": -1,
+            "MinQuantityPercent": -1
+        }
+    ],
+    "ShowDistance": true,
+    "AddItemsToNearbyMarketZone": false,
+    "NeedAnyCollection": false
+}

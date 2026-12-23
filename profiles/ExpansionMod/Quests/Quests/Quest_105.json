@@ -1,0 +1,84 @@
+{
+    "ConfigVersion": 22,
+    "ID": 105,
+    "Type": 1,
+    "Title": "Hunter's Order",
+    "Descriptions": [
+        "Canned food only goes so far. Go hunting. Three deer or boar, and keep the meat, I just want the herds moving our way.",
+        "Three deer or wild boar. Look in the forests and fields inland.",
+        "Nice shooting. This should help with the next one."
+    ],
+    "ObjectiveText": "Hunt 3 deer or wild boar.",
+    "FollowUpQuest": -1,
+    "Repeatable": false,
+    "IsDailyQuest": false,
+    "IsWeeklyQuest": false,
+    "CancelQuestOnPlayerDeath": false,
+    "Autocomplete": false,
+    "IsGroupQuest": false,
+    "ObjectSetFileName": "",
+    "QuestItems": [],
+    "Rewards": [
+        {
+            "ClassName": "MoneyRuble100",
+            "Amount": 15,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        },
+        {
+            "ClassName": "HuntingOptic",
+            "Amount": 1,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        },
+        {
+            "ClassName": "AmmoBox_308Win_20Rnd",
+            "Amount": 1,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        }
+    ],
+    "NeedToSelectReward": false,
+    "RandomReward": false,
+    "RandomRewardAmount": -1,
+    "RewardsForGroupOwnerOnly": true,
+    "RewardBehavior": 0,
+    "QuestGiverIDs": [
+        101
+    ],
+    "QuestTurnInIDs": [
+        101
+    ],
+    "IsAchievement": false,
+    "Objectives": [
+        {
+            "ConfigVersion": 28,
+            "ID": 102,
+            "ObjectiveType": 2
+        }
+    ],
+    "QuestColor": 0,
+    "ReputationReward": 0,
+    "ReputationRequirement": -1,
+    "PreQuestIDs": [
+        102
+    ],
+    "RequiredFaction": "",
+    "FactionReward": "",
+    "PlayerNeedQuestItems": true,
+    "DeleteQuestItems": true,
+    "SequentialObjectives": true,
+    "FactionReputationRequirements": {},
+    "FactionReputationRewards": {},
+    "SuppressQuestLogOnCompetion": false,
+    "Active": true
+}

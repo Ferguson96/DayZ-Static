@@ -1,0 +1,31 @@
+{
+    "ConfigVersion": 28,
+    "ID": 103,
+    "ObjectiveType": 4,
+    "ObjectiveText": "Bring tools",
+    "TimeLimit": -1,
+    "Active": true,
+    "Collections": [
+        {
+            "Amount": 1,
+            "ClassName": "Hammer",
+            "QuantityPercent": -1,
+            "MinQuantityPercent": -1
+        },
+        {
+            "Amount": 1,
+            "ClassName": "HandSaw",
+            "QuantityPercent": -1,
+            "MinQuantityPercent": -1
+        },
+        {
+            "Amount": 1,
+            "ClassName": "Shovel",
+            "QuantityPercent": -1,
+            "MinQuantityPercent": -1
+        }
+    ],
+    "ShowDistance": true,
+    "AddItemsToNearbyMarketZone": false,
+    "NeedAnyCollection": false
+}

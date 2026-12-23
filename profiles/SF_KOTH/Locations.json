@@ -1,0 +1,108 @@
+{
+    "KOTHLocations": [
+        {
+            "Name": "Staryy Sobor",
+            "Position": "6050 302 7750",
+            "Orientation": "0 0 0",
+            "Radius": 140.0,
+            "AllowVehicles": 1,
+            "EnableGas": 0,
+            "EnableFog": 0,
+            "ZombieWaveCountOverride": 3,
+            "AnnounceNotification": "KOTH spawned: {name}.",
+            "StartNotification": "KOTH started: {name}. Hold the zone until the flag is up.",
+            "AbandonedNotification": "KOTH abandoned: {name}. The flag is lowering.",
+            "CompletedNotification": "KOTH completed: {name}. The reward crate is at the flag.",
+            "RewardCrates": [
+                "SF_KOTHchest_SupplyBox1"
+            ],
+            "FlagAttachments": [
+                "SF_KOTH_Flag_1",
+                "SF_KOTH_Flag_2",
+                "SF_KOTH_Flag_3",
+                "SF_KOTH_Flag_4",
+                "SF_KOTH_Flag_5",
+                "SF_KOTH_Flag_6"
+            ],
+            "StaticObjects": []
+        },
+        {
+            "Name": "Green Mountain",
+            "Position": "3711 402 6000",
+            "Orientation": "0 0 0",
+            "Radius": 140.0,
+            "AllowVehicles": 1,
+            "EnableGas": 0,
+            "EnableFog": 1,
+            "ZombieWaveCountOverride": 3,
+            "AnnounceNotification": "KOTH spawned: {name}.",
+            "StartNotification": "KOTH started: {name}. Hold the zone until the flag is up.",
+            "AbandonedNotification": "KOTH abandoned: {name}. The flag is lowering.",
+            "CompletedNotification": "KOTH completed: {name}. The reward crate is at the flag.",
+            "RewardCrates": [
+                "SF_KOTHchest_SupplyBox1"
+            ],
+            "FlagAttachments": [
+                "SF_KOTH_Flag_1",
+                "SF_KOTH_Flag_2",
+                "SF_KOTH_Flag_3",
+                "SF_KOTH_Flag_4",
+                "SF_KOTH_Flag_5",
+                "SF_KOTH_Flag_6"
+            ],
+            "StaticObjects": []
+        },
+        {
+            "Name": "NWAF Bashnya",
+            "Position": "4641 339 10425",
+            "Orientation": "0 0 0",
+            "Radius": 150.0,
+            "AllowVehicles": 1,
+            "EnableGas": 1,
+            "EnableFog": 1,
+            "ZombieWaveCountOverride": 5,
+            "AnnounceNotification": "KOTH spawned: {name}.",
+            "StartNotification": "KOTH started: {name}. Hold the zone until the flag is up.",
+            "AbandonedNotification": "KOTH abandoned: {name}. The flag is lowering.",
+            "CompletedNotification": "KOTH completed: {name}. The reward crate is at the flag.",
+            "RewardCrates": [
+                "SF_KOTHchest_SupplyBox2"
+            ],
+            "FlagAttachments": [
+                "SF_KOTH_Flag_1",
+                "SF_KOTH_Flag_2",
+                "SF_KOTH_Flag_3",
+                "SF_KOTH_Flag_4",
+                "SF_KOTH_Flag_5",
+                "SF_KOTH_Flag_6"
+            ],
+            "StaticObjects": []
+        },
+        {
+            "Name": "Tisy Military",
+            "Position": "1645 451 14045",
+            "Orientation": "0 0 0",
+            "Radius": 150.0,
+            "AllowVehicles": 1,
+            "EnableGas": 1,
+            "EnableFog": 1,
+            "ZombieWaveCountOverride": 7,
+            "AnnounceNotification": "KOTH spawned: {name}.",
+            "StartNotification": "KOTH started: {name}. Hold the zone until the flag is up.",
+            "AbandonedNotification": "KOTH abandoned: {name}. The flag is lowering.",
+            "CompletedNotification": "KOTH completed: {name}. The reward crate is at the flag.",
+            "RewardCrates": [
+                "SF_KOTHchest_SupplyBox3"
+            ],
+            "FlagAttachments": [
+                "SF_KOTH_Flag_1",
+                "SF_KOTH_Flag_2",
+                "SF_KOTH_Flag_3",
+                "SF_KOTH_Flag_4",
+                "SF_KOTH_Flag_5",
+                "SF_KOTH_Flag_6"
+            ],
+            "StaticObjects": []
+        }
+    ]
+}

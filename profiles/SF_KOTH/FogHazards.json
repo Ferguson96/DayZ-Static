@@ -1,0 +1,9 @@
+{
+    "FogHazardChance": 1.0,
+    "FogPulseSeconds": 30,
+    "FogEmitterCount": 8,
+    "FogRadius": 115.0,
+    "FogEmitterHeightOffset": 0.0,
+    "FogEmitterObjectType": "SF_KOTHFogEmitter",
+    "FogParticleType": 3
+}

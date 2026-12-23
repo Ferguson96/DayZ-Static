@@ -1,6 +1,6 @@
 # SF KOTH Event Plan
 
-Reference sheet for configuring **SF KOTH** (`3726971390`) after first server launch.
+Original plan for **SF KOTH** (`3726971390`). See "What is installed" for the live settings.
 
 ## Recommended Settings
 - **Min Players to Trigger:** 3 (keeps events from spawning when only 1–2 friends are on)
@@ -31,3 +31,16 @@ Reference sheet for configuring **SF KOTH** (`3726971390`) after first server la
 - **Gear:** `PlateCarrierVest`, `NVGoggles`, high-tier storage (`SeaChest`)
 - **Explosives / Raid Kit:** `Plastic_Explosive`, `RemoteDetonator`, `ClaymoreMine`
 - **Bonus Economy Drop:** `1x` packaged drug brick to cash in at the Black Market
+## What is installed (2026-12-23)
+| Zone | Flag position | Radius | Gas | Extra infected waves |
+| :--- | :--- | :--- | :--- | :--- |
+| Staryy Sobor | 6050, 7750 | 140 m | No | 3 |
+| Green Mountain | 3711, 6000 | 140 m | No (traders) | 3 |
+| NWAF Bashnya | 4641, 10425 | 150 m | Outer edge | 5 |
+| Tisy Military | 1645, 14045 | 150 m | Outer edge | 7 |
+
+- 3 players online to start, 50 minutes between events, about 15 minutes to capture alone (faster with more players in the zone).
+- **One loot pool:** the mod has a single `Loot.json` for all zones, so the two tiers above are merged and raid items are rare.
+- **Vehicles allowed everywhere:** the mod's vehicle ban also wrecks empty parked cars in the zone.
+- **Standing still:** bleeding after 3 minutes, broken legs after 6, death after 9 (default 1/2/3), so traders can be used during an event.
+- Magazines are separate items: the mod attaches them in a way that can stop a gun firing.

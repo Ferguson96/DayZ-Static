@@ -1,0 +1,15 @@
+{
+    "EnableAnimalSpawns": 1,
+    "AnimalSpawnChance": 1.0,
+    "AnimalSpawnCountMin": 3,
+    "AnimalSpawnCountMax": 7,
+    "AnimalSpawnMinDistance": 65.0,
+    "AnimalSpawnMaxDistance": 140.0,
+    "AnimalTypes": [
+        "Animal_CanisLupus_Grey",
+        "Animal_CanisLupus_White",
+        "Animal_SusDomesticus",
+        "Animal_CapreolusCapreolus",
+        "Animal_CervusElaphus"
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "EnableZombieWaves": 1,
+    "InitialZombieSpawnCount": 20,
+    "ZombieWaveCount": 5,
+    "ZombiesPerWave": 12,
+    "SecondsBetweenZombieWaves": 60,
+    "ZombieSpawnMinDistance": 55.0,
+    "ZombieSpawnMaxDistance": 110.0,
+    "ZombieTypes": [
+        "ZmbM_PatrolNormal_Autumn",
+        "ZmbM_PatrolNormal_PautRev",
+        "ZmbM_SoldierNormal",
+        "ZmbF_CitizenANormal_Brown",
+        "ZmbM_PolicemanFat",
+        "ZmbM_PolicemanSpecForce"
+    ]
+}

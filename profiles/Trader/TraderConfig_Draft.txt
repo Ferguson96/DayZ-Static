@@ -7,14 +7,14 @@
         BBP_Workbench,                  *,      4500,   1500
         BBP_Cement,                     *,      1200,   400
         BBP_Mortar_Mix,                 *,      1500,   500
-        BBP_Concrete_Brick,             *,      600,    200
+        BBP_Concrete_Brick_Pile,        *,      600,    200
 
     <Category> Storage & Safes
         SeaChest,                       *,      4000,   1200
         Barrel_Green,                   *,      3500,   1000
         LargeTent,                      *,      6000,   2000
-        mmg_locker_green,               *,      5500,   1800
-        mmg_gunrack_green,              *,      6000,   2000
+        mmg_locker02_green_kit,         *,      5500,   1800
+        mmg_gun_rack_kit_green,         *,      6000,   2000
 
     <Category> Medical & Survival
         BandageDressing,                *,      250,    75
@@ -47,11 +47,11 @@
         RemoteDetonator,                *,      2500,   800
 
     <Category> Drugs (High Payout Sell-Only)
-        CP_CannabisBagSkunk,            *,      -1,     1800
-        CP_CannabisBagBlueGod,             *,      -1,     2200
-        CP_CannabisBagPurpleKush,             *,      -1,     2600
-        CP_CannabisBrickSkunk,          *,      -1,     9500
-        CP_CannabisBrickBlueGod,           *,      -1,     11500
-        CP_CannabisBrickPurpleKush,           *,      -1,     14000
+        CP_CannabisBagSkunk,            1,      -1,     310
+        CP_CannabisBagBlueGod,          1,      -1,     630
+        CP_CannabisBagPurpleKush,       1,      -1,     940
+        CP_CannabisBrickSkunk,          1,      -1,     5000
+        CP_CannabisBrickBlueGod,        1,      -1,     10000
+        CP_CannabisBrickPurpleKush,     1,      -1,     15000
 
 <FileEnd>

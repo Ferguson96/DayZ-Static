@@ -45,6 +45,6 @@ These are already listed (commented out) in `start.bat`. Enable only after the c
 1. **Build & Defend:** Establish bases using **BaseBuildingPlus**, **Code Lock**, and **MMG Base Storage**. Upgrade from Tier 1 Wood up to Tier 3 Concrete to resist raiders.
 2. **Survival Progression:** Level up perks via **Zens Skill Perk Tree** (with potential custom perks added later via DayZ Tools).
 3. **Grow & Package:** Cultivate strains using `CannabisPlus`, dry on Drying Posts, and package into bags/bricks.
-4. **Sell & Gear Up:** Haul product to a safe-zone **Trading Post** or a no-safe-zone **Black Market** (`Trader`) for higher payouts, high-tier gear, and raiding explosives.
+4. **Sell & Gear Up:** Haul product to the no-safe-zone **Black Market** at Green Mountain (`Trader`), the only place that buys drugs, for cash, high-tier gear, and raiding explosives. It is also a KOTH zone.
 5. **Custom Quests:** Complete **DayZ-Expansion-Quests** contracts (deliveries, collections, target eliminations) from NPCs for bonus cash, raid gear, and progression rewards.
 6. **Events:** Contend over **SF KOTH** zones for top-tier weapons, armor, and raid loot.

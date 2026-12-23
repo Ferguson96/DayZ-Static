@@ -1,0 +1,84 @@
+{
+    "ConfigVersion": 22,
+    "ID": 206,
+    "Type": 1,
+    "Title": "Weekly: Standing Order",
+    "Descriptions": [
+        "My buyer in the south takes two bricks of Skunk every week. Bring them and I will pay part of it in plastic.",
+        "Two bricks of Skunk.",
+        "Right on time. Here is your cut."
+    ],
+    "ObjectiveText": "Bring 2 bricks of Skunk. Resets weekly.",
+    "FollowUpQuest": -1,
+    "Repeatable": true,
+    "IsDailyQuest": false,
+    "IsWeeklyQuest": true,
+    "CancelQuestOnPlayerDeath": false,
+    "Autocomplete": false,
+    "IsGroupQuest": false,
+    "ObjectSetFileName": "",
+    "QuestItems": [],
+    "Rewards": [
+        {
+            "ClassName": "MoneyRuble100",
+            "Amount": 60,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        },
+        {
+            "ClassName": "Plastic_Explosive",
+            "Amount": 1,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        },
+        {
+            "ClassName": "RemoteDetonator",
+            "Amount": 1,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        }
+    ],
+    "NeedToSelectReward": false,
+    "RandomReward": false,
+    "RandomRewardAmount": -1,
+    "RewardsForGroupOwnerOnly": true,
+    "RewardBehavior": 0,
+    "QuestGiverIDs": [
+        102
+    ],
+    "QuestTurnInIDs": [
+        102
+    ],
+    "IsAchievement": false,
+    "Objectives": [
+        {
+            "ConfigVersion": 28,
+            "ID": 203,
+            "ObjectiveType": 4
+        }
+    ],
+    "QuestColor": 0,
+    "ReputationReward": 0,
+    "ReputationRequirement": -1,
+    "PreQuestIDs": [
+        202
+    ],
+    "RequiredFaction": "",
+    "FactionReward": "",
+    "PlayerNeedQuestItems": true,
+    "DeleteQuestItems": true,
+    "SequentialObjectives": true,
+    "FactionReputationRequirements": {},
+    "FactionReputationRewards": {},
+    "SuppressQuestLogOnCompetion": false,
+    "Active": true
+}

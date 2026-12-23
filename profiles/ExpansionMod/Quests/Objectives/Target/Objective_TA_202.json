@@ -1,0 +1,25 @@
+{
+    "ConfigVersion": 28,
+    "ID": 202,
+    "ObjectiveType": 2,
+    "ObjectiveText": "Kill infected at Tisy",
+    "TimeLimit": -1,
+    "Active": true,
+    "Position": [
+        1600.0,
+        450.0,
+        13990.0
+    ],
+    "MaxDistance": 700.0,
+    "MinDistance": -1.0,
+    "Amount": 15,
+    "ClassNames": [
+        "ZombieBase"
+    ],
+    "CountSelfKill": false,
+    "AllowedWeapons": [],
+    "ExcludedClassNames": [],
+    "CountAIPlayers": false,
+    "AllowedTargetFactions": [],
+    "AllowedDamageZones": []
+}

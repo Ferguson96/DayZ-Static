@@ -1,0 +1,75 @@
+{
+    "ConfigVersion": 22,
+    "ID": 103,
+    "Type": 1,
+    "Title": "Base Builder's Contract",
+    "Descriptions": [
+        "We are always short on nails. Bring me two full boxes, and you can take a code lock or some cement for your own place.",
+        "Two boxes of nails. Check farms and industrial areas.",
+        "Perfect. Take your pick."
+    ],
+    "ObjectiveText": "Bring 2 Boxes of Nails. Choose a Code Lock or Cement.",
+    "FollowUpQuest": -1,
+    "Repeatable": false,
+    "IsDailyQuest": false,
+    "IsWeeklyQuest": false,
+    "CancelQuestOnPlayerDeath": false,
+    "Autocomplete": false,
+    "IsGroupQuest": false,
+    "ObjectSetFileName": "",
+    "QuestItems": [],
+    "Rewards": [
+        {
+            "ClassName": "CodeLock",
+            "Amount": 1,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        },
+        {
+            "ClassName": "BBP_Cement",
+            "Amount": 3,
+            "Attachments": [],
+            "DamagePercent": 0,
+            "HealthPercent": 0,
+            "QuestID": -1,
+            "Chance": 1.0
+        }
+    ],
+    "NeedToSelectReward": true,
+    "RandomReward": false,
+    "RandomRewardAmount": -1,
+    "RewardsForGroupOwnerOnly": true,
+    "RewardBehavior": 0,
+    "QuestGiverIDs": [
+        101
+    ],
+    "QuestTurnInIDs": [
+        101
+    ],
+    "IsAchievement": false,
+    "Objectives": [
+        {
+            "ConfigVersion": 28,
+            "ID": 102,
+            "ObjectiveType": 4
+        }
+    ],
+    "QuestColor": 0,
+    "ReputationReward": 0,
+    "ReputationRequirement": -1,
+    "PreQuestIDs": [
+        101
+    ],
+    "RequiredFaction": "",
+    "FactionReward": "",
+    "PlayerNeedQuestItems": true,
+    "DeleteQuestItems": true,
+    "SequentialObjectives": true,
+    "FactionReputationRequirements": {},
+    "FactionReputationRewards": {},
+    "SuppressQuestLogOnCompetion": false,
+    "Active": true
+}

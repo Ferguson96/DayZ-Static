@@ -1,6 +1,8 @@
-// DayZ-StaticP Trader prices. Only single-line // comments work; block comments crash the server.
-// Format: Classname, Quantity, BuyPrice, SellPrice (-1 = can't be bought / sold)
-// Quantity: * = max, W = weapon, M = magazine. Trader order matters: first = ID 0, second = ID 1.
+// DayZ-StaticP trader prices (Trader by Dr-J0nes). Goes in the server's profiles\Trader folder.
+// Line format:  Classname, Quantity, Buy price, Sell price      -1 = can't be bought / can't be sold
+// Quantity: * = full item, W = weapon, M = magazine or barrel, S = steak, a number = that many
+// Trader IDs go by order: the first is 0, the next is 1. TraderObjects.txt uses those IDs, so keep the order.
+// Only use double-slash comments like these. Multi-line block comments crash the server.
 
 <CurrencyName> #tm_ruble
 	<Currency> MoneyRuble1, 	1
@@ -10,60 +12,671 @@
 	<Currency> MoneyRuble50, 	50
 	<Currency> MoneyRuble100, 	100
 
-<Trader> Safe Zone Trader
-    <Category> Base Building & Locks
-        NailBox,                        *,      800,    250
-        CodeLock,                       *,      3500,   1200
-        CombinationLock4,               *,      2500,   800
-        MetalPlate,                     *,      900,    300
-        BBP_Workbench,                  *,      4500,   1500
-        BBP_Cement,                     *,      1200,   400
-        BBP_Mortar_Mix,                 *,      1500,   500
-        BBP_Concrete_Brick_Pile,        *,      600,    200
 
-    <Category> Storage & Safes
-        SeaChest,                       *,      4000,   1200
-        Barrel_Green,                   *,      3500,   1000
-        LargeTent,                      *,      6000,   2000
-        mmg_locker02_green_kit,         *,      5500,   1800
-        mmg_gun_rack_kit_green,         *,      6000,   2000
+// ID 0: Safe zone (Kumyrna)
+<Trader> Food & Medical
+	<Category> Food
+		Rice,                               *,    200,      60
+		PowderedMilk,                       *,    150,      45
+		BoxCerealCrunchin,                  *,    200,      60
+		Chips,                              *,    150,      45
+		Crackers,                           *,    150,      45
+		SaltySticks,                        *,    150,      45
+		Zagorky,                            *,    150,      45
+		ZagorkyChocolate,                   *,    150,      45
+		ZagorkyPeanuts,                     *,    150,      45
+		Marmalade,                          *,    200,      60
+		Honey,                              *,    250,      75
+		PeachesCan,                         *,    300,      90
+		SardinesCan,                        *,    250,      75
+		TunaCan,                            *,    250,      75
+		BakedBeansCan,                      *,    300,      90
+		SpaghettiCan,                       *,    300,      90
+		PorkCan,                            *,    300,      90
+		TacticalBaconCan,                   *,    300,      90
+		BrisketSpread,                      *,    250,      75
+		Pate,                               *,    250,      75
+		Lunchmeat,                          *,    250,      75
+		DogFoodCan,                         *,    200,      60
+		CatFoodCan,                         *,    200,      60
+		UnknownFoodCan,                     *,    250,      75
+		Pajka,                              *,    250,      75
 
-    <Category> Medical & Survival
-        BandageDressing,                *,      250,    75
-        WaterBottle,                    *,      200,    60
-        TacticalBaconCan,               *,      300,    90
-        CombatKnife,                    *,      350,    100
-        DuctTape,                       *,      400,    120
+	<Category> Drinks & Water
+		SodaCan_Cola,                       *,    150,      45
+		SodaCan_Pipsi,                      *,    150,      45
+		SodaCan_Spite,                      *,    150,      45
+		SodaCan_Kvass,                      *,    150,      45
+		SodaCan_Fronta,                     *,    150,      45
+		WaterBottle,                        *,    200,      60
+		Canteen,                            *,    400,      120
+		FilteringBottle,                    *,    900,      300
+		PurificationTablets,                *,    350,      110
 
-    <Category> Mid-Tier Gear
-        AssaultBag_Green,               *,      900,    300
-        MakarovIJ70,                    W,      800,    250
-        Mag_IJ70_8Rnd,                  M,      200,    60
+	<Category> Medical
+		BandageDressing,                    *,    250,      75
+		DisinfectantSpray,                  *,    400,      120
+		DisinfectantAlcohol,                *,    350,      110
+		IodineTincture,                     *,    400,      120
+		CharcoalTablets,                    *,    350,      110
+		VitaminBottle,                      *,    350,      110
+		TetracyclineAntibiotics,            *,    600,      200
+		PainkillerTablets,                  *,    400,      120
+		Morphine,                           *,    900,      300
+		Epinephrine,                        *,    900,      300
+		AntiChemInjector,                   *,    1500,     500
+		SalineBag,                          *,    700,      230
+		StartKitIV,                         *,    400,      120
+		BloodBagEmpty,                      *,    500,      160
+		BloodTestKit,                       *,    300,      90
+		Thermometer,                        *,    200,      60
+		Heatpack,                           *,    300,      90
+		FirstAidKit,                        *,    600,      200
 
-<Trader> Black Market (No Safe Zone)
-    <Category> High-Tier Weapons
-        M4A1,                           W,      18000,  6000
-        AKM,                            W,      15000,  5000
-        FAL,                            W,      28000,  9500
-        SVD,                            W,      25000,  8500
+	<Category> Survival Gear
+		CombatKnife,                        *,    350,      100
+		HuntingKnife,                       *,    400,      120
+		KitchenKnife,                       *,    200,      60
+		CanOpener,                          *,    200,      60
+		Matchbox,                           *,    150,      45
+		PetrolLighter,                      *,    300,      90
+		Compass,                            *,    400,      120
+		OrienteeringCompass,                *,    500,      150
+		ChernarusMap,                       *,    200,      60
+		GPSReceiver,                        *,    3000,     900
+		Binoculars,                         *,    900,      300
+		Flashlight,                         *,    400,      120
+		Headtorch_Grey,                     *,    700,      230
+		Battery9V,                          *,    200,      60
+		Chemlight_White,                    *,    150,      45
+		Roadflare,                          *,    200,      60
+		Pot,                                *,    500,      150
+		FryingPan,                          *,    400,      120
+		PortableGasStove,                   *,    700,      230
+		SmallGasCanister,                   *,    400,      120
+		MediumGasCanister,                  *,    600,      200
+		FishingRod,                         *,    900,      300
+		Hook,                               *,    100,      -1
+		Jig,                                *,    300,      90
+		PersonalRadio,                      *,    1200,     400
+		SewingKit,                          *,    300,      90
+		LeatherSewingKit,                   *,    350,      100
+		WeaponCleaningKit,                  *,    900,      300
+		Whetstone,                          *,    400,      120
+		ElectronicRepairKit,                *,    900,      300
 
-    <Category> Armor & Optics
-        PlateCarrierVest,               *,      9000,   3000
-        NVGoggles,                      *,      12000,  4000
+	<Category> Hunting (sell only)
+		ChickenBreastMeat,                  S,    -1,       60
+		RabbitLegMeat,                      S,    -1,       60
+		PigSteakMeat,                       S,    -1,       100
+		BoarSteakMeat,                      S,    -1,       120
+		CowSteakMeat,                       S,    -1,       100
+		DeerSteakMeat,                      S,    -1,       120
+		GoatSteakMeat,                      S,    -1,       90
+		SheepSteakMeat,                     S,    -1,       90
+		WolfSteakMeat,                      S,    -1,       150
+		BearSteakMeat,                      S,    -1,       250
+		RabbitPelt,                         *,    -1,       150
+		PigPelt,                            *,    -1,       350
+		WildboarPelt,                       *,    -1,       500
+		CowPelt,                            *,    -1,       400
+		DeerPelt,                           *,    -1,       500
+		GoatPelt,                           *,    -1,       300
+		SheepPelt,                          *,    -1,       300
+		WolfPelt,                           *,    -1,       700
+		BearPelt,                           *,    -1,       2500
 
-    <Category> Raiding & Explosives
-        M67Grenade,                     *,      3500,   1000
-        RGD5Grenade,                    *,      3000,   900
-        ClaymoreMine,                   *,      7500,   2500
-        Plastic_Explosive,              *,      16000,  5500
-        RemoteDetonator,                *,      2500,   800
+	<Category> Money Exchange
+		MoneyRuble1,                        1,    1,        -1
+		MoneyRuble5,                        1,    5,        -1
+		MoneyRuble10,                       1,    10,       -1
+		MoneyRuble25,                       1,    25,       -1
+		MoneyRuble50,                       1,    50,       -1
+		MoneyRuble100,                      1,    100,      -1
 
-    <Category> Drugs (High Payout Sell-Only)
-        CP_CannabisBagSkunk,            1,      -1,     310
-        CP_CannabisBagBlueGod,          1,      -1,     630
-        CP_CannabisBagPurpleKush,       1,      -1,     940
-        CP_CannabisBrickSkunk,          1,      -1,     5000
-        CP_CannabisBrickBlueGod,        1,      -1,     10000
-        CP_CannabisBrickPurpleKush,     1,      -1,     15000
 
-<FileEnd>
+
+// ID 1: Safe zone (Kumyrna)
+<Trader> Building & Storage
+	<Category> Building Materials
+		NailBox,                            *,    800,      250
+		WoodenPlank,                        10,   600,      -1
+		MetalPlate,                         *,    900,      300
+		MetalWire,                          *,    500,      150
+		BarbedWire,                         *,    1200,     400
+		Rope,                               *,    300,      -1
+		Netting,                            *,    400,      -1
+		Camonet,                            *,    2500,     800
+		DuctTape,                           *,    400,      120
+		EpoxyPutty,                         *,    500,      150
+
+	<Category> BaseBuildingPlus
+		BBP_Blueprint,                      *,    2000,     600
+		BBP_TapeMeasure,                    *,    1500,     500
+		BBP_Cement,                         *,    1200,     400
+		BBP_Mortar_Mix,                     *,    1500,     -1
+		BBP_Concrete_Brick_Pile,            *,    1200,     -1
+		BBP_Workbench_Kit,                  *,    4500,     -1
+		BBP_Cement_Mixer,                   *,    6000,     -1
+		BBP_Step_Ladder_Kit,                *,    1500,     -1
+		BBP_Carpet_1,                       *,    600,      150
+		BBP_Carpet_2,                       *,    600,      150
+		BBP_Plaster_1,                      *,    600,      150
+		BBP_Plaster_2,                      *,    600,      150
+		BBP_WallPaper_1,                    *,    600,      150
+		BBP_WallPaper_2,                    *,    600,      150
+		BBP_WallPaper_Mural_1,              *,    800,      200
+		BBP_WallPaper_Mural_2,              *,    800,      200
+
+	<Category> Locks
+		CodeLock,                           *,    3500,     1200
+		CombinationLock,                    *,    1500,     500
+		CombinationLock4,                   *,    2500,     800
+
+	<Category> Tools
+		Hammer,                             *,    700,      230
+		Hatchet,                            *,    900,      300
+		HandSaw,                            *,    800,      250
+		Hacksaw,                            *,    900,      300
+		Pliers,                             *,    800,      250
+		Screwdriver,                        *,    500,      150
+		Wrench,                             *,    500,      150
+		PipeWrench,                         *,    600,      200
+		LugWrench,                          *,    600,      200
+		Crowbar,                            *,    800,      250
+		Shovel,                             *,    900,      300
+		FieldShovel,                        *,    900,      300
+		FarmingHoe,                         *,    700,      230
+		Pickaxe,                            *,    1200,     400
+		SledgeHammer,                       *,    1500,     500
+		WoodAxe,                            *,    1200,     400
+		FirefighterAxe,                     *,    1500,     500
+		Lockpick,                           *,    900,      300
+		Blowtorch,                          *,    2500,     800
+
+	<Category> Barrels, Chests & Tents
+		Barrel_Green,                       M,    3500,     1000
+		Barrel_Blue,                        M,    3500,     1000
+		Barrel_Red,                         M,    3500,     1000
+		Barrel_Yellow,                      M,    3500,     1000
+		SeaChest,                           *,    4000,     1200
+		AmmoBox,                            *,    1200,     400
+		SmallProtectorCase,                 *,    1000,     300
+		MediumTent,                         *,    3000,     900
+		CarTent,                            *,    5000,     1500
+		LargeTent,                          *,    6000,     2000
+
+	<Category> MMG Lockers
+		mmg_equipment_locker_green_kit,     *,    10000,    500
+		mmg_equipment_locker_black_kit,     *,    10000,    500
+		mmg_equipment_locker_grey_kit,      *,    10000,    500
+		mmg_locker02_blue_kit,              *,    8500,     500
+		mmg_locker02_green_kit,             *,    8500,     500
+		mmg_locker02_tan_kit,               *,    8500,     500
+		mmg_solo_locker_yellow_kit,         *,    6500,     500
+		mmg_solo_locker_blue_kit,           *,    6500,     500
+		mmg_solo_locker_red_kit,            *,    6500,     500
+		mmg_solo_locker_grey_kit,           *,    6500,     500
+		mmg_solo_locker_purple_kit,         *,    6500,     500
+		mmg_solo_locker_green_kit,          *,    6500,     500
+		mmg_solo_locker_medic_kit,          *,    6500,     500
+
+	<Category> MMG Gun Racks
+		mmg_gun_rack_kit_blue,              *,    6500,     500
+		mmg_gun_rack_kit_green,             *,    6500,     500
+		mmg_gun_rack_kit_tan,               *,    6500,     500
+		mmg_lockable_gun_rack_kit_grey,     *,    6500,     500
+		mmg_gun_wall_kit_wooden,            *,    6500,     -1
+		mmg_gun_wall_kit_metal,             *,    6500,     -1
+		mmg_gun_rack_planks,                *,    3500,     -1
+
+	<Category> MMG Crates & Safes
+		mmg_crate04_olive,                  *,    4500,     500
+		mmg_crate04_black,                  *,    4500,     500
+		mmg_crate04_blue,                   *,    4500,     500
+		mmg_crate04_yellow,                 *,    4500,     500
+		mmg_crate04_red,                    *,    4500,     500
+		mmg_army_box_green,                 *,    4500,     500
+		mmg_army_box_medic,                 *,    4500,     500
+		mmg_army_box_medic_grey,            *,    4500,     500
+		mmg_grenade_case_green,             *,    4500,     500
+		mmg_old_safe_green,                 *,    5500,     500
+		mmg_old_safe_grey,                  *,    5500,     500
+		mmg_armored_cabinet_grey,           *,    6500,     500
+		mmg_armored_cabinet_green,          *,    6500,     500
+		mmg_armored_cabinet_rusty,          *,    6500,     500
+		mmg_military_case_green,            *,    6500,     500
+		mmg_weapon_crate_wood,              *,    6500,     500
+		mmg_supplycrate_level1,             *,    7500,     500
+		mmg_supplycrate_level2,             *,    7500,     500
+		mmg_supplycrate_level3,             *,    7500,     500
+
+	<Category> MMG Furniture & Garden
+		mmg_fridge_kit_beige,               *,    4500,     500
+		mmg_fridge_kit_blue,                *,    4500,     500
+		mmg_gear_stand_kit,                 *,    4500,     500
+		mmg_toolwagon_red,                  *,    4500,     500
+		mmg_old_table,                      *,    4500,     500
+		mmg_wall_shelf_wood,                *,    4500,     500
+		mmg_planter_box_kit,                *,    4500,     -1
+		mmg_greenhouse_kit,                 *,    4500,     -1
+		mmg_craftable_tent_kit,             *,    2500,     -1
+
+	<Category> Power & Vehicle Parts
+		PowerGenerator,                     *,    6000,     2000
+		CableReel,                          *,    1200,     400
+		Spotlight,                          *,    1500,     500
+		BatteryCharger,                     *,    1500,     500
+		CarBattery,                         *,    2000,     650
+		TruckBattery,                       *,    2500,     800
+		SparkPlug,                          *,    900,      300
+		GlowPlug,                           *,    900,      300
+		CarRadiator,                        *,    2000,     650
+		HeadlightH7_Box,                    *,    500,      150
+		TireRepairKit,                      *,    1200,     400
+		CanisterGasoline,                   *,    1500,     500
+		LargeGasCanister,                   *,    900,      300
+
+	<Category> Seeds & Growing
+		TomatoSeedsPack,                    *,    300,      90
+		PepperSeedsPack,                    *,    300,      90
+		ZucchiniSeedsPack,                  *,    300,      90
+		PumpkinSeedsPack,                   *,    300,      90
+		GardenLime,                         *,    600,      200
+
+
+
+// ID 2: Safe zone (Kumyrna). Civilian guns only: military guns are sold at the Black Market
+<Trader> Hunting & Firearms
+	<Category> Pistols
+		MakarovIJ70,                        W,    800,      250
+		P1,                                 W,    900,      300
+		MKII,                               W,    1500,     500
+		CZ75,                               W,    1800,     600
+		Glock19,                            W,    2200,     700
+		Colt1911,                           W,    2200,     700
+		FNX45,                              W,    2500,     800
+		Derringer_Grey,                     W,    1200,     400
+		Magnum,                             W,    3500,     1100
+		Deagle,                             W,    4000,     1300
+		Longhorn,                           W,    4000,     1300
+
+	<Category> Hunting Rifles
+		Izh18,                              W,    2500,     800
+		Ruger1022,                          W,    3500,     1100
+		Repeater,                           W,    5000,     1600
+		Mosin9130,                          W,    5500,     1800
+		Mosin9130_Woodland,                 W,    5500,     1800
+		CZ527,                              W,    5500,     1800
+		CZ527_Woodland,                     W,    5500,     1800
+		Winchester70,                       W,    7000,     2300
+		SKS,                                W,    7500,     2500
+		SKS_Woodland,                       W,    7500,     2500
+		SSG82,                              W,    8500,     2800
+		CZ550,                              W,    9000,     3000
+		B95,                                W,    9000,     3000
+		Scout,                              W,    10000,    3300
+		Scout_Chernarus,                    W,    10000,    3300
+
+	<Category> Shotguns
+		Izh18Shotgun,                       W,    2500,     800
+		Izh43Shotgun,                       W,    4000,     1300
+		Mp133Shotgun,                       W,    4500,     1500
+		R12,                                W,    5000,     1600
+
+	<Category> Ammo Boxes
+		AmmoBox_22_50Rnd,                   *,    500,      -1
+		AmmoBox_380_35rnd,                  *,    500,      -1
+		AmmoBox_9x19_25rnd,                 *,    500,      -1
+		AmmoBox_45ACP_25rnd,                *,    600,      -1
+		AmmoBox_357_20Rnd,                  *,    700,      -1
+		AmmoBox_00buck_10rnd,               *,    500,      -1
+		AmmoBox_12gaSlug_10Rnd,             *,    600,      -1
+		AmmoBox_12gaRubberSlug_10Rnd,       *,    300,      -1
+		AmmoBox_762x39_20Rnd,               *,    1000,     -1
+		AmmoBox_308Win_20Rnd,               *,    1200,     -1
+		AmmoBox_762x54_20Rnd,               *,    1200,     -1
+		AmmoBox_545x39_20Rnd,               *,    1200,     -1
+
+	<Category> Loose Ammo (sell in 10s)
+		Ammo_22,                            10,   -1,       25
+		Ammo_380,                           10,   -1,       35
+		Ammo_9x19,                          10,   -1,       50
+		Ammo_45ACP,                         10,   -1,       60
+		Ammo_357,                           10,   -1,       80
+		Ammo_12gaPellets,                   10,   -1,       120
+		Ammo_12gaSlug,                      10,   -1,       140
+		Ammo_762x39,                        10,   -1,       120
+		Ammo_308Win,                        10,   -1,       150
+		Ammo_762x54,                        10,   -1,       150
+
+	<Category> Magazines
+		Mag_IJ70_8Rnd,                      M,    250,      60
+		Mag_P1_8Rnd,                        M,    300,      80
+		Mag_MKII_10Rnd,                     M,    400,      120
+		Mag_CZ75_15Rnd,                     M,    500,      150
+		Mag_Glock_15Rnd,                    M,    500,      150
+		Mag_1911_7Rnd,                      M,    500,      150
+		Mag_FNX45_15Rnd,                    M,    600,      200
+		Mag_Deagle_9rnd,                    M,    600,      200
+		Mag_Ruger1022_15Rnd,                M,    500,      150
+		Mag_Ruger1022_30Rnd,                M,    800,      250
+		Mag_CZ527_5rnd,                     M,    600,      200
+		Mag_CZ550_10Rnd,                    M,    1000,     300
+		Mag_SSG82_5rnd,                     M,    800,      250
+		Mag_Scout_5Rnd,                     M,    900,      300
+
+	<Category> Scopes & Attachments
+		PUScopeOptic,                       *,    2000,     650
+		HuntingOptic,                       *,    3000,     1000
+		SportingOptic,                      *,    2500,     800
+		PistolOptic,                        *,    1200,     400
+		Mosin_Compensator,                  *,    900,      300
+		Mosin_Bayonet,                      *,    500,      150
+		SKS_Bayonet,                        *,    500,      150
+		TLRLight,                           *,    900,      300
+
+	<Category> Crossbows
+		Crossbow_Wood,                      W,    6000,     2000
+		Crossbow_Black,                     W,    6000,     2000
+		Ammo_HuntingBolt,                   5,    800,      200
+
+
+
+// ID 3: Safe zone (Kumyrna)
+<Trader> Clothing & Bags
+	<Category> Bags
+		DuffelBagSmall_Green,               *,    500,      150
+		DryBag_Green,                       *,    700,      230
+		TaloonBag_Green,                    *,    800,      250
+		AssaultBag_Green,                   *,    900,      300
+		AssaultBag_Black,                   *,    900,      300
+		AssaultBag_Ttsko,                   *,    900,      300
+		SmershBag,                          *,    700,      230
+		WaterproofBag_Green,                *,    1200,     400
+		HuntingBag,                         *,    1500,     500
+		TortillaBag,                        *,    1800,     600
+		CoyoteBag_Brown,                    *,    2000,     650
+		CoyoteBag_Green,                    *,    2000,     650
+		MountainBag_Green,                  *,    3000,     1000
+		MountainBag_Blue,                   *,    3000,     1000
+		AliceBag_Green,                     *,    3500,     1100
+		AliceBag_Black,                     *,    3500,     1100
+		AliceBag_Camo,                      *,    3500,     1100
+
+	<Category> Vests & Belts
+		HuntingVest,                        *,    1200,     400
+		ChestHolster,                       *,    600,      200
+		PressVest_Blue,                     *,    2500,     800
+		PoliceVest,                         *,    2500,     800
+		CivilianBelt,                       *,    250,      75
+		MilitaryBelt,                       *,    1200,     400
+		NylonKnifeSheath,                   *,    250,      75
+
+	<Category> Jackets
+		HuntingJacket_Brown,                *,    900,      300
+		HuntingJacket_Autumn,               *,    900,      300
+		HuntingJacket_Summer,               *,    900,      300
+		HuntingJacket_Winter,               *,    900,      300
+		M65Jacket_Olive,                    *,    1000,     330
+		M65Jacket_Black,                    *,    1000,     330
+		BomberJacket_Black,                 *,    700,      230
+		QuiltedJacket_Green,                *,    700,      230
+		Raincoat_Green,                     *,    400,      120
+		Raincoat_Black,                     *,    400,      120
+		RidersJacket_Black,                 *,    700,      230
+
+	<Category> Pants
+		HunterPants_Brown,                  *,    900,      300
+		HunterPants_Autumn,                 *,    900,      300
+		HunterPants_Summer,                 *,    900,      300
+		HunterPants_Winter,                 *,    900,      300
+		CargoPants_Green,                   *,    700,      230
+		CargoPants_Black,                   *,    700,      230
+		CanvasPants_Beige,                  *,    350,      100
+
+	<Category> Boots & Gloves
+		CombatBoots_Black,                  *,    700,      230
+		CombatBoots_Green,                  *,    700,      230
+		HikingBoots_Brown,                  *,    600,      200
+		WorkingBoots_Brown,                 *,    400,      120
+		MilitaryBoots_Black,                *,    900,      300
+		WorkingGloves_Black,                *,    250,      75
+		WorkingGloves_Brown,                *,    250,      75
+		TacticalGloves_Black,               *,    600,      200
+		TacticalGloves_Green,               *,    600,      200
+
+	<Category> Headwear
+		ConstructionHelmet_Yellow,          *,    300,      90
+		SkateHelmet_Black,                  *,    500,      150
+		MotoHelmet_Black,                   *,    700,      230
+		DirtBikeHelmet_Black,               *,    700,      230
+		BalaclavaMask_Black,                *,    300,      90
+		Balaclava3Holes_Green,              *,    300,      90
+
+
+
+// ID 4: Black Market (Green Mountain, no safe zone)
+<Trader> Black Market Arms
+	<Category> Assault Rifles
+		AKS74U,                             W,    11000,    3600
+		AK74,                               W,    14000,    4600
+		AK101,                              W,    15000,    5000
+		AKM,                                W,    15000,    5000
+		M16A2,                              W,    14000,    4600
+		FAMAS,                              W,    14000,    4600
+		AugShort,                           W,    15000,    5000
+		Aug,                                W,    17000,    5600
+		M4A1,                               W,    18000,    6000
+		Vikhr,                              W,    20000,    6600
+		ASVAL,                              W,    24000,    8000
+		FAL,                                W,    28000,    9500
+
+	<Category> Marksman Rifles
+		M14,                                W,    22000,    7300
+		SVD,                                W,    25000,    8500
+		VSS,                                W,    24000,    8000
+		SV98,                               W,    26000,    8800
+
+	<Category> SMGs & Combat Shotguns
+		CZ61,                               W,    6000,     2000
+		PM73Rak,                            W,    6000,     2000
+		MP5K,                               W,    9000,     3000
+		UMP45,                              W,    9000,     3000
+		PP19,                               W,    10000,    3300
+		Saiga,                              W,    13000,    4300
+
+	<Category> Ammo Boxes
+		AmmoBox_545x39_20Rnd,               *,    1200,     -1
+		AmmoBox_556x45_20Rnd,               *,    1200,     -1
+		AmmoBox_762x39Tracer_20Rnd,         *,    1300,     -1
+		AmmoBox_308WinTracer_20Rnd,         *,    1600,     -1
+		AmmoBox_762x54Tracer_20Rnd,         *,    1600,     -1
+		AmmoBox_9x39_20Rnd,                 *,    1600,     -1
+		AmmoBox_9x39AP_20Rnd,               *,    2400,     -1
+
+	<Category> Loose Ammo (sell in 10s)
+		Ammo_545x39,                        10,   -1,       150
+		Ammo_556x45,                        10,   -1,       150
+		Ammo_762x39Tracer,                  10,   -1,       150
+		Ammo_308WinTracer,                  10,   -1,       180
+		Ammo_762x54Tracer,                  10,   -1,       180
+		Ammo_9x39,                          10,   -1,       200
+		Ammo_9x39AP,                        10,   -1,       300
+
+	<Category> Magazines
+		Mag_CZ61_20Rnd,                     M,    700,      230
+		Mag_PM73_25Rnd,                     M,    700,      230
+		Mag_MP5_30Rnd,                      M,    1000,     330
+		Mag_UMP_25Rnd,                      M,    1000,     330
+		Mag_PP19_64Rnd,                     M,    1800,     600
+		Mag_AK74_30Rnd,                     M,    1500,     450
+		Mag_AK74_45Rnd,                     M,    2200,     700
+		Mag_AK101_30Rnd,                    M,    1500,     450
+		Mag_AKM_30Rnd,                      M,    1500,     450
+		Mag_AKM_Palm30Rnd,                  M,    1500,     450
+		Mag_AKM_Drum75Rnd,                  M,    4500,     1500
+		Mag_STANAG_30Rnd,                   M,    1500,     450
+		Mag_CMAG_40Rnd,                     M,    2200,     700
+		Mag_STANAG_60Rnd,                   M,    4000,     1300
+		Mag_FAMAS_25Rnd,                    M,    1400,     450
+		Mag_Aug_30Rnd,                      M,    1500,     450
+		Mag_Vikhr_30Rnd,                    M,    2200,     700
+		Mag_VAL_20Rnd,                      M,    1800,     600
+		Mag_VSS_10Rnd,                      M,    1200,     400
+		Mag_FAL_20Rnd,                      M,    1800,     600
+		Mag_M14_10Rnd,                      M,    1200,     400
+		Mag_M14_20Rnd,                      M,    1800,     600
+		Mag_SVD_10Rnd,                      M,    1500,     450
+		Mag_SV98_10Rnd,                     M,    1500,     450
+		Mag_Saiga_8Rnd,                     M,    1200,     400
+		Mag_Saiga_Drum20Rnd,                M,    3000,     1000
+
+	<Category> Optics
+		M68Optic,                           *,    2500,     800
+		M4_T3NRDSOptic,                     *,    2500,     800
+		HoloOptic,                          *,    2500,     800
+		ReflexOptic,                        *,    2000,     650
+		KobraOptic,                         *,    2500,     800
+		ACOGOptic,                          *,    4000,     1300
+		ACOGOptic_6x,                       *,    5500,     1800
+		PSO1Optic,                          *,    5000,     1600
+		PSO11Optic,                         *,    5500,     1800
+		KashtanOptic,                       *,    4000,     1300
+		KazuarOptic,                        *,    9000,     3000
+		StarlightOptic,                     *,    10000,    3300
+
+	<Category> Suppressors & Attachments
+		PistolSuppressor,                   *,    3000,     1000
+		AK_Suppressor,                      *,    5000,     1600
+		M4_Suppressor,                      *,    5000,     1600
+		M4_RISHndgrd,                       *,    1200,     400
+		M4_MPBttstck,                       *,    1000,     330
+		M4_OEBttstck,                       *,    1000,     330
+		AK_RailHndgrd,                      *,    1200,     400
+		AK_PlasticBttstck,                  *,    800,      250
+		AK_FoldingBttstck,                  *,    1200,     400
+		AK74_WoodBttstck,                   *,    800,      250
+		AKS74U_Bttstck,                     *,    800,      250
+		Fal_OeBttstck,                      *,    1000,     330
+		Fal_FoldingBttstck,                 *,    1200,     400
+		MP5k_StockBttstck,                  *,    800,      250
+		MP5_RailHndgrd,                     *,    900,      300
+		PP19_Bttstck,                       *,    800,      250
+		Saiga_Bttstck,                      *,    800,      250
+		UniversalLight,                     *,    1000,     330
+		AK_Bayonet,                         *,    700,      230
+		M9A1_Bayonet,                       *,    700,      230
+
+
+
+// ID 5: Black Market (Green Mountain, no safe zone)
+<Trader> Black Market Armor & Raiding
+	<Category> Armor
+		PlateCarrierVest,                   *,    9000,     3000
+		PlateCarrierVest_Camo,              *,    9000,     3000
+		PlateCarrierPouches,                *,    2500,     800
+		PlateCarrierPouches_Camo,           *,    2500,     800
+		PlateCarrierHolster,                *,    1500,     500
+		PlateCarrierHolster_Camo,           *,    1500,     500
+		HighCapacityVest_Black,             *,    3500,     1100
+		HighCapacityVest_Olive,             *,    3500,     1100
+		UKAssVest_Olive,                    *,    3000,     1000
+		UKAssVest_Camo,                     *,    3000,     1000
+		SmershVest,                         *,    3000,     1000
+		Mich2001Helmet,                     *,    4500,     1500
+		BallisticHelmet_Green,              *,    3500,     1100
+		BallisticHelmet_Black,              *,    3500,     1100
+		GorkaHelmet,                        *,    4500,     1500
+		Ssh68Helmet,                        *,    2000,     650
+
+	<Category> Military Clothing
+		GorkaEJacket_Summer,                *,    2000,     650
+		GorkaPants_Summer,                  *,    2000,     650
+		USMCJacket_Woodland,                *,    1800,     600
+		USMCPants_Woodland,                 *,    1800,     600
+		TTsKOJacket_Camo,                   *,    1800,     600
+		TTSKOPants,                         *,    1800,     600
+		TTSKOBoots,                         *,    1200,     400
+		OMNOGloves_Gray,                    *,    900,      300
+		GhillieHood_Mossy,                  *,    3000,     -1
+		GhillieTop_Mossy,                   *,    6000,     -1
+		GhillieSuit_Mossy,                  *,    9000,     -1
+
+	<Category> Night & Special Gear
+		NVGoggles,                          *,    12000,    4000
+		NVGHeadstrap,                       *,    2500,     800
+		Rangefinder,                        *,    5000,     1600
+		TacticalGoggles,                    *,    900,      300
+		Handcuffs,                          *,    900,      300
+		HandcuffKeys,                       *,    500,      150
+		BearTrap,                           *,    1500,     500
+
+	<Category> NBC Suit
+		GP5GasMask,                         *,    1500,     500
+		GasMask,                            *,    2500,     800
+		GasMask_Filter,                     *,    1200,     400
+		NBCHoodGray,                        *,    1500,     500
+		NBCJacketGray,                      *,    3000,     1000
+		NBCPantsGray,                       *,    3000,     1000
+		NBCBootsGray,                       *,    1500,     500
+		NBCGlovesGray,                      *,    1200,     400
+
+	<Category> Raiding & Explosives
+		M67Grenade,                         1,    3500,     1000
+		RGD5Grenade,                        1,    3000,     900
+		FlashGrenade,                       1,    1500,     500
+		M18SmokeGrenade_White,              1,    900,      300
+		M18SmokeGrenade_Red,                1,    900,      300
+		M18SmokeGrenade_Green,              1,    900,      300
+		RDG2SmokeGrenade_White,             1,    900,      300
+		LandMineTrap,                       1,    6000,     2000
+		ClaymoreMine,                       1,    7500,     2500
+		RemoteDetonator,                    1,    2500,     800
+		Plastic_Explosive,                  1,    16000,    5500
+
+
+
+// ID 6: Black Market (Green Mountain, no safe zone). The only trader that buys drugs
+<Trader> Black Market Drug Dealer
+	<Category> Sell Drugs
+		CP_CannabisBrickSkunk,              1,    -1,       5000
+		CP_CannabisBrickBlueGod,            1,    -1,       10000
+		CP_CannabisBrickPurpleKush,         1,    -1,       15000
+		CP_CannabisBrickStardawg,           1,    -1,       20000
+		CP_CannabisBrickFuture,             1,    -1,       20000
+		CP_CannabisBrickS1,                 1,    -1,       20000
+		CP_CannabisBrickNomad,              1,    -1,       20000
+		CP_CannabisBrickBlackFrost,         1,    -1,       20000
+		CP_CannabisBagSkunk,                1,    -1,       310
+		CP_CannabisBagBlueGod,              1,    -1,       630
+		CP_CannabisBagPurpleKush,           1,    -1,       940
+		CP_CannabisBagStardawg,             1,    -1,       1250
+		CP_CannabisBagFuture,               1,    -1,       1250
+		CP_CannabisBagS1,                   1,    -1,       1250
+		CP_CannabisBagNomad,                1,    -1,       1250
+		CP_CannabisBagBlackFrost,           1,    -1,       1250
+		CP_JointPack_Skunk,                 *,    -1,       800
+		CP_JointPack_BlueGod,               *,    -1,       1600
+		CP_JointPack_PurpleKush,            *,    -1,       2350
+		CP_JointPack_Stardawg,              *,    -1,       3150
+		CP_JointPack_Future,                *,    -1,       3150
+		CP_JointPack_S1,                    *,    -1,       3150
+		CP_JointPack_Nomad,                 *,    -1,       3150
+		CP_JointPack_BlackFrost,            *,    -1,       3150
+
+	<Category> Packing & Growing Supplies
+		CP_Workbench_Kit,                   *,    15000,    -1
+		CP_Bagger,                          *,    2000,     650
+		CP_PlasticWrapper,                  *,    2000,     650
+		CP_PlasticRoll,                     *,    200,      60
+		CP_Pouch,                           *,    2500,     800
+		CP_DryPost_Kit,                     *,    2500,     -1
+		AC_EmptyBag,                        *,    200,      60
+		AC_CigarettePack_Empty,             *,    300,      90
+		AC_RollingPapers,                   *,    200,      60
+		AC_RollingPapers_Green,             *,    200,      60
+		AC_RollingPapers_Silver,            *,    200,      60
+		CP_Relief_Balm,                     *,    200,      60
+
+<FileEnd>		// Must stay on the last line

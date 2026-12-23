@@ -1,0 +1,18 @@
+{
+    "ConfigVersion": 28,
+    "ID": 101,
+    "ObjectiveType": 3,
+    "ObjectiveText": "Reach the Black Market",
+    "TimeLimit": -1,
+    "Active": true,
+    "Position": [
+        3724.33,
+        402.012,
+        5989.19
+    ],
+    "MaxDistance": 20.0,
+    "MarkerName": "Black Market",
+    "ShowDistance": true,
+    "TriggerOnEnter": true,
+    "TriggerOnExit": false
+}

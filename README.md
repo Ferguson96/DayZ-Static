@@ -50,6 +50,7 @@ DayZ-Static/
 │   └── MiningOresMod/              source for the custom mod (pack with DayZ Tools)
 └── profiles/
     ├── Trader/
+    │   ├── TraderConfig.txt / TraderObjects.txt / ...  live Trader files
     │   └── TraderConfig_Draft.txt
     ├── SF_KOTH/
     │   └── KOTH_Plan.md

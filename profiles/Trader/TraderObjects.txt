@@ -1,0 +1,240 @@
+// DayZ-StaticP Trader NPCs and camp objects, taken from the Trader mod's example positions.
+// TraderMarkerPosition must match ObjectPosition exactly. Marker ID = trader order in TraderConfig.txt.
+// Green Mountain from the example is left out on purpose: it is an active SF_KOTH zone.
+// Every marker keeps a <VehicleSpawn> pair: the mod loses the last marker's entry without one.
+
+// Kumyrna: Safe Zone Trader (ID 0), 500 m safe zone
+<TraderMarker> 			0
+<TraderMarkerPosition>	8354.06,    293.143,    5995.87
+<TraderMarkerSafezone>	500
+<VehicleSpawn>			8365.18,	292.017,	5987.68
+<VehicleSpawnOri>		-90,		0,			0
+
+<Object> 			SurvivorM_Niki
+<ObjectPosition>	8354.06,    293.143,    5995.87
+<ObjectOrientation>	-169.334961,0,			0
+<ObjectAttachment>	WaterBottle
+<ObjectAttachment>	SurgicalGloves_Green
+<ObjectAttachment>	MedicalScrubsHat_White
+<ObjectAttachment>	SurgicalMask
+<ObjectAttachment>	MedicalScrubsShirt_White
+<ObjectAttachment>	MedicalScrubsPants_Blue
+<ObjectAttachment>	NBCBootsGray
+
+// Svetlojarsk dock: Black Market (ID 1), no safe zone
+<TraderMarker> 			1
+<TraderMarkerPosition>	14234.98,	3.36,		13076.81
+<TraderMarkerSafezone>	0
+<VehicleSpawn>			14239.80,	0.5,	13084.94
+<VehicleSpawnOri>		20,		0,			0
+
+<Object> 			SurvivorM_Jose
+<ObjectPosition>	14234.98,	3.36,		13076.81
+<ObjectOrientation>	127.58,	0,			0
+<ObjectAttachment>	WorkingGloves_Black
+<ObjectAttachment>	JumpsuitJacket_Blue
+<ObjectAttachment>	JumpsuitPants_Blue
+<ObjectAttachment>	HikingBootsLow_Blue
+
+// ---- Objects to spawn ----
+// Kumyrna:
+
+
+<Object>			Land_Mil_Tent_Big2_2
+<ObjectPosition>	8356.92,	294.012,	5971.17
+<ObjectOrientation>	103.001228,	0,			0
+
+<Object>			Land_Wreck_Uaz
+<ObjectPosition>	8371.49,	292.807,	5980.68
+<ObjectOrientation>	0,			0,			0
+
+<Object>			Land_Misc_Toilet_Mobile
+<ObjectPosition>	8347.7,		293.211,	5979.25
+<ObjectOrientation>	-165.001785,0,			0
+
+<Object>			Land_Misc_Toilet_Mobile
+<ObjectPosition>	8349.27,	293.207,	5979.12
+<ObjectOrientation>	-159.998718,0,			0
+
+<Object>			Land_Container_1Bo
+<ObjectPosition>	8376.06,	293.318,	5987.46
+<ObjectOrientation>	-82.011284,	0,			0
+
+<Object>			Land_Container_1Aoh
+<ObjectPosition>	8374.53,	293.213,	5983.12
+<ObjectOrientation>	13.001471,	0,			0
+
+<Object>			Land_Container_1Bo
+<ObjectPosition>	8374.43,	293.211,	5977.06
+<ObjectOrientation>	2.998344,	0,			0
+
+<Object>			Land_Container_1Moh
+<ObjectPosition>	8374.03,	293.212,	5970.79
+<ObjectOrientation>	2.998344,	0,			0
+
+<Object>			Land_Wreck_Ikarus
+<ObjectPosition>	8370.19,	292.809,	5965.63
+<ObjectOrientation>	72.998840,	0,			0
+
+<Object>			Land_Wreck_V3S
+<ObjectPosition>	8363.38,	292.811,	5964.22
+<ObjectOrientation>	7.001019,	0,			0
+
+<Object>			Land_Container_1Moh
+<ObjectPosition>	8358.54,	293.112,	5963.1
+<ObjectOrientation>	99.006409,	0,			0
+
+<Object>			Land_Container_1Moh
+<ObjectPosition>	8352.48,	293.112,	5964.58
+<ObjectOrientation>	99.006409,	0,			0
+
+<Object>			Land_Container_1Moh
+<ObjectPosition>	8342.33,	293.102,	5985.8
+<ObjectOrientation>	-168.001495,0,			0
+
+<Object>			Land_Wall_Gate_Camp
+<ObjectPosition>	8342.3,		293.502,	5991.47
+<ObjectOrientation>	106.003967,	0,			0
+
+<Object>			Land_Wreck_Ikarus
+<ObjectPosition>	8343.51,	293.272,	6000.51
+<ObjectOrientation>	-168.001495,0,			0
+
+<Object>			Land_Container_1Moh
+<ObjectPosition>	8346.16,	293.272,	6007.02
+<ObjectOrientation>	-85.995506,	0,			0
+
+<Object>			Land_Container_1Moh
+<ObjectPosition>	8349.87,	293.301,	6009.2
+<ObjectOrientation>	-85.995506,	0,			0
+
+<Object>			Land_Container_1Bo
+<ObjectPosition>	8356.16,	293.309,	6009.94
+<ObjectOrientation>	-109.004036,0,			0
+
+<Object>			Land_Wreck_V3S
+<ObjectPosition>	8362.74,	293.15,		6010.63
+<ObjectOrientation>	-83.991722,	0,			0
+
+<Object>			Land_Wreck_Volha_Blue
+<ObjectPosition>	8365.16,	292.921,	6007.63
+<ObjectOrientation>	5.000144,	0,			0
+
+<Object>			Land_Container_1Moh
+<ObjectPosition>	8368.21,	293.361,	6009.55
+<ObjectOrientation>	-15.999864,	0,			0
+
+<Object>			Land_Container_1Bo
+<ObjectPosition>	8371.36,	293.316,	6003.86
+<ObjectOrientation>	-43.998638,	0,			0
+
+<Object>			Land_Wreck_Uaz
+<ObjectPosition>	8364.77,	292.706,	6013.2
+<ObjectOrientation>	154.001068,	0,			0
+
+<Object>			Land_Wreck_Ikarus
+<ObjectPosition>	8373.89,	293.149,	5996.24
+<ObjectOrientation>	-11.998495,	0,			0
+
+<Object>			Land_Wreck_S1023_Blue
+<ObjectPosition>	8375.5,		293.081,	5990.16
+<ObjectOrientation>	-96.008263,	0,			0
+
+<Object>			Land_Wreck_Caravan_MGreen
+<ObjectPosition>	8367.78,	294.009,	5994.61
+<ObjectOrientation>	97.988716,	0,			0
+
+<Object>			Land_Mil_GuardShed
+<ObjectPosition>	8365.84,	292.511,	5977.22
+<ObjectOrientation>	-172.998962,0,			0
+
+<Object>			Land_Power_Pole_Conc1_Amp
+<ObjectPosition>	8373.4,		294.856,	5989.17
+<ObjectOrientation>	-161.999741,0,			0
+
+<Object>			Land_Power_Pole_Conc1_Amp
+<ObjectPosition>	8350.29,	294.81,		5978.7
+<ObjectOrientation>	141.999985,	0,			0
+
+<Object>			Land_Power_Pole_Wood1_Amp
+<ObjectPosition>	8366.61,	294.807,	5975.68
+<ObjectOrientation>	173.998581,	0,			0
+
+<Object>			Land_Lunapark_Shooting_Gallery
+<ObjectPosition>	8356.13,	293.602,	5994.67
+<ObjectOrientation>	-79.998199,	0,			0
+
+<Object>			Land_RoadCone
+<ObjectPosition>	8364.66,	292.005,	5985.83
+<ObjectOrientation>	0,			0,			0
+
+<Object>			Land_RoadCone
+<ObjectPosition>	8364.7,		292.027,	5989.5
+<ObjectOrientation>	18,			0,			0
+
+<Object>			Land_RoadCone
+<ObjectPosition>	8360.74,	292.002,	5985.77
+<ObjectOrientation>	5,			0,			0
+
+<Object>			Land_RoadCone
+<ObjectPosition>	8360.69,	292.027,	5989.47
+<ObjectOrientation>	-30,		0,			0
+
+<Object>			Land_RoadCone
+<ObjectPosition>	8370.35,	292.091,	5989.57
+<ObjectOrientation>	-64.0013,	0,			0
+
+<Object>			Land_RoadCone
+<ObjectPosition>	8370.29,	292.006,	5985.86
+<ObjectOrientation>	-64.0013,	0,			0
+
+<Object>			Land_Misc_Well_Pump_Blue
+<ObjectPosition>	8345.61,	292.302,	5985.93
+<ObjectOrientation>	0,			0,			0
+
+<Object>			BarrelHoles_Red
+<ObjectPosition>	8353.61,	292.006,	5982.2
+<ObjectOrientation>	0,			0,			0
+
+// Svetlojarsk Boat Trader
+<Object>			StaticObj_Misc_FishingGear1
+<ObjectPosition>	14231.20,	3.33,	13078.59
+<ObjectOrientation>	0,			0,			0
+
+<Object>			Land_Mil_GuardShed
+<ObjectPosition>	14234.59,	3.68,	13077.00
+<ObjectOrientation>	-54.05,			0,			0
+
+<Object>			Land_Pier_Wooden3_Ladder
+<ObjectPosition>	14253.00,	-0.48,	13098.59
+<ObjectOrientation>	33.11,			0,			0
+
+<Object>			StaticObj_Pier_Wooden3_16m
+<ObjectPosition>	14244.299805,	-0.507007,	13085.299805
+<ObjectOrientation>	32.86,			0,			0
+
+<Object>			StaticObj_Pier_Wooden3_Barrels
+<ObjectPosition>	14243.000000, -0.530502, 13091.000000
+<ObjectOrientation>	-145.614487,			0,			0
+
+<Object>			StaticObj_Pier_Wooden3_Platform
+<ObjectPosition>	14248.700195, -0.497097, 13095.799805
+<ObjectOrientation>	34.00,			0,			0
+
+<Object>			StaticObj_Pier_Wooden3_Barrels
+<ObjectPosition>	14240.599609, 0.962143, 13079.500000
+<ObjectOrientation>	32.611538,			0,			0
+
+<Object>			Land_Pier_Wooden3_Ladder
+<ObjectPosition>	14249.599609, -0.462139, 13100.700195
+<ObjectOrientation>	34.072517,			0,			0
+
+<Object>			StaticObj_Misc_FishingGear2
+<ObjectPosition>	14247.700195, 1.949460, 13094.299805
+<ObjectOrientation>	0,			0,			0
+
+<Object>			Land_Boat_Small9
+<ObjectPosition>	14248.900391, 0.190705, 13073.299805
+<ObjectOrientation>	-56.597233,			0,			0
+
+<FileEnd>

@@ -1,0 +1,2 @@
+// No vehicles are sold yet. The full example list is in @Trader/extras/Trader/TraderVehicleParts.txt.
+<FileEnd>

@@ -57,7 +57,7 @@
             "TypeName": "M4A1",
             "MinQuantity": 1,
             "MaxQuantity": 1,
-            "Chance": 0.8,
+            "Chance": 1.0,
             "LootAttachments": [
                 "M4_RISHndgrd",
                 "M4_MPBttstck",
@@ -223,14 +223,14 @@
             "TypeName": "Plastic_Explosive",
             "MinQuantity": 1,
             "MaxQuantity": 1,
-            "Chance": 0.15,
+            "Chance": 0.25,
             "LootAttachments": []
         },
         {
             "TypeName": "RemoteDetonator",
             "MinQuantity": 1,
             "MaxQuantity": 1,
-            "Chance": 0.15,
+            "Chance": 0.25,
             "LootAttachments": []
         },
         {
@@ -252,6 +252,20 @@
             "MinQuantity": 1,
             "MaxQuantity": 1,
             "Chance": 0.1,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "CP_CannabisSeedsPackStardawg",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.3,
+            "LootAttachments": []
+        },
+        {
+            "TypeName": "CP_CannabisSeedsPackBlackFrost",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Chance": 0.3,
             "LootAttachments": []
         }
     ]

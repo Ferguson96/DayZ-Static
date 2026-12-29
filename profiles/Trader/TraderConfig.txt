@@ -139,9 +139,9 @@
 // ID 1: Safe zone (Kumyrna)
 <Trader> Building & Storage
 	<Category> Building Materials
-		NailBox,                            *,    800,      250
+		NailBox,                            *,    1500,     450
 		WoodenPlank,                        10,   600,      -1
-		MetalPlate,                         *,    900,      300
+		MetalPlate,                         *,    1000,     300
 		MetalWire,                          *,    500,      150
 		BarbedWire,                         *,    1200,     400
 		Rope,                               *,    300,      -1
@@ -153,11 +153,16 @@
 	<Category> BaseBuildingPlus
 		BBP_Blueprint,                      *,    2000,     600
 		BBP_TapeMeasure,                    *,    1500,     500
-		BBP_Cement,                         *,    1200,     400
-		BBP_Mortar_Mix,                     *,    1500,     -1
-		BBP_Concrete_Brick_Pile,            *,    1200,     -1
-		BBP_Workbench_Kit,                  *,    4500,     -1
-		BBP_Cement_Mixer,                   *,    6000,     -1
+		BBP_Cement,                         *,    2000,     200
+		BBP_Mortar_Mix,                     *,    1000,     -1
+		BBP_Concrete_Brick_Pile,            *,    800,      -1
+		BBP_Workbench_Kit,                  *,    11500,    -1
+		BBP_Foundation_Kit,                 *,    3750,     -1
+		BBP_Wall_Kit,                       *,    8500,     -1
+		BBP_Floor_Kit,                      *,    7500,     -1
+		BBP_Door_Kit,                       *,    3000,     -1
+		BBP_Gate_Kit,                       *,    4700,     -1
+		BBP_Cement_Mixer,                   *,    10000,    -1
 		BBP_Step_Ladder_Kit,                *,    1500,     -1
 		BBP_Carpet_1,                       *,    600,      150
 		BBP_Carpet_2,                       *,    600,      150
@@ -169,15 +174,14 @@
 		BBP_WallPaper_Mural_2,              *,    800,      200
 
 	<Category> Locks
-		CodeLock,                           *,    3500,     1200
-		CombinationLock,                    *,    1500,     500
-		CombinationLock4,                   *,    2500,     800
+		CodeLock,                           *,    12000,    1200
+		CombinationLock,                    *,    2500,     750
+		CombinationLock4,                   *,    4000,     1200
 
 	<Category> Tools
 		Hammer,                             *,    700,      230
 		Hatchet,                            *,    900,      300
 		HandSaw,                            *,    800,      250
-		Hacksaw,                            *,    900,      300
 		Pliers,                             *,    800,      250
 		Screwdriver,                        *,    500,      150
 		Wrench,                             *,    500,      150
@@ -195,75 +199,75 @@
 		Blowtorch,                          *,    2500,     800
 
 	<Category> Barrels, Chests & Tents
-		Barrel_Green,                       M,    3500,     1000
-		Barrel_Blue,                        M,    3500,     1000
-		Barrel_Red,                         M,    3500,     1000
-		Barrel_Yellow,                      M,    3500,     1000
-		SeaChest,                           *,    4000,     1200
+		Barrel_Green,                       M,    6000,     1800
+		Barrel_Blue,                        M,    6000,     1800
+		Barrel_Red,                         M,    6000,     1800
+		Barrel_Yellow,                      M,    6000,     1800
+		SeaChest,                           *,    7000,     2100
 		AmmoBox,                            *,    1200,     400
 		SmallProtectorCase,                 *,    1000,     300
-		MediumTent,                         *,    3000,     900
-		CarTent,                            *,    5000,     1500
-		LargeTent,                          *,    6000,     2000
+		MediumTent,                         *,    5000,     1500
+		CarTent,                            *,    12000,    3600
+		LargeTent,                          *,    18000,    5400
 
 	<Category> MMG Lockers
-		mmg_equipment_locker_green_kit,     *,    10000,    500
-		mmg_equipment_locker_black_kit,     *,    10000,    500
-		mmg_equipment_locker_grey_kit,      *,    10000,    500
-		mmg_locker02_blue_kit,              *,    8500,     500
-		mmg_locker02_green_kit,             *,    8500,     500
-		mmg_locker02_tan_kit,               *,    8500,     500
-		mmg_solo_locker_yellow_kit,         *,    6500,     500
-		mmg_solo_locker_blue_kit,           *,    6500,     500
-		mmg_solo_locker_red_kit,            *,    6500,     500
-		mmg_solo_locker_grey_kit,           *,    6500,     500
-		mmg_solo_locker_purple_kit,         *,    6500,     500
-		mmg_solo_locker_green_kit,          *,    6500,     500
-		mmg_solo_locker_medic_kit,          *,    6500,     500
+		mmg_equipment_locker_green_kit,     *,    25000,    500
+		mmg_equipment_locker_black_kit,     *,    25000,    500
+		mmg_equipment_locker_grey_kit,      *,    25000,    500
+		mmg_locker02_blue_kit,              *,    20000,    500
+		mmg_locker02_green_kit,             *,    20000,    500
+		mmg_locker02_tan_kit,               *,    20000,    500
+		mmg_solo_locker_yellow_kit,         *,    15000,    500
+		mmg_solo_locker_blue_kit,           *,    15000,    500
+		mmg_solo_locker_red_kit,            *,    15000,    500
+		mmg_solo_locker_grey_kit,           *,    15000,    500
+		mmg_solo_locker_purple_kit,         *,    15000,    500
+		mmg_solo_locker_green_kit,          *,    15000,    500
+		mmg_solo_locker_medic_kit,          *,    15000,    500
 
 	<Category> MMG Gun Racks
-		mmg_gun_rack_kit_blue,              *,    6500,     500
-		mmg_gun_rack_kit_green,             *,    6500,     500
-		mmg_gun_rack_kit_tan,               *,    6500,     500
-		mmg_lockable_gun_rack_kit_grey,     *,    6500,     500
-		mmg_gun_wall_kit_wooden,            *,    6500,     -1
-		mmg_gun_wall_kit_metal,             *,    6500,     -1
-		mmg_gun_rack_planks,                *,    3500,     -1
+		mmg_gun_rack_kit_blue,              *,    15000,    500
+		mmg_gun_rack_kit_green,             *,    15000,    500
+		mmg_gun_rack_kit_tan,               *,    15000,    500
+		mmg_lockable_gun_rack_kit_grey,     *,    18000,    500
+		mmg_gun_wall_kit_wooden,            *,    15000,    -1
+		mmg_gun_wall_kit_metal,             *,    15000,    -1
+		mmg_gun_rack_planks,                *,    7000,     -1
 
 	<Category> MMG Crates & Safes
-		mmg_crate04_olive,                  *,    4500,     500
-		mmg_crate04_black,                  *,    4500,     500
-		mmg_crate04_blue,                   *,    4500,     500
-		mmg_crate04_yellow,                 *,    4500,     500
-		mmg_crate04_red,                    *,    4500,     500
-		mmg_army_box_green,                 *,    4500,     500
-		mmg_army_box_medic,                 *,    4500,     500
-		mmg_army_box_medic_grey,            *,    4500,     500
-		mmg_grenade_case_green,             *,    4500,     500
-		mmg_old_safe_green,                 *,    5500,     500
-		mmg_old_safe_grey,                  *,    5500,     500
-		mmg_armored_cabinet_grey,           *,    6500,     500
-		mmg_armored_cabinet_green,          *,    6500,     500
-		mmg_armored_cabinet_rusty,          *,    6500,     500
-		mmg_military_case_green,            *,    6500,     500
-		mmg_weapon_crate_wood,              *,    6500,     500
-		mmg_supplycrate_level1,             *,    7500,     500
-		mmg_supplycrate_level2,             *,    7500,     500
-		mmg_supplycrate_level3,             *,    7500,     500
+		mmg_crate04_olive,                  *,    9000,     500
+		mmg_crate04_black,                  *,    9000,     500
+		mmg_crate04_blue,                   *,    9000,     500
+		mmg_crate04_yellow,                 *,    9000,     500
+		mmg_crate04_red,                    *,    9000,     500
+		mmg_army_box_green,                 *,    9000,     500
+		mmg_army_box_medic,                 *,    9000,     500
+		mmg_army_box_medic_grey,            *,    9000,     500
+		mmg_grenade_case_green,             *,    9000,     500
+		mmg_old_safe_green,                 *,    30000,    500
+		mmg_old_safe_grey,                  *,    30000,    500
+		mmg_armored_cabinet_grey,           *,    20000,    500
+		mmg_armored_cabinet_green,          *,    20000,    500
+		mmg_armored_cabinet_rusty,          *,    20000,    500
+		mmg_military_case_green,            *,    12000,    500
+		mmg_weapon_crate_wood,              *,    12000,    500
+		mmg_supplycrate_level1,             *,    15000,    500
+		mmg_supplycrate_level2,             *,    18000,    500
+		mmg_supplycrate_level3,             *,    22000,    500
 
 	<Category> MMG Furniture & Garden
-		mmg_fridge_kit_beige,               *,    4500,     500
-		mmg_fridge_kit_blue,                *,    4500,     500
-		mmg_gear_stand_kit,                 *,    4500,     500
-		mmg_toolwagon_red,                  *,    4500,     500
-		mmg_old_table,                      *,    4500,     500
-		mmg_wall_shelf_wood,                *,    4500,     500
-		mmg_planter_box_kit,                *,    4500,     -1
-		mmg_greenhouse_kit,                 *,    4500,     -1
-		mmg_craftable_tent_kit,             *,    2500,     -1
+		mmg_fridge_kit_beige,               *,    8000,     500
+		mmg_fridge_kit_blue,                *,    8000,     500
+		mmg_gear_stand_kit,                 *,    8000,     500
+		mmg_toolwagon_red,                  *,    8000,     500
+		mmg_old_table,                      *,    6000,     500
+		mmg_wall_shelf_wood,                *,    6000,     500
+		mmg_planter_box_kit,                *,    6000,     -1
+		mmg_greenhouse_kit,                 *,    10000,    -1
+		mmg_craftable_tent_kit,             *,    5000,     -1
 
 	<Category> Power & Vehicle Parts
-		PowerGenerator,                     *,    6000,     2000
+		PowerGenerator,                     *,    10000,    3000
 		CableReel,                          *,    1200,     400
 		Spotlight,                          *,    1500,     500
 		BatteryCharger,                     *,    1500,     500
@@ -282,47 +286,60 @@
 		PepperSeedsPack,                    *,    300,      90
 		ZucchiniSeedsPack,                  *,    300,      90
 		PumpkinSeedsPack,                   *,    300,      90
-		GardenLime,                         *,    600,      200
+		GardenLime,                         *,    1200,     300
+		CP_CannabisSeedsPackSkunk,          *,    2500,     -1
 
 
 
-// ID 2: Safe zone (Kumyrna). Civilian guns only: military guns are sold at the Black Market
+// ID 2: Safe zone (Kumyrna). Civilian guns, SMGs and basic AKs: high-tier guns are sold at the Black Market
 <Trader> Hunting & Firearms
 	<Category> Pistols
-		MakarovIJ70,                        W,    800,      250
-		P1,                                 W,    900,      300
-		MKII,                               W,    1500,     500
-		CZ75,                               W,    1800,     600
-		Glock19,                            W,    2200,     700
-		Colt1911,                           W,    2200,     700
-		FNX45,                              W,    2500,     800
-		Derringer_Grey,                     W,    1200,     400
-		Magnum,                             W,    3500,     1100
-		Deagle,                             W,    4000,     1300
-		Longhorn,                           W,    4000,     1300
+		MakarovIJ70,                        W,    600,      170
+		P1,                                 W,    700,      200
+		MKII,                               W,    1000,     280
+		CZ75,                               W,    1200,     350
+		Glock19,                            W,    1200,     350
+		Colt1911,                           W,    1300,     380
+		FNX45,                              W,    1800,     500
+		Derringer_Grey,                     W,    700,      200
+		Magnum,                             W,    2200,     620
+		Deagle,                             W,    2800,     800
+		Longhorn,                           W,    2800,     800
 
 	<Category> Hunting Rifles
-		Izh18,                              W,    2500,     800
-		Ruger1022,                          W,    3500,     1100
-		Repeater,                           W,    5000,     1600
-		Mosin9130,                          W,    5500,     1800
-		Mosin9130_Woodland,                 W,    5500,     1800
-		CZ527,                              W,    5500,     1800
-		CZ527_Woodland,                     W,    5500,     1800
-		Winchester70,                       W,    7000,     2300
-		SKS,                                W,    7500,     2500
-		SKS_Woodland,                       W,    7500,     2500
-		SSG82,                              W,    8500,     2800
-		CZ550,                              W,    9000,     3000
-		B95,                                W,    9000,     3000
-		Scout,                              W,    10000,    3300
-		Scout_Chernarus,                    W,    10000,    3300
+		Izh18,                              W,    1500,     420
+		Ruger1022,                          W,    2200,     600
+		Repeater,                           W,    3500,     1000
+		Mosin9130,                          W,    4500,     1250
+		Mosin9130_Woodland,                 W,    4500,     1250
+		CZ527,                              W,    4500,     1250
+		CZ527_Woodland,                     W,    4500,     1250
+		Winchester70,                       W,    6000,     1700
+		SKS,                                W,    5500,     1500
+		SKS_Woodland,                       W,    5500,     1500
+		SSG82,                              W,    7000,     2000
+		CZ550,                              W,    7500,     2100
+		B95,                                W,    7500,     2100
+		Scout,                              W,    9000,     2500
+		Scout_Chernarus,                    W,    9000,     2500
 
 	<Category> Shotguns
-		Izh18Shotgun,                       W,    2500,     800
-		Izh43Shotgun,                       W,    4000,     1300
-		Mp133Shotgun,                       W,    4500,     1500
-		R12,                                W,    5000,     1600
+		Izh18Shotgun,                       W,    1200,     330
+		Izh43Shotgun,                       W,    1700,     470
+		Mp133Shotgun,                       W,    2000,     550
+		R12,                                W,    2500,     700
+
+	<Category> SMGs
+		CZ61,                               W,    3500,     1000
+		PM73Rak,                            W,    3500,     1000
+		MP5K,                               W,    4500,     1250
+		UMP45,                              W,    5500,     1500
+		PP19,                               W,    7000,     2000
+
+	<Category> AKs
+		AKS74U,                             W,    8000,     2200
+		AK74,                               W,    9500,     2600
+		AKM,                                W,    12000,    3200
 
 	<Category> Ammo Boxes
 		AmmoBox_22_50Rnd,                   *,    500,      -1
@@ -365,6 +382,13 @@
 		Mag_CZ550_10Rnd,                    M,    1000,     300
 		Mag_SSG82_5rnd,                     M,    800,      250
 		Mag_Scout_5Rnd,                     M,    900,      300
+		Mag_CZ61_20Rnd,                     M,    700,      230
+		Mag_PM73_25Rnd,                     M,    700,      230
+		Mag_MP5_30Rnd,                      M,    1000,     330
+		Mag_UMP_25Rnd,                      M,    1000,     330
+		Mag_PP19_64Rnd,                     M,    1800,     600
+		Mag_AK74_30Rnd,                     M,    1500,     450
+		Mag_AKM_30Rnd,                      M,    1500,     450
 
 	<Category> Scopes & Attachments
 		PUScopeOptic,                       *,    2000,     650
@@ -374,6 +398,11 @@
 		Mosin_Compensator,                  *,    900,      300
 		Mosin_Bayonet,                      *,    500,      150
 		SKS_Bayonet,                        *,    500,      150
+		AK_PlasticBttstck,                  *,    800,      250
+		AK74_WoodBttstck,                   *,    800,      250
+		AKS74U_Bttstck,                     *,    800,      250
+		MP5k_StockBttstck,                  *,    800,      250
+		PP19_Bttstck,                       *,    800,      250
 		TLRLight,                           *,    900,      300
 
 	<Category> Crossbows
@@ -459,32 +488,34 @@
 // ID 4: Black Market (Green Mountain, no safe zone)
 <Trader> Black Market Arms
 	<Category> Assault Rifles
-		AKS74U,                             W,    11000,    3600
-		AK74,                               W,    14000,    4600
-		AK101,                              W,    15000,    5000
-		AKM,                                W,    15000,    5000
-		M16A2,                              W,    14000,    4600
-		FAMAS,                              W,    14000,    4600
-		AugShort,                           W,    15000,    5000
-		Aug,                                W,    17000,    5600
-		M4A1,                               W,    18000,    6000
-		Vikhr,                              W,    20000,    6600
-		ASVAL,                              W,    24000,    8000
-		FAL,                                W,    28000,    9500
+		AK101,                              W,    18000,    7200
+		M16A2,                              W,    20000,    8000
+		FAMAS,                              W,    24000,    9600
+		AugShort,                           W,    22000,    8800
+		Aug,                                W,    26000,    10400
+		M4A1,                               W,    28000,    11200
+		Vikhr,                              W,    28000,    11200
+		ASVAL,                              W,    36000,    14400
+		FAL,                                W,    45000,    18000
 
 	<Category> Marksman Rifles
-		M14,                                W,    22000,    7300
-		SVD,                                W,    25000,    8500
-		VSS,                                W,    24000,    8000
-		SV98,                               W,    26000,    8800
+		M14,                                W,    38000,    15200
+		SVD,                                W,    50000,    20000
+		VSS,                                W,    36000,    14400
+		SV98,                               W,    60000,    24000
 
-	<Category> SMGs & Combat Shotguns
-		CZ61,                               W,    6000,     2000
-		PM73Rak,                            W,    6000,     2000
-		MP5K,                               W,    9000,     3000
-		UMP45,                              W,    9000,     3000
-		PP19,                               W,    10000,    3300
-		Saiga,                              W,    13000,    4300
+	<Category> AKs & SMGs (sell only)
+		CZ61,                               W,    -1,       1400
+		PM73Rak,                            W,    -1,       1400
+		MP5K,                               W,    -1,       1800
+		UMP45,                              W,    -1,       2200
+		PP19,                               W,    -1,       2800
+		AKS74U,                             W,    -1,       3200
+		AK74,                               W,    -1,       3800
+		AKM,                                W,    -1,       4800
+
+	<Category> Combat Shotguns
+		Saiga,                              W,    16000,    6400
 
 	<Category> Ammo Boxes
 		AmmoBox_545x39_20Rnd,               *,    1200,     -1
@@ -515,10 +546,10 @@
 		Mag_AK101_30Rnd,                    M,    1500,     450
 		Mag_AKM_30Rnd,                      M,    1500,     450
 		Mag_AKM_Palm30Rnd,                  M,    1500,     450
-		Mag_AKM_Drum75Rnd,                  M,    4500,     1500
+		Mag_AKM_Drum75Rnd,                  M,    7500,     2500
 		Mag_STANAG_30Rnd,                   M,    1500,     450
-		Mag_CMAG_40Rnd,                     M,    2200,     700
-		Mag_STANAG_60Rnd,                   M,    4000,     1300
+		Mag_CMAG_40Rnd,                     M,    3500,     1200
+		Mag_STANAG_60Rnd,                   M,    7000,     2400
 		Mag_FAMAS_25Rnd,                    M,    1400,     450
 		Mag_Aug_30Rnd,                      M,    1500,     450
 		Mag_Vikhr_30Rnd,                    M,    2200,     700
@@ -530,7 +561,7 @@
 		Mag_SVD_10Rnd,                      M,    1500,     450
 		Mag_SV98_10Rnd,                     M,    1500,     450
 		Mag_Saiga_8Rnd,                     M,    1200,     400
-		Mag_Saiga_Drum20Rnd,                M,    3000,     1000
+		Mag_Saiga_Drum20Rnd,                M,    5000,     1700
 
 	<Category> Optics
 		M68Optic,                           *,    2500,     800
@@ -538,18 +569,18 @@
 		HoloOptic,                          *,    2500,     800
 		ReflexOptic,                        *,    2000,     650
 		KobraOptic,                         *,    2500,     800
-		ACOGOptic,                          *,    4000,     1300
-		ACOGOptic_6x,                       *,    5500,     1800
+		ACOGOptic,                          *,    4000,     1600
+		ACOGOptic_6x,                       *,    5000,     2200
 		PSO1Optic,                          *,    5000,     1600
 		PSO11Optic,                         *,    5500,     1800
 		KashtanOptic,                       *,    4000,     1300
-		KazuarOptic,                        *,    9000,     3000
-		StarlightOptic,                     *,    10000,    3300
+		KazuarOptic,                        *,    14000,    5600
+		StarlightOptic,                     *,    15000,    6000
 
 	<Category> Suppressors & Attachments
 		PistolSuppressor,                   *,    3000,     1000
-		AK_Suppressor,                      *,    5000,     1600
-		M4_Suppressor,                      *,    5000,     1600
+		AK_Suppressor,                      *,    4000,     1800
+		M4_Suppressor,                      *,    4000,     1800
 		M4_RISHndgrd,                       *,    1200,     400
 		M4_MPBttstck,                       *,    1000,     330
 		M4_OEBttstck,                       *,    1000,     330
@@ -573,21 +604,21 @@
 // ID 5: Black Market (Green Mountain, no safe zone)
 <Trader> Black Market Armor & Raiding
 	<Category> Armor
-		PlateCarrierVest,                   *,    9000,     3000
-		PlateCarrierVest_Camo,              *,    9000,     3000
-		PlateCarrierPouches,                *,    2500,     800
-		PlateCarrierPouches_Camo,           *,    2500,     800
+		PlateCarrierVest,                   *,    20000,    7000
+		PlateCarrierVest_Camo,              *,    20000,    7000
+		PlateCarrierPouches,                *,    4000,     1400
+		PlateCarrierPouches_Camo,           *,    4000,     1400
 		PlateCarrierHolster,                *,    1500,     500
 		PlateCarrierHolster_Camo,           *,    1500,     500
-		HighCapacityVest_Black,             *,    3500,     1100
-		HighCapacityVest_Olive,             *,    3500,     1100
-		UKAssVest_Olive,                    *,    3000,     1000
-		UKAssVest_Camo,                     *,    3000,     1000
-		SmershVest,                         *,    3000,     1000
-		Mich2001Helmet,                     *,    4500,     1500
-		BallisticHelmet_Green,              *,    3500,     1100
-		BallisticHelmet_Black,              *,    3500,     1100
-		GorkaHelmet,                        *,    4500,     1500
+		HighCapacityVest_Black,             *,    5000,     1700
+		HighCapacityVest_Olive,             *,    5000,     1700
+		UKAssVest_Olive,                    *,    4500,     1500
+		UKAssVest_Camo,                     *,    4500,     1500
+		SmershVest,                         *,    4500,     1500
+		Mich2001Helmet,                     *,    8000,     2800
+		BallisticHelmet_Green,              *,    6000,     2100
+		BallisticHelmet_Black,              *,    6000,     2100
+		GorkaHelmet,                        *,    8000,     2800
 		Ssh68Helmet,                        *,    2000,     650
 
 	<Category> Military Clothing
@@ -604,13 +635,14 @@
 		GhillieSuit_Mossy,                  *,    9000,     -1
 
 	<Category> Night & Special Gear
-		NVGoggles,                          *,    12000,    4000
+		NVGoggles,                          *,    18000,    7200
 		NVGHeadstrap,                       *,    2500,     800
-		Rangefinder,                        *,    5000,     1600
+		Rangefinder,                        *,    7000,     2500
 		TacticalGoggles,                    *,    900,      300
 		Handcuffs,                          *,    900,      300
 		HandcuffKeys,                       *,    500,      150
 		BearTrap,                           *,    1500,     500
+		Hacksaw,                            *,    8000,     800
 
 	<Category> NBC Suit
 		GP5GasMask,                         *,    1500,     500
@@ -623,47 +655,47 @@
 		NBCGlovesGray,                      *,    1200,     400
 
 	<Category> Raiding & Explosives
-		M67Grenade,                         1,    3500,     1000
-		RGD5Grenade,                        1,    3000,     900
+		M67Grenade,                         1,    4500,     1800
+		RGD5Grenade,                        1,    4000,     1600
 		FlashGrenade,                       1,    1500,     500
 		M18SmokeGrenade_White,              1,    900,      300
 		M18SmokeGrenade_Red,                1,    900,      300
 		M18SmokeGrenade_Green,              1,    900,      300
 		RDG2SmokeGrenade_White,             1,    900,      300
-		LandMineTrap,                       1,    6000,     2000
-		ClaymoreMine,                       1,    7500,     2500
-		RemoteDetonator,                    1,    2500,     800
-		Plastic_Explosive,                  1,    16000,    5500
+		LandMineTrap,                       1,    10000,    4000
+		ClaymoreMine,                       1,    15000,    6000
+		RemoteDetonator,                    1,    10000,    4000
+		Plastic_Explosive,                  1,    35000,    14000
 
 
 
 // ID 6: Black Market (Green Mountain, no safe zone). The only trader that buys drugs
 <Trader> Black Market Drug Dealer
 	<Category> Sell Drugs
-		CP_CannabisBrickSkunk,              1,    -1,       5000
-		CP_CannabisBrickBlueGod,            1,    -1,       10000
-		CP_CannabisBrickPurpleKush,         1,    -1,       15000
-		CP_CannabisBrickStardawg,           1,    -1,       20000
-		CP_CannabisBrickFuture,             1,    -1,       20000
-		CP_CannabisBrickS1,                 1,    -1,       20000
-		CP_CannabisBrickNomad,              1,    -1,       20000
-		CP_CannabisBrickBlackFrost,         1,    -1,       20000
-		CP_CannabisBagSkunk,                1,    -1,       310
-		CP_CannabisBagBlueGod,              1,    -1,       630
-		CP_CannabisBagPurpleKush,           1,    -1,       940
-		CP_CannabisBagStardawg,             1,    -1,       1250
-		CP_CannabisBagFuture,               1,    -1,       1250
-		CP_CannabisBagS1,                   1,    -1,       1250
-		CP_CannabisBagNomad,                1,    -1,       1250
-		CP_CannabisBagBlackFrost,           1,    -1,       1250
-		CP_JointPack_Skunk,                 *,    -1,       800
-		CP_JointPack_BlueGod,               *,    -1,       1600
-		CP_JointPack_PurpleKush,            *,    -1,       2350
-		CP_JointPack_Stardawg,              *,    -1,       3150
-		CP_JointPack_Future,                *,    -1,       3150
-		CP_JointPack_S1,                    *,    -1,       3150
-		CP_JointPack_Nomad,                 *,    -1,       3150
-		CP_JointPack_BlackFrost,            *,    -1,       3150
+		CP_CannabisBrickSkunk,              1,    -1,       18000
+		CP_CannabisBrickBlueGod,            1,    -1,       22000
+		CP_CannabisBrickPurpleKush,         1,    -1,       28000
+		CP_CannabisBrickStardawg,           1,    -1,       36000
+		CP_CannabisBrickFuture,             1,    -1,       36000
+		CP_CannabisBrickS1,                 1,    -1,       36000
+		CP_CannabisBrickNomad,              1,    -1,       36000
+		CP_CannabisBrickBlackFrost,         1,    -1,       45000
+		CP_CannabisBagSkunk,                1,    -1,       750
+		CP_CannabisBagBlueGod,              1,    -1,       900
+		CP_CannabisBagPurpleKush,           1,    -1,       1150
+		CP_CannabisBagStardawg,             1,    -1,       1500
+		CP_CannabisBagFuture,               1,    -1,       1500
+		CP_CannabisBagS1,                   1,    -1,       1500
+		CP_CannabisBagNomad,                1,    -1,       1500
+		CP_CannabisBagBlackFrost,           1,    -1,       1850
+		CP_JointPack_Skunk,                 *,    -1,       1900
+		CP_JointPack_BlueGod,               *,    -1,       2300
+		CP_JointPack_PurpleKush,            *,    -1,       2900
+		CP_JointPack_Stardawg,              *,    -1,       3800
+		CP_JointPack_Future,                *,    -1,       3800
+		CP_JointPack_S1,                    *,    -1,       3800
+		CP_JointPack_Nomad,                 *,    -1,       3800
+		CP_JointPack_BlackFrost,            *,    -1,       4700
 
 	<Category> Packing & Growing Supplies
 		CP_Workbench_Kit,                   *,    15000,    -1

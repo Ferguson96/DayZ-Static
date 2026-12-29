@@ -27,6 +27,8 @@ Place these, wait a few minutes, restart the server, then check they're still th
 - [ ] Code lock on a door or gate, with its code still set
 
 ## 3. Trader
+Setup: stop the server, back up its `profiles\Trader\TraderConfig.txt`, then copy in the new one from this repo.
+Do the same for `profiles\SF_KOTH\Loot.json` and the `profiles\ExpansionMod\Quests\Quests` folder. Prices are explained in [`ECONOMY.md`](ECONOMY.md).
 - [ ] The `.RPT` has no Trader errors
 - [ ] Kumyrna: 4 traders stand on the ground, not floating or sunk
 - [ ] Green Mountain: 3 Black Market traders stand on the ground
@@ -36,6 +38,9 @@ Place these, wait a few minutes, restart the server, then check they're still th
 - [ ] Cannabis sells at the Black Market drug dealer, and no Kumyrna trader buys it
 - [ ] Kumyrna: you can't be hurt in the safe zone. Green Mountain: you can
 - [ ] The Black Market traders can't be killed
+- [ ] Kumyrna sells SMGs and basic AKs (AKM 12,000). The Black Market only buys them
+- [ ] Big purchase: spawn 50,000 in `MoneyRuble100` and buy an SVD. Check the price is taken correctly and the cash fits in your inventory
+- [ ] Sell a drug brick (Skunk 18,000) and check you get the full amount
 
 ## 4. Quests
 - [ ] The `.RPT` has no `ValidateQuestConfiguration` errors

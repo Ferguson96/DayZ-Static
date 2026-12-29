@@ -21,7 +21,7 @@
     "Rewards": [
         {
             "ClassName": "MoneyRuble100",
-            "Amount": 25,
+            "Amount": 50,
             "Attachments": [],
             "DamagePercent": 0,
             "HealthPercent": 0,
